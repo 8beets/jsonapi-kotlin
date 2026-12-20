@@ -5,7 +5,7 @@ under the [Apache License 2.0](LICENSE).
 
 ## Building
 
-You need JDK 21. The Android SDK is not required.
+You need JDK 17 or newer. The library targets Java 11. The Android SDK is not required.
 
 ```sh
 ./gradlew check checkKotlinAbi                # JVM tests and public API check
