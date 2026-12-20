@@ -8,7 +8,7 @@ import kotlinx.serialization.json.jsonObject
 
 private const val EDGE = "[A-Za-z0-9\\u0080-\\uFFFF]"
 private val member = Regex("$EDGE(?:[A-Za-z0-9\\u0080-\\uFFFF _-]*$EDGE)?")
-internal val extension = Regex("[A-Za-z0-9]+:$member")
+internal val extension = Regex("[A-Za-z0-9]+:${member.pattern}")
 private val reserved = setOf("id", "type")
 
 internal fun checkName(name: String) {
@@ -18,11 +18,13 @@ internal fun checkName(name: String) {
 private fun checkAttribute(value: JsonElement) {
     when (value) {
         is JsonArray -> value.forEach(::checkAttribute)
+
         is JsonObject -> value.forEach { (key, child) ->
             require(key != "links" && key != "relationships") { "Reserved attribute member $key" }
             checkName(key)
             checkAttribute(child)
         }
+
         else -> Unit
     }
 }

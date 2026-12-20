@@ -8,11 +8,11 @@ import kotlin.reflect.KProperty1
 
 /** Only explicitly assigned attributes are sent. A nullable field can be set to null. */
 @JsonApiDsl
-class Patch<T> internal constructor(private val serializer: KSerializer<T>) {
+public class Patch<T> internal constructor(private val serializer: KSerializer<T>) {
     private val changes = mutableMapOf<String, JsonElement>()
 
     /** Choose the attribute to change. Pass [wireName] for a property renamed with `@SerialName`. */
-    inline fun <reified V> field(property: KProperty1<T, V>, wireName: String = property.name): PatchField<V> =
+    public inline fun <reified V> field(property: KProperty1<T, V>, wireName: String = property.name): PatchField<V> =
         field(wireName, serializer<V>())
 
     @PublishedApi
@@ -35,10 +35,10 @@ class Patch<T> internal constructor(private val serializer: KSerializer<T>) {
 }
 
 /** An attribute that accepts only values of its own type. */
-class PatchField<V> internal constructor(private val assign: (V) -> Unit) {
+public class PatchField<V> internal constructor(private val assign: (V) -> Unit) {
     /** Send [value] for this attribute. */
-    infix fun set(value: V) = assign(value)
+    public infix fun set(value: V): Unit = assign(value)
 }
 
 /** Send null for this attribute. */
-fun <V> PatchField<V?>.clear() = set(null)
+public fun <V> PatchField<V?>.clear(): Unit = set(null)

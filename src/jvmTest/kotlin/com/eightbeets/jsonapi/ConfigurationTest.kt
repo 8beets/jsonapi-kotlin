@@ -22,10 +22,13 @@ class ConfigurationTest {
             requests++
             assertNull(it.headers[HttpHeaders.Authorization])
             assertNull(it.headers[HttpHeaders.AcceptLanguage])
-            if (it.method == HttpMethod.Get) respond("{}", HttpStatusCode.Unauthorized)
-            else respond("", HttpStatusCode.NoContent)
+            if (it.method == HttpMethod.Get) {
+                respond("{}", HttpStatusCode.Unauthorized)
+            } else {
+                respond("", HttpStatusCode.NoContent)
+            }
         }.use { engine ->
-            JsonApiClient("https://example.org", engine = engine).use { client ->
+            JsonApiClient("https://example.org") { this.engine = engine }.use { client ->
                 assertEquals(401, assertFailsWith<ApiException> { client.get("items/1") }.status)
                 assertEquals(ApiResult.NoContent, client.writeResult(HttpMethod.Delete, "items/1"))
             }
@@ -41,7 +44,10 @@ class ConfigurationTest {
             val status = if (sent.last() == null) HttpStatusCode.OK else HttpStatusCode.NotModified
             respond(if (sent.last() == null) ITEM else "", status, headersOf(HttpHeaders.ETag, "\"a\""))
         }.use { engine ->
-            JsonApiClient("https://example.org", engine = engine, cacheEntries = 1).use { client ->
+            JsonApiClient("https://example.org") {
+                this.engine = engine
+                cache { entries = 1 }
+            }.use { client ->
                 repeat(2) { assertEquals("1", client.get("items/1").single().id) }
             }
         }
@@ -57,9 +63,16 @@ class ConfigurationTest {
             sent += it.headers["X-Api-Key"]
             if (sent.last() == "old") respond("{}", HttpStatusCode.Unauthorized) else respond(ITEM)
         }.use { engine ->
-            JsonApiClient("https://example.org", HeaderAuth("X-Api-Key", { key }) { key = "new" }, engine = engine)
+            JsonApiClient("https://example.org") {
+                auth = HeaderAuth("X-Api-Key", { key }) { key = "new" }
+                this.engine =
+                    engine
+            }
                 .use { assertEquals("1", it.get("items/1").single().id) }
-            JsonApiClient("https://example.org", HeaderAuth("X-Api-Key", "fixed"), engine = engine)
+            JsonApiClient("https://example.org") {
+                auth = HeaderAuth("X-Api-Key", "fixed")
+                this.engine = engine
+            }
                 .use { it.get("items/1") }
         }
         assertEquals(listOf<String?>("old", "new", "fixed"), sent)
@@ -69,12 +82,18 @@ class ConfigurationTest {
     @Test
     fun cleartextIsOptInAndNeverAllowsADowngrade() = runTest {
         assertFailsWith<IllegalArgumentException> { JsonApiClient("http://localhost:8080") }
-        assertFailsWith<IllegalArgumentException> { JsonApiClient("ftp://localhost", allowCleartext = true) }
+        assertFailsWith<IllegalArgumentException> { JsonApiClient("ftp://localhost") { allowCleartext = true } }
         MockEngine { respond(ITEM) }.use { engine ->
-            JsonApiClient("http://localhost:8080", engine = engine, allowCleartext = true).use { client ->
+            JsonApiClient("http://localhost:8080") {
+                this.engine = engine
+                allowCleartext = true
+            }.use { client ->
                 assertEquals("1", client.get("items/1").single().id)
             }
-            JsonApiClient("https://example.org", engine = engine, allowCleartext = true).use { client ->
+            JsonApiClient("https://example.org") {
+                this.engine = engine
+                allowCleartext = true
+            }.use { client ->
                 assertFailsWith<IllegalArgumentException> { client.page("http://example.org/items") }
             }
         }

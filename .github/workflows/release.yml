@@ -15,7 +15,8 @@ concurrency:
 jobs:
   release:
     name: Verify and publish
-    runs-on: ubuntu-latest
+    # macOS builds every target, including the Apple ones, natively.
+    runs-on: macos-15
     timeout-minutes: 30
     environment: maven-central
     permissions:

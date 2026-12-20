@@ -7,15 +7,17 @@ import kotlinx.serialization.json.jsonObject
 private val documentMembers = setOf("data", "meta", "errors")
 
 /** Checks of the JSON:API document structure. They do not cover a particular server's schema. */
-enum class Validation {
+public enum class Validation {
     /** Every included resource must be reachable from the primary data. */
     Strict,
 
     /** Skip the reachability check, because sparse fieldsets can remove the linking relationships. */
-    SparseFieldsets;
+    SparseFieldsets,
 
-    /** Check a success or error document. Throws [IllegalArgumentException] if it is invalid. */
-    fun validate(body: String) {
+    ;
+
+    /** Check a success or error document. Throws [JsonApiProtocolException] if it is invalid. */
+    public fun validate(body: String): Unit = fromServer {
         val root = json.parseToJsonElement(body).jsonObject
         if ("errors" in root) decodeFailure(root) else decodeSuccess(root, false)
     }
@@ -35,7 +37,11 @@ enum class Validation {
     }
 
     private fun checkEnvelope(root: JsonObject, extended: Boolean = false) {
-        require(root.keys.any { it in documentMembers || (extended && extension.matches(it)) }) { "Expected data, meta or errors" }
+        require(
+            root.keys.any {
+                it in documentMembers || (extended && extension.matches(it))
+            },
+        ) { "Expected data, meta or errors" }
         require("errors" !in root || "data" !in root) { "Cannot combine errors and data" }
         require("included" !in root || "data" in root) { "Included resources require primary data" }
         root["meta"]?.let { require(it is JsonObject) { "Expected a metadata object" } }

@@ -21,11 +21,19 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: API, JVM tests and docs
+          - name: Lint, API, coverage, docs and JVM, JS, Wasm and Linux tests
             os: ubuntu-latest
-          - name: Kotlin Native simulator tests
+            tasks: spotlessCheck check checkKotlinAbi koverVerify dokkaGeneratePublicationHtml assemble
+          - name: Apple tests
             os: macos-15
+            tasks: iosSimulatorArm64Test macosArm64Test
+          - name: Windows tests
+            os: windows-latest
+            tasks: mingwX64Test
     runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -35,9 +43,12 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
-      - name: Verify the library
-        if: runner.os == 'Linux'
-        run: ./gradlew check checkKotlinAbi dokkaGeneratePublicationHtml assemble
-      - name: Test common code on iOS
-        if: runner.os == 'macOS'
-        run: ./gradlew iosSimulatorArm64Test
+      - name: Build and test
+        env:
+          TASKS: ${{ matrix.tasks }}
+        run: ./gradlew $TASKS
+      - name: Show the expected public API dump
+        if: failure() && runner.os == 'Linux'
+        run: |
+          ./gradlew updateKotlinAbi --quiet
+          git diff --exit-code api/ || echo "::error::Commit the api/ changes above if they are intended"

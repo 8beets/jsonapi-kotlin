@@ -1,5 +1,6 @@
 package com.eightbeets.jsonapi
 
+import dev.drewhamilton.poko.Poko
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encoding.Decoder
@@ -17,10 +18,11 @@ import kotlinx.serialization.json.jsonObject
  * @property meta non-standard information
  */
 @Serializable(with = RelationshipSerializer::class)
-data class Relationship(
-    val data: JsonElement? = null,
-    val links: Links = emptyMap(),
-    val meta: JsonObject? = null,
+@Poko
+public class Relationship(
+    public val data: JsonElement? = null,
+    public val links: Links = emptyMap(),
+    public val meta: JsonObject? = null,
 )
 
 internal object RelationshipSerializer : KSerializer<Relationship> {
@@ -36,10 +38,13 @@ internal object RelationshipSerializer : KSerializer<Relationship> {
     }
 
     override fun serialize(encoder: Encoder, value: Relationship) {
-        encoder.encodeSerializableValue(JsonObject.serializer(), buildJsonObject {
-            value.data?.let { put("data", it) }
-            if (value.links.isNotEmpty()) put("links", json.encodeToJsonElement(LinksSerializer, value.links))
-            value.meta?.let { put("meta", it) }
-        })
+        encoder.encodeSerializableValue(
+            JsonObject.serializer(),
+            buildJsonObject {
+                value.data?.let { put("data", it) }
+                if (value.links.isNotEmpty()) put("links", json.encodeToJsonElement(LinksSerializer, value.links))
+                value.meta?.let { put("meta", it) }
+            },
+        )
     }
 }

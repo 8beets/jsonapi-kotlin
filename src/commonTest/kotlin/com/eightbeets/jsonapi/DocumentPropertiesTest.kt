@@ -25,7 +25,14 @@ class DocumentPropertiesTest {
                 Resource("people", key, lid = key)
             }
             val refs = rows.map {
-                if (random.nextBoolean()) ResourceIdentifier(it.type, it.id) else ResourceIdentifier(it.type, lid = it.lid)
+                if (random.nextBoolean()) {
+                    ResourceIdentifier(
+                        it.type,
+                        it.id,
+                    )
+                } else {
+                    ResourceIdentifier(it.type, lid = it.lid)
+                }
             }
             val data = json.encodeToJsonElement(refs)
             val primary = Resource("posts", "1", relationships = mapOf("authors" to Relationship(data)))

@@ -1,7 +1,12 @@
 # Kotlin JSON:API client
 
+[![CI](https://github.com/8beets/jsonapi-kotlin/actions/workflows/ci.yml/badge.svg)](https://github.com/8beets/jsonapi-kotlin/actions/workflows/ci.yml)
+[![Maven Central](https://img.shields.io/maven-central/v/com.8beets/jsonapi)](https://central.sonatype.com/artifact/com.8beets/jsonapi)
+[![API reference](https://img.shields.io/badge/docs-Dokka-blue)](https://8beets.github.io/jsonapi-kotlin/)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
+
 A Kotlin Multiplatform client for [JSON:API 1.1](https://jsonapi.org/format/1.1/) servers, built on Ktor and
-kotlinx.serialization. It supports JVM, Android and arm64 iOS.
+kotlinx.serialization. It supports the JVM and Android, iOS, macOS, Linux, Windows, JavaScript and WebAssembly.
 
 - Typed resources, relationships, sparse fieldsets and partial updates
 - Cursor pagination as Kotlin flows
@@ -12,15 +17,17 @@ It implements the parts of the specification listed under [Coverage](#coverage) 
 
 ## Quick start
 
-The library is not on Maven Central yet. Publish it to your local Maven repository first, as described in
-[Contributing](CONTRIBUTING.md). Then add `mavenLocal()` to your repositories, along with the library and a Ktor engine:
+Add the library and a [Ktor engine](https://ktor.io/docs/client-engines.html) for each platform:
 
 ```kotlin
 dependencies {
-    implementation("com.8beets:jsonapi:0.1.0-SNAPSHOT")
-    implementation("io.ktor:ktor-client-okhttp:3.6.2") // Use ktor-client-darwin on iOS.
+    implementation("com.8beets:jsonapi:0.1.0")
+    implementation("io.ktor:ktor-client-okhttp:3.6.2") // ktor-client-darwin on Apple, ktor-client-curl on Linux
 }
 ```
+
+Until 0.1.0 is on Maven Central, run `./gradlew publishToMavenLocal` in a checkout and use `0.1.0-SNAPSHOT` with
+`mavenLocal()`, or point your build at the checkout with `includeBuild`. JavaScript and WebAssembly need no engine.
 
 The Maven group is `com.8beets`. Kotlin package names cannot start with a digit, so imports use `com.eightbeets.jsonapi`.
 
@@ -43,18 +50,28 @@ suspend fun main() {
 
 ## Configuring the client
 
-Only the base URL is required.
+Only the base URL is required. Everything else is set in a block, so new settings never break existing code.
 
 ```kotlin
-JsonApiClient(baseUrl)                                  // public API
-JsonApiClient(baseUrl, BearerAuth(token))               // Authorization: Bearer …
-JsonApiClient(baseUrl, HeaderAuth("X-Api-Key", key))    // any other header
-JsonApiClient(baseUrl, language = "ca")                 // Accept-Language
-JsonApiClient("http://localhost:8080", allowCleartext = true)
+JsonApiClient(baseUrl)                                            // public API
+JsonApiClient(baseUrl) { auth = BearerAuth(token) }               // Authorization: Bearer …
+JsonApiClient(baseUrl) { auth = HeaderAuth("X-Api-Key", key) }    // any other header
+JsonApiClient(baseUrl) { language = "ca" }                        // Accept-Language
+JsonApiClient("http://localhost:8080") { allowCleartext = true }
+
+JsonApiClient(baseUrl) {
+    engine = OkHttp.create()                  // the caller closes it
+    userAgent = "reader/2.1"
+    retries = 0                               // GETs only. Default 2
+    timeouts { request = 30.seconds; connect = 5.seconds }
+    cache { entries = 50 }
+    logger = RequestLogger { println("${it.method} ${it.url} ${it.status} in ${it.duration}") }
+}
 ```
 
 The base URL must use HTTPS unless you set `allowCleartext`. Credentials are then sent unencrypted, so use it only
 for local development. The client never follows redirects, and rejects links to another scheme, host, port or path root.
+The logger sees every attempt, including retries, but never headers or bodies, so credentials stay out of logs.
 
 ## Reading and validating documents
 
@@ -65,13 +82,15 @@ documents and JSON:API error responses.
 ```kotlin
 Validation.Strict.validate(body) // success or error document
 
-JsonApiClient(baseUrl, validation = Validation.Strict).use { client ->
+JsonApiClient(baseUrl) { validation = Validation.Strict }.use { client ->
     val page = client.get("items")
     val next = client.page(page.links["next"]?.href)
 }
 ```
 
-Validation failures throw IllegalArgumentException, including serialization errors.
+A response that breaks the specification throws `JsonApiProtocolException`, including malformed JSON, an
+unexpected status or media type, and a write response for a different resource. It extends
+`IllegalArgumentException`, so catch it first to tell a faulty server from a mistake in your own call.
 With get and write, well-formed HTTP failures throw ApiException with the HTTP status, parsed
 errors when available and numeric Retry-After. A proxy returning HTML cannot hide the status.
 
@@ -257,17 +276,17 @@ val auth = BearerAuth(
     token = { session.accessToken },
     refresh = { session.refresh() },
 )
-val client = JsonApiClient(baseUrl, auth, cacheEntries = 32)
+val client = JsonApiClient(baseUrl) { this.auth = auth; cache { entries = 32 } }
 ```
 
-With a positive `cacheEntries` limit, overlapping ordinary GETs for the same
+With a positive `cache { entries }` limit, overlapping ordinary GETs for the same
 credential and full URL share one request per client. Cancelling one caller
 leaves the others waiting for the result. The last caller to leave cancels any
 unfinished request. The default entry limit of zero disables both features.
 
 Subsequent GETs send `If-None-Match`. A 304 reuses the decoded document.
 The cache evicts least recently used responses until both limits are met.
-`cacheBytes` defaults to 1 MiB and counts uncompressed JSON body bytes as a
+`cache { bytes }` defaults to 1 MiB and counts uncompressed JSON body bytes as a
 proxy for memory usage. Decoded objects can occupy more heap. Larger responses
 are returned without storage, as are responses with no usable ETag, `no-store`,
 or unsupported `Vary` headers.

@@ -1,6 +1,8 @@
 import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.KotlinMultiplatform
 import com.vanniktech.maven.publish.SourcesJar
+import kotlinx.kover.gradle.plugin.dsl.CoverageUnit
+import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 
@@ -9,6 +11,9 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.dokka)
     alias(libs.plugins.maven.publish)
+    alias(libs.plugins.poko)
+    alias(libs.plugins.kover)
+    alias(libs.plugins.spotless)
 }
 
 // The release workflow passes -PreleaseVersion from the tag. Everything else builds a snapshot.
@@ -20,10 +25,18 @@ version = releaseVersion.get()
 kotlin {
     @OptIn(ExperimentalAbiValidation::class)
     abiValidation()
+    explicitApi()
     // Target Java 11 bytecode from any JDK 17 or newer, so builds that include this one need no extra JDK.
     jvm { compilerOptions { jvmTarget = JvmTarget.JVM_11 } }
     iosArm64()
     iosSimulatorArm64()
+    macosArm64()
+    linuxX64()
+    linuxArm64()
+    mingwX64()
+    js { nodejs() }
+    @OptIn(ExperimentalWasmDsl::class)
+    wasmJs { nodejs() }
 
     sourceSets {
         commonMain.dependencies {
@@ -41,6 +54,30 @@ kotlin {
 }
 
 tasks.withType<JavaCompile>().configureEach { options.release = 11 }
+
+kover {
+    reports.verify.rule {
+        minBound(95)
+        minBound(75, CoverageUnit.BRANCH)
+    }
+}
+
+spotless {
+    kotlin {
+        target("src/commonMain/**/*.kt")
+        ktlint(libs.versions.ktlint.get())
+    }
+    format("kotlinTests", com.diffplug.gradle.spotless.KotlinExtension::class.java) {
+        target("src/*Test/**/*.kt")
+        // Tests may use wildcard imports for assertions and Ktor's mock engine.
+        ktlint(libs.versions.ktlint.get())
+            .editorConfigOverride(mapOf("ktlint_standard_no-wildcard-imports" to "disabled"))
+    }
+    kotlinGradle {
+        target("*.gradle.kts")
+        ktlint(libs.versions.ktlint.get())
+    }
+}
 
 dokka {
     moduleName = "jsonapi"

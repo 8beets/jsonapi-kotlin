@@ -5,18 +5,22 @@ import io.ktor.http.*
 import kotlinx.coroutines.test.runTest
 import kotlin.test.*
 
-private const val root = "https://example.org/api/v1"
-private const val media = "application/vnd.api+json"
+private const val ROOT = "https://example.org/api/v1"
+private const val MEDIA = "application/vnd.api+json"
 
 class ProtocolTest {
     @Test
     fun relativeLinksCannotEscapeTheDeployment() = runTest {
         MockEngine { request ->
-            assertEquals("$root/posts?after=1", request.url.toString())
+            assertEquals("$ROOT/posts?after=1", request.url.toString())
             respond("""{"data":[]}""")
         }.use { engine ->
-            JsonApiClient(root, BearerAuth("token"), "en", engine).use { client ->
-                client.page("?after=1", "$root/posts?old")
+            JsonApiClient(ROOT) {
+                auth = BearerAuth("token")
+                language = "en"
+                this.engine = engine
+            }.use { client ->
+                client.page("?after=1", "$ROOT/posts?old")
                 client.page("posts?after=1")
                 client.page("/api/v1/posts?after=1")
                 for (bad in listOf("//other.net/x", "/other", "../private", "%2e%2e/private", "http://other.net/x")) {
@@ -33,17 +37,34 @@ class ProtocolTest {
         assertFailsWith<IllegalArgumentException> { Negotiation.Preference(alternate, 1000) }
         assertFailsWith<IllegalArgumentException> { Negotiation.Preference(alternate, 0) }
         MockEngine { request ->
-            assertEquals("""$media, $media; ext="urn:other";q=0.050""", request.headers[HttpHeaders.Accept])
+            assertEquals("""$MEDIA, $MEDIA; ext="urn:other";q=0.050""", request.headers[HttpHeaders.Accept])
             when (request.url.encodedPath.substringAfterLast('/')) {
-                "other" -> respond("""{"data":null,"other:total":3}""", headers = headersOf(HttpHeaders.ContentType, "$media; ext=\"urn:other\""))
+                "other" -> respond(
+                    """{"data":null,"other:total":3}""",
+                    headers = headersOf(HttpHeaders.ContentType, "$MEDIA; ext=\"urn:other\""),
+                )
+
                 "wrong" -> respond("{}", headers = headersOf(HttpHeaders.ContentType, "application/json"))
+
                 "absent" -> respond("{}")
-                "error" -> respond("""{"errors":[{"detail":"Bad"}],"meta":{"n":1},"links":{"help":"/help"},
-                    "jsonapi":{"version":"1.1"}}""", HttpStatusCode.BadRequest)
+
+                "error" -> respond(
+                    """{"errors":[{"detail":"Bad"}],"meta":{"n":1},"links":{"help":"/help"},
+                    "jsonapi":{"version":"1.1"}}""",
+                    HttpStatusCode.BadRequest,
+                )
+
                 else -> respond("", HttpStatusCode.NoContent)
             }
         }.use { engine ->
-            JsonApiClient(root, BearerAuth("t"), "en", engine, options, Validation.Strict).use { client ->
+            JsonApiClient(ROOT) {
+                auth = BearerAuth("t")
+                language = "en"
+                this.engine = engine
+                negotiation = options
+                validation =
+                    Validation.Strict
+            }.use { client ->
                 assertEquals("3", client.get("other").extensions["other:total"].toString())
                 for (path in listOf("wrong", "absent", "empty")) {
                     assertFailsWith<IllegalArgumentException> { client.get(path) }
@@ -63,7 +84,12 @@ class ProtocolTest {
                 client.replaceToOne("r", ResourceIdentifier("rows", "1"))
                 client.updateToMany("r", HttpMethod.Patch, emptyList())
             }
-            JsonApiClient(root, BearerAuth("t"), "en", engine, options).use { client ->
+            JsonApiClient(ROOT) {
+                auth = BearerAuth("t")
+                language = "en"
+                this.engine = engine
+                negotiation = options
+            }.use { client ->
                 assertEquals("3", client.get("other").extensions["other:total"].toString())
             }
         }

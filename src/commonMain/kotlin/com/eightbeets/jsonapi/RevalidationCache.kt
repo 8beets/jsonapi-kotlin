@@ -1,12 +1,22 @@
 package com.eightbeets.jsonapi
 
-import kotlinx.coroutines.*
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 
 /** Entries always require revalidation. Byte weights are decoded HTTP payload sizes. */
 internal class RevalidationCache(private val capacity: Int, private val maxBytes: Int) {
-    init { require(capacity > 0 && maxBytes > 0) }
+    init {
+        require(capacity > 0 && maxBytes > 0)
+    }
 
     class Entry(val tag: String, val document: Document, val bytes: Int)
     class Response(val result: ApiResult, val entry: Entry?)

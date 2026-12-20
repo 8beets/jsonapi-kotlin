@@ -1,5 +1,6 @@
 package com.eightbeets.jsonapi
 
+import dev.drewhamilton.poko.Poko
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
@@ -7,19 +8,19 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.decodeFromJsonElement
 
 /** The URI of the JSON:API cursor pagination profile. */
-const val CURSOR_PROFILE = "https://jsonapi.org/profiles/ethanresnick/cursor-pagination/"
+public const val CURSOR_PROFILE: String = "https://jsonapi.org/profiles/ethanresnick/cursor-pagination/"
 
 /** Ask for at most [value] resources per page. */
-fun Query.size(value: Int) {
+public fun Query.size(value: Int) {
     require(value > 0) { "Page size must be positive" }
     page("size", value.toString())
 }
 
 /** Start after [cursor], a raw opaque value. Combine with [before] for a range if the server supports it. */
-fun Query.after(cursor: String) = page("after", cursor)
+public fun Query.after(cursor: String): Unit = page("after", cursor)
 
 /** End before [cursor], a raw opaque value. */
-fun Query.before(cursor: String) = page("before", cursor)
+public fun Query.before(cursor: String): Unit = page("before", cursor)
 
 /**
  * An approximate collection size.
@@ -27,7 +28,7 @@ fun Query.before(cursor: String) = page("before", cursor)
  * @property bestGuess the estimate, if the server gave one
  */
 @Serializable
-data class EstimatedTotal(val bestGuess: Long? = null)
+@Poko public class EstimatedTotal(public val bestGuess: Long? = null)
 
 /**
  * The `page` metadata defined by the cursor pagination profile.
@@ -39,23 +40,23 @@ data class EstimatedTotal(val bestGuess: Long? = null)
  * @property maxSize the largest page size the server allows, reported with an error
  */
 @Serializable
-data class CursorMetadata(
-    val total: Long? = null,
-    val estimatedTotal: EstimatedTotal? = null,
-    val rangeTruncated: Boolean = false,
-    val cursor: String? = null,
-    val maxSize: Int? = null,
+@Poko public class CursorMetadata(
+    public val total: Long? = null,
+    public val estimatedTotal: EstimatedTotal? = null,
+    public val rangeTruncated: Boolean = false,
+    public val cursor: String? = null,
+    public val maxSize: Int? = null,
 )
 
 /** Optional profile metadata on documents, resources, linkage, relationships and errors. */
-val JsonObject.cursorMetadata: CursorMetadata?
+public val JsonObject.cursorMetadata: CursorMetadata?
     get() = get("page")?.let { json.decodeFromJsonElement<CursorMetadata>(it) }
 
 /** The position to pass to [after] or [before]. */
-val Resource.cursor: String? get() = meta?.cursorMetadata?.cursor
+public val Resource.cursor: String? get() = meta?.cursorMetadata?.cursor
 
 /** Request problems defined by the cursor pagination profile. */
-enum class CursorProblem {
+public enum class CursorProblem {
     /** The server cannot paginate with the requested sort. */
     UnsupportedSort,
 
@@ -70,7 +71,7 @@ enum class CursorProblem {
 }
 
 /** Classify each error separately. Preserve the original source, detail and metadata. */
-val ApiError.cursorProblem: CursorProblem?
+public val ApiError.cursorProblem: CursorProblem?
     get() = when (links["type"]?.href) {
         "${CURSOR_PROFILE}unsupported-sort" -> CursorProblem.UnsupportedSort
         "${CURSOR_PROFILE}max-size-exceeded" -> CursorProblem.MaxSizeExceeded
@@ -85,18 +86,18 @@ private val cursorParameters = setOf("page[after]", "page[before]", "page[size]"
  *
  * @property document the full page document
  */
-class CursorPage internal constructor(private val client: JsonApiClient, val document: Document) {
+public class CursorPage internal constructor(private val client: JsonApiClient, public val document: Document) {
     /** The primary resources on this page. */
-    val resources: List<Resource> get() = document.resources
+    public val resources: List<Resource> get() = document.resources
 
     /** Totals and other page metadata, if the server sent any. */
-    val metadata: CursorMetadata? get() = document.meta.cursorMetadata
+    public val metadata: CursorMetadata? get() = document.meta.cursorMetadata
 
     /** Load the next page, or return null on the last one. */
-    suspend fun next(): CursorPage? = follow("next")
+    public suspend fun next(): CursorPage? = follow("next")
 
     /** Load the previous page, or return null on the first one. */
-    suspend fun previous(): CursorPage? = follow("prev")
+    public suspend fun previous(): CursorPage? = follow("prev")
 
     private suspend fun follow(direction: String): CursorPage? {
         val link = document.links[direction]?.href ?: return null
@@ -106,9 +107,9 @@ class CursorPage internal constructor(private val client: JsonApiClient, val doc
 }
 
 /** Load one page that can navigate to its neighbours. */
-suspend fun JsonApiClient.cursorPage(path: String, build: Query.() -> Unit = {}): CursorPage =
+public suspend fun JsonApiClient.cursorPage(path: String, build: Query.() -> Unit = {}): CursorPage =
     CursorPage(this, get(path, build))
 
 /** Collect pages forwards from the first one, like [pages]. */
-fun JsonApiClient.cursorPages(path: String, build: Query.() -> Unit = {}): Flow<CursorPage> =
+public fun JsonApiClient.cursorPages(path: String, build: Query.() -> Unit = {}): Flow<CursorPage> =
     pages(path, build).map { CursorPage(this@cursorPages, it) }

@@ -1,5 +1,6 @@
 package com.eightbeets.jsonapi
 
+import dev.drewhamilton.poko.Poko
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
 import kotlinx.serialization.json.Json
@@ -30,17 +31,17 @@ private inline fun <reified T> JsonElement.asList(): List<T> = when (this) {
  * @property lid an identifier that is only valid within one document
  */
 @Serializable
-data class Resource(
-    val type: String,
-    val id: String? = null,
-    val attributes: JsonObject = emptyAttributes,
-    val relationships: Map<String, Relationship> = emptyMap(),
-    @Serializable(with = LinksSerializer::class) val links: Links = emptyMap(),
-    val meta: JsonObject? = null,
-    val lid: String? = null,
+@Poko public class Resource(
+    public val type: String,
+    public val id: String? = null,
+    public val attributes: JsonObject = emptyAttributes,
+    public val relationships: Map<String, Relationship> = emptyMap(),
+    @Serializable(with = LinksSerializer::class) public val links: Links = emptyMap(),
+    public val meta: JsonObject? = null,
+    public val lid: String? = null,
 ) {
     /** The server [id]. Throws if it is absent. */
-    val requiredId: String get() = requireNotNull(id)
+    public val requiredId: String get() = requireNotNull(id)
 
     internal fun forEachIdentity(visit: (ResourceIdentifier) -> Unit) {
         require(id != null || lid != null) { "A linked resource needs id or lid" }
@@ -49,10 +50,10 @@ data class Resource(
     }
 
     /** The only identifier in the relationship [name]. Throws if there is not exactly one. */
-    fun reference(name: String): ResourceIdentifier = references(name).single()
+    public fun reference(name: String): ResourceIdentifier = references(name).single()
 
     /** The identifiers in the relationship [name], or an empty list if it is missing or null. */
-    fun references(name: String): List<ResourceIdentifier> =
+    public fun references(name: String): List<ResourceIdentifier> =
         relationships[name]?.data?.asList<ResourceIdentifier>().orEmpty()
 }
 
@@ -65,28 +66,36 @@ data class Resource(
  * @property jsonapi what the server reports about its implementation
  */
 @Serializable
-class Document(
-    val data: JsonElement = JsonNull,
-    val meta: JsonObject = emptyAttributes,
-    @Serializable(with = LinksSerializer::class) val links: Links = emptyMap(),
+public class Document internal constructor(
+    public val data: JsonElement = JsonNull,
+    public val meta: JsonObject = emptyAttributes,
+    @Serializable(with = LinksSerializer::class) public val links: Links = emptyMap(),
     internal val included: List<Resource> = emptyList(),
-    val jsonapi: JsonApiInfo? = null,
-) {
-    @Transient
-    internal var requestUrl: String = ""
-
+    public val jsonapi: JsonApiInfo? = null,
+    @Transient internal val requestUrl: String = "",
     /** Namespaced top-level members from a negotiated response, kept as opaque JSON. */
-    @Transient
-    var extensions: JsonObject = emptyAttributes
-        internal set
-
+    @Transient public val extensions: JsonObject = emptyAttributes,
     /** Original negotiated document, including nested extension members. */
-    @Transient
-    var extendedDocument: JsonObject? = null
-        internal set
+    @Transient public val extendedDocument: JsonObject? = null,
+) {
+    /** Build a document, for example as a test fixture. */
+    public constructor(
+        data: JsonElement = JsonNull,
+        meta: JsonObject = emptyAttributes,
+        links: Links = emptyMap(),
+        included: List<Resource> = emptyList(),
+        jsonapi: JsonApiInfo? = null,
+    ) : this(data, meta, links, included, jsonapi, "")
+
+    /** The same document, tagged with the request it answered and its negotiated extension members. */
+    internal fun received(
+        requestUrl: String,
+        extensions: JsonObject = this.extensions,
+        extendedDocument: JsonObject? = this.extendedDocument,
+    ) = Document(data, meta, links, included, jsonapi, requestUrl, extensions, extendedDocument)
 
     /** The primary resources: none for null data, one for an object, or all of an array. */
-    val resources: List<Resource> by lazy { data.asList<Resource>() }
+    public val resources: List<Resource> by lazy { data.asList<Resource>() }
     private val index by lazy {
         buildMap {
             for (resource in included) {
@@ -96,14 +105,13 @@ class Document(
     }
 
     /** The only primary resource. Throws if there is not exactly one. */
-    fun single(): Resource = resources.single()
+    public fun single(): Resource = resources.single()
 
     /** Find an included resource. */
-    operator fun get(identifier: ResourceIdentifier): Resource? = index[identifier.key()]
+    public operator fun get(identifier: ResourceIdentifier): Resource? = index[identifier.key()]
 
     /** Included resources for a relationship, in order. References that were not included are null. */
-    fun related(resource: Resource, name: String): List<Resource?> =
-        resource.references(name).map(::get)
+    public fun related(resource: Resource, name: String): List<Resource?> = resource.references(name).map(::get)
 }
 
 /**
@@ -119,15 +127,15 @@ class Document(
  * @property meta non-standard information
  */
 @Serializable
-data class ApiError(
-    val code: String? = null,
-    val title: String? = null,
-    val status: String? = null,
-    val source: ErrorSource? = null,
-    val id: String? = null,
-    val detail: String? = null,
-    @Serializable(with = LinksSerializer::class) val links: Links = emptyMap(),
-    val meta: JsonObject? = null,
+@Poko public class ApiError(
+    public val code: String? = null,
+    public val title: String? = null,
+    public val status: String? = null,
+    public val source: ErrorSource? = null,
+    public val id: String? = null,
+    public val detail: String? = null,
+    @Serializable(with = LinksSerializer::class) public val links: Links = emptyMap(),
+    public val meta: JsonObject? = null,
 )
 
 /**
@@ -138,10 +146,10 @@ data class ApiError(
  * @property header the request header
  */
 @Serializable
-data class ErrorSource(
-    val pointer: String? = null,
-    val parameter: String? = null,
-    val header: String? = null,
+@Poko public class ErrorSource(
+    public val pointer: String? = null,
+    public val parameter: String? = null,
+    public val header: String? = null,
 )
 
 /**
@@ -153,11 +161,11 @@ data class ErrorSource(
  * @property jsonapi what the server reports about its implementation
  */
 @Serializable
-data class ErrorDocument(
-    val errors: List<ApiError> = emptyList(),
-    val meta: JsonObject? = null,
-    @Serializable(with = LinksSerializer::class) val links: Links = emptyMap(),
-    val jsonapi: JsonApiInfo? = null,
+@Poko public class ErrorDocument(
+    public val errors: List<ApiError> = emptyList(),
+    public val meta: JsonObject? = null,
+    @Serializable(with = LinksSerializer::class) public val links: Links = emptyMap(),
+    public val jsonapi: JsonApiInfo? = null,
 )
 
 /**
@@ -168,12 +176,12 @@ data class ErrorDocument(
  * @property retryAfterSeconds the `Retry-After` header when it is a number of seconds
  * @property document the full error document
  */
-class ApiException(
-    val status: Int,
-    val errors: List<ApiError>,
-    val retryAfterSeconds: Long?,
-    val document: ErrorDocument = ErrorDocument(errors),
+public class ApiException(
+    public val status: Int,
+    public val errors: List<ApiError>,
+    public val retryAfterSeconds: Long?,
+    public val document: ErrorDocument = ErrorDocument(errors),
 ) : Exception("HTTP $status") {
     /** The application code of the first error. */
-    val code: String? get() = errors.firstOrNull()?.code
+    public val code: String? get() = errors.firstOrNull()?.code
 }

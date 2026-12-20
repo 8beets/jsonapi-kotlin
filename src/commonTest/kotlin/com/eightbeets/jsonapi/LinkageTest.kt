@@ -26,7 +26,7 @@ class LinkageTest {
             "invalid":{"data":{"type":"posts","id":"missing"}}
           }},
           "included":[{"type":"people","id":"1","lid":"local","attributes":{"name":"Ana"}}]
-        }"""
+        }""",
     )
     private val post = document.single()
 

@@ -8,12 +8,15 @@ under the [Apache License 2.0](LICENSE).
 You need JDK 17 or newer. The library targets Java 11. The Android SDK is not required.
 
 ```sh
-./gradlew check checkKotlinAbi                # JVM tests and public API check
+./gradlew spotlessApply                       # format with ktlint
+./gradlew check                               # tests on this host, ktlint, coverage and public API checks
 ./gradlew dokkaGeneratePublicationHtml         # API reference
 ./gradlew publishToMavenLocal                 # local snapshot
 ```
 
-iOS tests need macOS with Xcode: `./gradlew iosSimulatorArm64Test`.
+`check` runs the JVM, JavaScript, WebAssembly and host native tests. Apple tests need macOS with Xcode
+(`./gradlew iosSimulatorArm64Test macosArm64Test`) and Windows tests need Windows (`./gradlew mingwX64Test`). CI runs
+all of them. Coverage comes from the JVM tests and must stay at 95% of lines and 75% of branches.
 
 The generated document tests use seeds 0 through 127. Reproduce a failure with the seed in its assertion message.
 Tests use Ktor's `MockEngine` and need no server or credentials.
@@ -21,8 +24,12 @@ Tests use Ktor's `MockEngine` and need no server or credentials.
 ## Changing the public API
 
 - Document every public declaration. The API reference build fails on undocumented ones.
-- The files in `api` record the public API for the JVM and iOS. After an intentional change, run
-  `./gradlew updateKotlinAbi`, review the diff and commit it.
+- Explicit API mode is on, so every public declaration needs `public` and a return type.
+- Avoid `data class` in the public API, because adding a property breaks binary compatibility. Use a plain class with
+  `@Poko` for `equals`, `hashCode` and `toString`.
+- The files in `api` record the public API for every target. After an intentional change, run
+  `./gradlew updateKotlinAbi`, review the diff and commit it. If your machine cannot build every native target, the
+  failed CI job prints the updated dump.
 - Add an entry to the [changelog](CHANGELOG.md) and cover behavior changes with tests.
 
 ## Releasing

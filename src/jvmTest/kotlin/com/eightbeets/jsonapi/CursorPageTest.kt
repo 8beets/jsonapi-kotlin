@@ -19,8 +19,15 @@ class CursorPageTest {
             val after = request.url.parameters["page[after]"]
             respond(fixture(if (after == null) "items" else "items-next"))
         }.use { engine ->
-            JsonApiClient(root, BearerAuth("secret"), "en", engine).use { client ->
-                val first = client.cursorPage("items") { size(1); include("article") }
+            JsonApiClient(root) {
+                auth = BearerAuth("secret")
+                language = "en"
+                this.engine = engine
+            }.use { client ->
+                val first = client.cursorPage("items") {
+                    size(1)
+                    include("article")
+                }
                 assertNull(first.previous())
                 assertNull(first.metadata)
                 val link = assertNotNull(first.document.links["next"]?.href)
@@ -37,7 +44,12 @@ class CursorPageTest {
                 assertEquals(first.resources, pages.first().resources)
                 assertEquals(4, requests)
                 assertEquals(first.resources, client.cursorPage("items").resources)
-                assertEquals(listOf(first.resources, second.resources), client.cursorPages("items").toList().map { it.resources })
+                assertEquals(
+                    listOf(first.resources, second.resources),
+                    client.cursorPages("items").toList().map {
+                        it.resources
+                    },
+                )
             }
         }
     }
@@ -50,12 +62,22 @@ class CursorPageTest {
             assertEquals("3", query["page[size]"])
             assertEquals(raw, query["page[after]"])
             assertEquals("end", query["page[before]"])
-            respond("""{"data":[{"type":"items","id":"a","meta":{"page":{"cursor":"$raw"}}}],
+            respond(
+                """{"data":[{"type":"items","id":"a","meta":{"page":{"cursor":"$raw"}}}],
               "meta":{"page":{"total":3000000000,"estimatedTotal":{"bestGuess":4000000000},"rangeTruncated":true}},
-              "links":{"next":{"href":"https://other.example/items"}}}""")
+              "links":{"next":{"href":"https://other.example/items"}}}""",
+            )
         }.use { engine ->
-            JsonApiClient(root, BearerAuth("secret"), "en", engine).use { client ->
-                val page = client.cursorPage("items") { size(3); after(raw); before("end") }
+            JsonApiClient(root) {
+                auth = BearerAuth("secret")
+                language = "en"
+                this.engine = engine
+            }.use { client ->
+                val page = client.cursorPage("items") {
+                    size(3)
+                    after(raw)
+                    before("end")
+                }
                 val meta = assertNotNull(page.metadata)
                 assertTrue(meta.rangeTruncated)
                 assertEquals(3000000000L, meta.total)
@@ -71,14 +93,18 @@ class CursorPageTest {
 
     @Test
     fun errorsUseProfileLinksOrTheRequestParameter() {
-        fun issue(type: String) = ApiError(links = mapOf("type" to Link(CURSOR_PROFILE + type)))
+        fun issue(type: String, meta: JsonObject? = null) =
+            ApiError(links = mapOf("type" to Link(CURSOR_PROFILE + type)), meta = meta)
         assertEquals(CursorProblem.UnsupportedSort, issue("unsupported-sort").cursorProblem)
         assertEquals(CursorProblem.RangeNotSupported, issue("range-pagination-not-supported").cursorProblem)
-        val large = issue("max-size-exceeded").copy(meta = json.parseToJsonElement("""{"page":{"maxSize":50}}""").jsonObject)
+        val large = issue("max-size-exceeded", json.parseToJsonElement("""{"page":{"maxSize":50}}""").jsonObject)
         assertEquals(CursorProblem.MaxSizeExceeded, large.cursorProblem)
         assertEquals(50, large.meta?.cursorMetadata?.maxSize)
         assertNull(ApiError(code = "RANGE_PAGINATION_NOT_SUPPORTED").cursorProblem)
-        assertEquals(CursorProblem.InvalidParameter, ApiError(source = ErrorSource(parameter = "page[after]")).cursorProblem)
+        assertEquals(
+            CursorProblem.InvalidParameter,
+            ApiError(source = ErrorSource(parameter = "page[after]")).cursorProblem,
+        )
         assertNull(ApiError().cursorProblem)
     }
 }

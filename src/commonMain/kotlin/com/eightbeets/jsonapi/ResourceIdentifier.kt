@@ -1,5 +1,6 @@
 package com.eightbeets.jsonapi
 
+import dev.drewhamilton.poko.Poko
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonObject
 
@@ -12,22 +13,22 @@ import kotlinx.serialization.json.JsonObject
  * @property meta non-standard information
  */
 @Serializable
-data class ResourceIdentifier(
-    val type: String,
-    val id: String? = null,
-    val lid: String? = null,
-    val meta: JsonObject? = null,
+@Poko public class ResourceIdentifier(
+    public val type: String,
+    public val id: String? = null,
+    public val lid: String? = null,
+    public val meta: JsonObject? = null,
 ) {
     init {
         require(id != null || lid != null) { "A reference needs id or lid" }
     }
 
     /** The server [id]. Throws if it is absent. */
-    val requiredId: String get() = requireNotNull(id)
+    public val requiredId: String get() = requireNotNull(id)
 
     internal fun key() = when {
         id != null && lid != null -> ResourceIdentifier(type, id)
-        meta != null -> copy(meta = null)
+        meta != null -> ResourceIdentifier(type, id, lid)
         else -> this
     }
 }

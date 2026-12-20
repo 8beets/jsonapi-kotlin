@@ -1,5 +1,6 @@
 package com.eightbeets.jsonapi
 
+import dev.drewhamilton.poko.Poko
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.MapSerializer
@@ -13,10 +14,10 @@ import kotlinx.serialization.json.JsonTransformingSerializer
 import kotlinx.serialization.json.buildJsonObject
 
 /** Links by name. An explicit null means that the link does not exist. */
-typealias Links = Map<String, Link?>
+public typealias Links = Map<String, Link?>
 
 internal object LinksSerializer : KSerializer<Links> by
-    MapSerializer(String.serializer(), LinkSerializer.nullable)
+MapSerializer(String.serializer(), LinkSerializer.nullable)
 
 /**
  * A JSON:API link. A plain string link only has [href].
@@ -30,14 +31,14 @@ internal object LinksSerializer : KSerializer<Links> by
  * @property meta non-standard information
  */
 @Serializable
-data class Link(
-    val href: String,
-    val rel: String? = null,
-    val describedby: JsonElement? = null,
-    val title: String? = null,
-    val type: String? = null,
-    val hreflang: List<String> = emptyList(),
-    val meta: JsonObject? = null,
+@Poko public class Link(
+    public val href: String,
+    public val rel: String? = null,
+    public val describedby: JsonElement? = null,
+    public val title: String? = null,
+    public val type: String? = null,
+    public val hreflang: List<String> = emptyList(),
+    public val meta: JsonObject? = null,
 )
 
 /** Normalize both JSON:API link forms and the single-language shorthand. */

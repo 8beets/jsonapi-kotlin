@@ -27,7 +27,11 @@ class QueryTest {
             assertEquals("20", parameters["page[size]"])
             respond("""{"data":[]}""")
         }.use { engine ->
-            JsonApiClient(root, BearerAuth("token"), "en", engine).use { client ->
+            JsonApiClient(root) {
+                auth = BearerAuth("token")
+                language = "en"
+                this.engine = engine
+            }.use { client ->
                 client.get("items") {
                     filter("q", "a+b & tea")
                     include("author")
@@ -55,10 +59,16 @@ class QueryTest {
             if (second) assertNull(request.url.parameters["filter[q]"])
             val next = if (second) "null" else "\"?cursor=abc\""
             val id = if (second) "2" else "1"
-            respond("""{"data":[{"type":"articles","id":"$id","attributes":{"title":"Tea","extra":1}}],
-              "links":{"next":$next}}""")
+            respond(
+                """{"data":[{"type":"articles","id":"$id","attributes":{"title":"Tea","extra":1}}],
+              "links":{"next":$next}}""",
+            )
         }.use { engine ->
-            JsonApiClient(root, BearerAuth("token"), "en", engine).use { client ->
+            JsonApiClient(root) {
+                auth = BearerAuth("token")
+                language = "en"
+                this.engine = engine
+            }.use { client ->
                 val rows = client.resources("items", articles) { filter("q", "tea") }
                 assertEquals(0, requests)
                 assertEquals(Article("Tea"), rows.first().attributes)
@@ -82,9 +92,16 @@ class QueryTest {
                 check(++requests == 1)
                 respond("""{"data":[],"links":{"next":"$next"}}""")
             }.use { engine ->
-                JsonApiClient(root, BearerAuth("token"), "en", engine).use { client ->
-                    if (next.startsWith(root)) assertFailsWith<IllegalStateException> { client.pages("items").toList() }
-                    else assertFailsWith<IllegalArgumentException> { client.pages("items").toList() }
+                JsonApiClient(root) {
+                    auth = BearerAuth("token")
+                    language = "en"
+                    this.engine = engine
+                }.use { client ->
+                    if (next.startsWith(root)) {
+                        assertFailsWith<JsonApiProtocolException> { client.pages("items").toList() }
+                    } else {
+                        assertFailsWith<IllegalArgumentException> { client.pages("items").toList() }
+                    }
                     assertEquals(1, requests)
                 }
             }
