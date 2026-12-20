@@ -1,6 +1,7 @@
 import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.KotlinMultiplatform
 import com.vanniktech.maven.publish.SourcesJar
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 
 plugins {
@@ -19,8 +20,8 @@ version = releaseVersion.get()
 kotlin {
     @OptIn(ExperimentalAbiValidation::class)
     abiValidation()
-    jvmToolchain(21)
-    jvm()
+    // Target Java 11 bytecode from any JDK 17 or newer, so builds that include this one need no extra JDK.
+    jvm { compilerOptions { jvmTarget = JvmTarget.JVM_11 } }
     iosArm64()
     iosSimulatorArm64()
 
@@ -38,6 +39,8 @@ kotlin {
         jvmTest.dependencies { implementation(libs.ktor.okhttp) }
     }
 }
+
+tasks.withType<JavaCompile>().configureEach { options.release = 11 }
 
 dokka {
     moduleName = "jsonapi"
