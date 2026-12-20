@@ -1,0 +1,100 @@
+{
+  "data": [
+    {
+      "type": "items",
+      "id": "01940000-0000-7000-8000-000000000006",
+      "attributes": {
+        "sortAt": 1735689600123,
+        "feedId": "01940000-0000-7000-8000-000000000002",
+        "feedTitle": "Coffee",
+        "siteUrl": null,
+        "summary": null,
+        "unread": true,
+        "starred": false,
+        "liked": false,
+        "likeCount": 0
+      },
+      "relationships": {
+        "article": {
+          "data": {
+            "type": "articles",
+            "id": "01940000-0000-7000-8000-000000000003"
+          }
+        },
+        "shares": {
+          "data": [
+            {
+              "type": "shares",
+              "id": "01940000-0000-7000-8000-000000000008"
+            }
+          ]
+        }
+      },
+      "meta": {
+        "page": {
+          "cursor": "MTczNTY4OTYwMDEyMzowMTk0MDAwMC0wMDAwLTcwMDAtODAwMC0wMDAwMDAwMDAwMDY="
+        }
+      }
+    },
+    {
+      "type": "items",
+      "id": "01940000-0000-7000-8000-000000000007",
+      "attributes": {
+        "sortAt": 1735689600123,
+        "feedId": "01940000-0000-7000-8000-000000000002",
+        "feedTitle": "Coffee",
+        "siteUrl": null,
+        "summary": null,
+        "unread": true,
+        "starred": false,
+        "liked": false,
+        "likeCount": 0
+      },
+      "relationships": {
+        "article": {
+          "data": {
+            "type": "articles",
+            "id": "01940000-0000-7000-8000-000000000005"
+          }
+        },
+        "shares": {
+          "data": []
+        }
+      },
+      "meta": {
+        "page": {
+          "cursor": "MTczNTY4OTYwMDEyMzowMTk0MDAwMC0wMDAwLTcwMDAtODAwMC0wMDAwMDAwMDAwMDc="
+        }
+      }
+    }
+  ],
+  "links": {
+    "next": null,
+    "prev": null
+  },
+  "included": [
+    {
+      "type": "articles",
+      "id": "01940000-0000-7000-8000-000000000003",
+      "attributes": {
+        "title": "Café",
+        "url": null,
+        "author": null,
+        "publishedAt": 1735689600123
+      }
+    },
+    {
+      "type": "articles",
+      "id": "01940000-0000-7000-8000-000000000005",
+      "attributes": {
+        "title": "Tea",
+        "url": null,
+        "author": null,
+        "publishedAt": null
+      }
+    }
+  ],
+  "meta": {
+    "maxItemId": "01940000-0000-7000-8000-000000000007"
+  }
+}

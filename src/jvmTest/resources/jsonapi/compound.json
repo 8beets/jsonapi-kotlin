@@ -1,0 +1,25 @@
+{
+  "jsonapi": {"version": "1.1"},
+  "data": {
+    "type": "articles", "id": "1",
+    "relationships": {
+      "comments": {"data": [{"type": "comments", "id": "5"}]},
+      "tags": {"links": {"related": "/articles/1/tags"}},
+      "editor": {"data": null},
+      "reactions": {"meta": {"count": 8}}
+    }
+  },
+  "included": [
+    {
+      "type": "comments", "id": "5",
+      "relationships": {
+        "article": {"data": {"type": "articles", "id": "1"}},
+        "author": {"data": {"type": "people", "lid": "draft"}}
+      }
+    },
+    {
+      "type": "people", "id": "7", "lid": "draft",
+      "relationships": {"manager": {"data": {"type": "people", "id": "9"}}}
+    }
+  ]
+}

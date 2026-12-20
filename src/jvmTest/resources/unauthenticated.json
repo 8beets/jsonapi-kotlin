@@ -1,0 +1,9 @@
+{
+  "errors": [
+    {
+      "status": "401",
+      "code": "UNAUTHENTICATED",
+      "title": "Not signed in"
+    }
+  ]
+}

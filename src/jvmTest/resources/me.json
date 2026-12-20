@@ -1,0 +1,19 @@
+{
+  "data": {
+    "type": "accounts",
+    "id": "01940000-0000-7000-8000-000000000001",
+    "attributes": {
+      "email": "reader@example.com",
+      "isAdmin": false,
+      "language": null,
+      "profile": {
+        "username": "reader",
+        "displayName": "Reader",
+        "avatarUrl": null,
+        "bio": null,
+        "website": null,
+        "userId": "01940000-0000-7000-8000-000000000001"
+      }
+    }
+  }
+}

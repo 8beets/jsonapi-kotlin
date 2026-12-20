@@ -1,0 +1,53 @@
+{
+  "data": [
+    {
+      "type": "items",
+      "id": "01940000-0000-7000-8000-000000000007",
+      "attributes": {
+        "sortAt": 1735689600123,
+        "feedId": "01940000-0000-7000-8000-000000000002",
+        "feedTitle": "Coffee",
+        "siteUrl": null,
+        "summary": null,
+        "unread": true,
+        "starred": false,
+        "liked": false,
+        "likeCount": 0
+      },
+      "relationships": {
+        "article": {
+          "data": {
+            "type": "articles",
+            "id": "01940000-0000-7000-8000-000000000005"
+          }
+        },
+        "shares": {
+          "data": []
+        }
+      },
+      "meta": {
+        "page": {
+          "cursor": "MTczNTY4OTYwMDEyMzowMTk0MDAwMC0wMDAwLTcwMDAtODAwMC0wMDAwMDAwMDAwMDc="
+        }
+      }
+    }
+  ],
+  "links": {
+    "next": null,
+    "prev": "https://reader.example/api/v1/items?page%5Bsize%5D=1&include=article%2Cshares.author&page%5Bbefore%5D=MTczNTY4OTYwMDEyMzowMTk0MDAwMC0wMDAwLTcwMDAtODAwMC0wMDAwMDAwMDAwMDc%3D"
+  },
+  "included": [
+    {
+      "type": "articles",
+      "id": "01940000-0000-7000-8000-000000000005",
+      "attributes": {
+        "title": "Tea",
+        "url": null,
+        "author": null,
+        "publishedAt": null,
+        "contentGz": null,
+        "content": "<p>Tea</p>"
+      }
+    }
+  ]
+}

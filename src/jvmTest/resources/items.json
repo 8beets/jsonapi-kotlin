@@ -1,0 +1,103 @@
+{
+  "data": [
+    {
+      "type": "items",
+      "id": "01940000-0000-7000-8000-000000000006",
+      "attributes": {
+        "sortAt": 1735689600123,
+        "feedId": "01940000-0000-7000-8000-000000000002",
+        "feedTitle": "Coffee",
+        "siteUrl": null,
+        "summary": null,
+        "unread": true,
+        "starred": false,
+        "liked": false,
+        "likeCount": 0
+      },
+      "relationships": {
+        "article": {
+          "data": {
+            "type": "articles",
+            "id": "01940000-0000-7000-8000-000000000003"
+          }
+        },
+        "shares": {
+          "data": [
+            {
+              "type": "shares",
+              "id": "01940000-0000-7000-8000-000000000008"
+            }
+          ]
+        }
+      },
+      "meta": {
+        "page": {
+          "cursor": "MTczNTY4OTYwMDEyMzowMTk0MDAwMC0wMDAwLTcwMDAtODAwMC0wMDAwMDAwMDAwMDY="
+        }
+      }
+    }
+  ],
+  "links": {
+    "next": "https://reader.example/api/v1/items?page%5Bsize%5D=1&include=article%2Cshares.author&page%5Bafter%5D=MTczNTY4OTYwMDEyMzowMTk0MDAwMC0wMDAwLTcwMDAtODAwMC0wMDAwMDAwMDAwMDY%3D",
+    "prev": null
+  },
+  "included": [
+    {
+      "type": "articles",
+      "id": "01940000-0000-7000-8000-000000000003",
+      "attributes": {
+        "title": "Café",
+        "url": null,
+        "author": null,
+        "publishedAt": 1735689600123,
+        "contentGz": "1F8B0800000000000003B329B0734E4C3BBC52E1D18CA936FA05760035DDE6EE10000000",
+        "content": null
+      }
+    },
+    {
+      "type": "shares",
+      "id": "01940000-0000-7000-8000-000000000008",
+      "attributes": {
+        "note": null,
+        "visibility": "public",
+        "createdAt": 1735689600123,
+        "updatedAt": 1735689600123,
+        "commentsDisabled": false,
+        "commentCount": 1,
+        "via": null,
+        "audience": [],
+        "conversation": {
+          "following": false,
+          "muted": false,
+          "unread": 0
+        }
+      },
+      "relationships": {
+        "author": {
+          "data": {
+            "type": "people",
+            "id": "01940000-0000-7000-8000-000000000001"
+          }
+        },
+        "article": {
+          "data": {
+            "type": "articles",
+            "id": "01940000-0000-7000-8000-000000000003"
+          }
+        }
+      }
+    },
+    {
+      "type": "people",
+      "id": "01940000-0000-7000-8000-000000000001",
+      "attributes": {
+        "username": "reader",
+        "displayName": "Reader",
+        "avatarUrl": null
+      }
+    }
+  ],
+  "meta": {
+    "maxItemId": "01940000-0000-7000-8000-000000000007"
+  }
+}

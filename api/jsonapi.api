@@ -1,0 +1,719 @@
+public final class com/eightbeets/jsonapi/ApiError {
+	public static final field Companion Lcom/eightbeets/jsonapi/ApiError$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/eightbeets/jsonapi/ErrorSource;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lkotlinx/serialization/json/JsonObject;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/eightbeets/jsonapi/ErrorSource;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Lcom/eightbeets/jsonapi/ErrorSource;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/util/Map;
+	public final fun component8 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/eightbeets/jsonapi/ErrorSource;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lkotlinx/serialization/json/JsonObject;)Lcom/eightbeets/jsonapi/ApiError;
+	public static synthetic fun copy$default (Lcom/eightbeets/jsonapi/ApiError;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/eightbeets/jsonapi/ErrorSource;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Lcom/eightbeets/jsonapi/ApiError;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getDetail ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLinks ()Ljava/util/Map;
+	public final fun getMeta ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getSource ()Lcom/eightbeets/jsonapi/ErrorSource;
+	public final fun getStatus ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/eightbeets/jsonapi/ApiError$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/eightbeets/jsonapi/ApiError$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/eightbeets/jsonapi/ApiError;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/eightbeets/jsonapi/ApiError;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/eightbeets/jsonapi/ApiError$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/eightbeets/jsonapi/ApiException : java/lang/Exception {
+	public fun <init> (ILjava/util/List;Ljava/lang/Long;Lcom/eightbeets/jsonapi/ErrorDocument;)V
+	public synthetic fun <init> (ILjava/util/List;Ljava/lang/Long;Lcom/eightbeets/jsonapi/ErrorDocument;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getDocument ()Lcom/eightbeets/jsonapi/ErrorDocument;
+	public final fun getErrors ()Ljava/util/List;
+	public final fun getRetryAfterSeconds ()Ljava/lang/Long;
+	public final fun getStatus ()I
+}
+
+public abstract interface class com/eightbeets/jsonapi/ApiResult {
+}
+
+public final class com/eightbeets/jsonapi/ApiResult$Accepted : com/eightbeets/jsonapi/ApiResult {
+	public fun <init> (Lcom/eightbeets/jsonapi/Document;Ljava/lang/String;)V
+	public final fun component1 ()Lcom/eightbeets/jsonapi/Document;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Lcom/eightbeets/jsonapi/Document;Ljava/lang/String;)Lcom/eightbeets/jsonapi/ApiResult$Accepted;
+	public static synthetic fun copy$default (Lcom/eightbeets/jsonapi/ApiResult$Accepted;Lcom/eightbeets/jsonapi/Document;Ljava/lang/String;ILjava/lang/Object;)Lcom/eightbeets/jsonapi/ApiResult$Accepted;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDocument ()Lcom/eightbeets/jsonapi/Document;
+	public final fun getLocation ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/eightbeets/jsonapi/ApiResult$Created : com/eightbeets/jsonapi/ApiResult {
+	public fun <init> (Lcom/eightbeets/jsonapi/Document;Ljava/lang/String;)V
+	public final fun component1 ()Lcom/eightbeets/jsonapi/Document;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Lcom/eightbeets/jsonapi/Document;Ljava/lang/String;)Lcom/eightbeets/jsonapi/ApiResult$Created;
+	public static synthetic fun copy$default (Lcom/eightbeets/jsonapi/ApiResult$Created;Lcom/eightbeets/jsonapi/Document;Ljava/lang/String;ILjava/lang/Object;)Lcom/eightbeets/jsonapi/ApiResult$Created;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDocument ()Lcom/eightbeets/jsonapi/Document;
+	public final fun getLocation ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/eightbeets/jsonapi/ApiResult$Failure : com/eightbeets/jsonapi/ApiResult {
+	public fun <init> (Lcom/eightbeets/jsonapi/ApiException;)V
+	public final fun component1 ()Lcom/eightbeets/jsonapi/ApiException;
+	public final fun copy (Lcom/eightbeets/jsonapi/ApiException;)Lcom/eightbeets/jsonapi/ApiResult$Failure;
+	public static synthetic fun copy$default (Lcom/eightbeets/jsonapi/ApiResult$Failure;Lcom/eightbeets/jsonapi/ApiException;ILjava/lang/Object;)Lcom/eightbeets/jsonapi/ApiResult$Failure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Lcom/eightbeets/jsonapi/ApiException;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/eightbeets/jsonapi/ApiResult$NoContent : com/eightbeets/jsonapi/ApiResult {
+	public static final field INSTANCE Lcom/eightbeets/jsonapi/ApiResult$NoContent;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/eightbeets/jsonapi/ApiResult$Ok : com/eightbeets/jsonapi/ApiResult {
+	public fun <init> (Lcom/eightbeets/jsonapi/Document;)V
+	public final fun component1 ()Lcom/eightbeets/jsonapi/Document;
+	public final fun copy (Lcom/eightbeets/jsonapi/Document;)Lcom/eightbeets/jsonapi/ApiResult$Ok;
+	public static synthetic fun copy$default (Lcom/eightbeets/jsonapi/ApiResult$Ok;Lcom/eightbeets/jsonapi/Document;ILjava/lang/Object;)Lcom/eightbeets/jsonapi/ApiResult$Ok;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDocument ()Lcom/eightbeets/jsonapi/Document;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/eightbeets/jsonapi/ApiResultKt {
+	public static final fun documentOrThrow (Lcom/eightbeets/jsonapi/ApiResult;)Lcom/eightbeets/jsonapi/Document;
+}
+
+public abstract class com/eightbeets/jsonapi/Auth {
+	public synthetic fun <init> (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class com/eightbeets/jsonapi/BearerAuth : com/eightbeets/jsonapi/Auth {
+	public fun <init> (Ljava/lang/String;)V
+	public fun <init> (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public abstract interface class com/eightbeets/jsonapi/Conditional {
+}
+
+public final class com/eightbeets/jsonapi/Conditional$Modified : com/eightbeets/jsonapi/Conditional {
+	public fun <init> (Ljava/lang/Object;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/Object;Ljava/lang/String;)Lcom/eightbeets/jsonapi/Conditional$Modified;
+	public static synthetic fun copy$default (Lcom/eightbeets/jsonapi/Conditional$Modified;Ljava/lang/Object;Ljava/lang/String;ILjava/lang/Object;)Lcom/eightbeets/jsonapi/Conditional$Modified;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEtag ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/eightbeets/jsonapi/Conditional$NotModified : com/eightbeets/jsonapi/Conditional {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/eightbeets/jsonapi/Conditional$NotModified;
+	public static synthetic fun copy$default (Lcom/eightbeets/jsonapi/Conditional$NotModified;Ljava/lang/String;ILjava/lang/Object;)Lcom/eightbeets/jsonapi/Conditional$NotModified;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEtag ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/eightbeets/jsonapi/CursorMetadata {
+	public static final field Companion Lcom/eightbeets/jsonapi/CursorMetadata$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Long;Lcom/eightbeets/jsonapi/EstimatedTotal;ZLjava/lang/String;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Ljava/lang/Long;Lcom/eightbeets/jsonapi/EstimatedTotal;ZLjava/lang/String;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Long;
+	public final fun component2 ()Lcom/eightbeets/jsonapi/EstimatedTotal;
+	public final fun component3 ()Z
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/Integer;
+	public final fun copy (Ljava/lang/Long;Lcom/eightbeets/jsonapi/EstimatedTotal;ZLjava/lang/String;Ljava/lang/Integer;)Lcom/eightbeets/jsonapi/CursorMetadata;
+	public static synthetic fun copy$default (Lcom/eightbeets/jsonapi/CursorMetadata;Ljava/lang/Long;Lcom/eightbeets/jsonapi/EstimatedTotal;ZLjava/lang/String;Ljava/lang/Integer;ILjava/lang/Object;)Lcom/eightbeets/jsonapi/CursorMetadata;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCursor ()Ljava/lang/String;
+	public final fun getEstimatedTotal ()Lcom/eightbeets/jsonapi/EstimatedTotal;
+	public final fun getMaxSize ()Ljava/lang/Integer;
+	public final fun getRangeTruncated ()Z
+	public final fun getTotal ()Ljava/lang/Long;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/eightbeets/jsonapi/CursorMetadata$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/eightbeets/jsonapi/CursorMetadata$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/eightbeets/jsonapi/CursorMetadata;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/eightbeets/jsonapi/CursorMetadata;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/eightbeets/jsonapi/CursorMetadata$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/eightbeets/jsonapi/CursorPage {
+	public final fun getDocument ()Lcom/eightbeets/jsonapi/Document;
+	public final fun getMetadata ()Lcom/eightbeets/jsonapi/CursorMetadata;
+	public final fun getResources ()Ljava/util/List;
+	public final fun next (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun previous (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/eightbeets/jsonapi/CursorPageKt {
+	public static final field CURSOR_PROFILE Ljava/lang/String;
+	public static final fun after (Lcom/eightbeets/jsonapi/Query;Ljava/lang/String;)V
+	public static final fun before (Lcom/eightbeets/jsonapi/Query;Ljava/lang/String;)V
+	public static final fun cursorPage (Lcom/eightbeets/jsonapi/JsonApiClient;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun cursorPage$default (Lcom/eightbeets/jsonapi/JsonApiClient;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static final fun cursorPages (Lcom/eightbeets/jsonapi/JsonApiClient;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun cursorPages$default (Lcom/eightbeets/jsonapi/JsonApiClient;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public static final fun getCursor (Lcom/eightbeets/jsonapi/Resource;)Ljava/lang/String;
+	public static final fun getCursorMetadata (Lkotlinx/serialization/json/JsonObject;)Lcom/eightbeets/jsonapi/CursorMetadata;
+	public static final fun getCursorProblem (Lcom/eightbeets/jsonapi/ApiError;)Lcom/eightbeets/jsonapi/CursorProblem;
+	public static final fun size (Lcom/eightbeets/jsonapi/Query;I)V
+}
+
+public final class com/eightbeets/jsonapi/CursorProblem : java/lang/Enum {
+	public static final field InvalidParameter Lcom/eightbeets/jsonapi/CursorProblem;
+	public static final field MaxSizeExceeded Lcom/eightbeets/jsonapi/CursorProblem;
+	public static final field RangeNotSupported Lcom/eightbeets/jsonapi/CursorProblem;
+	public static final field UnsupportedSort Lcom/eightbeets/jsonapi/CursorProblem;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/eightbeets/jsonapi/CursorProblem;
+	public static fun values ()[Lcom/eightbeets/jsonapi/CursorProblem;
+}
+
+public final class com/eightbeets/jsonapi/DecodedResource {
+	public fun <init> (Lcom/eightbeets/jsonapi/Resource;Ljava/lang/Object;)V
+	public final fun component1 ()Lcom/eightbeets/jsonapi/Resource;
+	public final fun component2 ()Ljava/lang/Object;
+	public final fun copy (Lcom/eightbeets/jsonapi/Resource;Ljava/lang/Object;)Lcom/eightbeets/jsonapi/DecodedResource;
+	public static synthetic fun copy$default (Lcom/eightbeets/jsonapi/DecodedResource;Lcom/eightbeets/jsonapi/Resource;Ljava/lang/Object;ILjava/lang/Object;)Lcom/eightbeets/jsonapi/DecodedResource;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttributes ()Ljava/lang/Object;
+	public final fun getResource ()Lcom/eightbeets/jsonapi/Resource;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/eightbeets/jsonapi/DecodedResourceKt {
+	public static final fun decode (Lcom/eightbeets/jsonapi/Resource;Lcom/eightbeets/jsonapi/ResourceType;)Lcom/eightbeets/jsonapi/DecodedResource;
+	public static final fun pages (Lcom/eightbeets/jsonapi/JsonApiClient;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun pages$default (Lcom/eightbeets/jsonapi/JsonApiClient;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public static final fun resources (Lcom/eightbeets/jsonapi/JsonApiClient;Ljava/lang/String;Lcom/eightbeets/jsonapi/ResourceType;Lkotlin/jvm/functions/Function1;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun resources$default (Lcom/eightbeets/jsonapi/JsonApiClient;Ljava/lang/String;Lcom/eightbeets/jsonapi/ResourceType;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class com/eightbeets/jsonapi/Direction : java/lang/Enum {
+	public static final field Ascending Lcom/eightbeets/jsonapi/Direction;
+	public static final field Descending Lcom/eightbeets/jsonapi/Direction;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/eightbeets/jsonapi/Direction;
+	public static fun values ()[Lcom/eightbeets/jsonapi/Direction;
+}
+
+public final class com/eightbeets/jsonapi/Document {
+	public static final field Companion Lcom/eightbeets/jsonapi/Document$Companion;
+	public fun <init> ()V
+	public fun <init> (Lkotlinx/serialization/json/JsonElement;Lkotlinx/serialization/json/JsonObject;Ljava/util/Map;Ljava/util/List;Lcom/eightbeets/jsonapi/JsonApiInfo;)V
+	public synthetic fun <init> (Lkotlinx/serialization/json/JsonElement;Lkotlinx/serialization/json/JsonObject;Ljava/util/Map;Ljava/util/List;Lcom/eightbeets/jsonapi/JsonApiInfo;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun get (Lcom/eightbeets/jsonapi/ResourceIdentifier;)Lcom/eightbeets/jsonapi/Resource;
+	public final fun getData ()Lkotlinx/serialization/json/JsonElement;
+	public final fun getExtendedDocument ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getExtensions ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getJsonapi ()Lcom/eightbeets/jsonapi/JsonApiInfo;
+	public final fun getLinks ()Ljava/util/Map;
+	public final fun getMeta ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getResources ()Ljava/util/List;
+	public final fun related (Lcom/eightbeets/jsonapi/Resource;Ljava/lang/String;)Ljava/util/List;
+	public final fun single ()Lcom/eightbeets/jsonapi/Resource;
+}
+
+public final synthetic class com/eightbeets/jsonapi/Document$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/eightbeets/jsonapi/Document$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/eightbeets/jsonapi/Document;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/eightbeets/jsonapi/Document;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/eightbeets/jsonapi/Document$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/eightbeets/jsonapi/Endpoint {
+	public fun <init> (Lcom/eightbeets/jsonapi/JsonApiClient;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/KSerializer;)V
+	public final fun create (Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun delete (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun delete (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun find (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun find$default (Lcom/eightbeets/jsonapi/Endpoint;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun findIfChanged (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun findIfChanged$default (Lcom/eightbeets/jsonapi/Endpoint;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun list (Lkotlin/jvm/functions/Function1;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun list$default (Lcom/eightbeets/jsonapi/Endpoint;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public final fun patch (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun patch (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/eightbeets/jsonapi/EndpointQuery {
+	public final fun fields ([Lkotlin/reflect/KProperty1;)V
+	public final fun query (Lkotlin/jvm/functions/Function1;)V
+	public final fun sort (Lkotlin/reflect/KProperty1;Lcom/eightbeets/jsonapi/Direction;)V
+	public static synthetic fun sort$default (Lcom/eightbeets/jsonapi/EndpointQuery;Lkotlin/reflect/KProperty1;Lcom/eightbeets/jsonapi/Direction;ILjava/lang/Object;)V
+}
+
+public final class com/eightbeets/jsonapi/ErrorDocument {
+	public static final field Companion Lcom/eightbeets/jsonapi/ErrorDocument$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Lkotlinx/serialization/json/JsonObject;Ljava/util/Map;Lcom/eightbeets/jsonapi/JsonApiInfo;)V
+	public synthetic fun <init> (Ljava/util/List;Lkotlinx/serialization/json/JsonObject;Ljava/util/Map;Lcom/eightbeets/jsonapi/JsonApiInfo;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun component4 ()Lcom/eightbeets/jsonapi/JsonApiInfo;
+	public final fun copy (Ljava/util/List;Lkotlinx/serialization/json/JsonObject;Ljava/util/Map;Lcom/eightbeets/jsonapi/JsonApiInfo;)Lcom/eightbeets/jsonapi/ErrorDocument;
+	public static synthetic fun copy$default (Lcom/eightbeets/jsonapi/ErrorDocument;Ljava/util/List;Lkotlinx/serialization/json/JsonObject;Ljava/util/Map;Lcom/eightbeets/jsonapi/JsonApiInfo;ILjava/lang/Object;)Lcom/eightbeets/jsonapi/ErrorDocument;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getErrors ()Ljava/util/List;
+	public final fun getJsonapi ()Lcom/eightbeets/jsonapi/JsonApiInfo;
+	public final fun getLinks ()Ljava/util/Map;
+	public final fun getMeta ()Lkotlinx/serialization/json/JsonObject;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/eightbeets/jsonapi/ErrorDocument$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/eightbeets/jsonapi/ErrorDocument$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/eightbeets/jsonapi/ErrorDocument;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/eightbeets/jsonapi/ErrorDocument;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/eightbeets/jsonapi/ErrorDocument$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/eightbeets/jsonapi/ErrorSource {
+	public static final field Companion Lcom/eightbeets/jsonapi/ErrorSource$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/eightbeets/jsonapi/ErrorSource;
+	public static synthetic fun copy$default (Lcom/eightbeets/jsonapi/ErrorSource;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/eightbeets/jsonapi/ErrorSource;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHeader ()Ljava/lang/String;
+	public final fun getParameter ()Ljava/lang/String;
+	public final fun getPointer ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/eightbeets/jsonapi/ErrorSource$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/eightbeets/jsonapi/ErrorSource$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/eightbeets/jsonapi/ErrorSource;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/eightbeets/jsonapi/ErrorSource;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/eightbeets/jsonapi/ErrorSource$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/eightbeets/jsonapi/EstimatedTotal {
+	public static final field Companion Lcom/eightbeets/jsonapi/EstimatedTotal$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Long;)V
+	public synthetic fun <init> (Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Long;
+	public final fun copy (Ljava/lang/Long;)Lcom/eightbeets/jsonapi/EstimatedTotal;
+	public static synthetic fun copy$default (Lcom/eightbeets/jsonapi/EstimatedTotal;Ljava/lang/Long;ILjava/lang/Object;)Lcom/eightbeets/jsonapi/EstimatedTotal;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBestGuess ()Ljava/lang/Long;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/eightbeets/jsonapi/EstimatedTotal$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/eightbeets/jsonapi/EstimatedTotal$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/eightbeets/jsonapi/EstimatedTotal;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/eightbeets/jsonapi/EstimatedTotal;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/eightbeets/jsonapi/EstimatedTotal$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/eightbeets/jsonapi/HeaderAuth : com/eightbeets/jsonapi/Auth {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class com/eightbeets/jsonapi/JsonApiClient : java/lang/AutoCloseable {
+	public fun <init> (Ljava/lang/String;Lcom/eightbeets/jsonapi/Auth;Ljava/lang/String;Lio/ktor/client/engine/HttpClientEngine;Lcom/eightbeets/jsonapi/Negotiation;Lcom/eightbeets/jsonapi/Validation;IIZ)V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/eightbeets/jsonapi/Auth;Ljava/lang/String;Lio/ktor/client/engine/HttpClientEngine;Lcom/eightbeets/jsonapi/Negotiation;Lcom/eightbeets/jsonapi/Validation;IIZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun close ()V
+	public final fun get (Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun get$default (Lcom/eightbeets/jsonapi/JsonApiClient;Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun getIfChanged (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getIfChanged$default (Lcom/eightbeets/jsonapi/JsonApiClient;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun getResult (Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getResult$default (Lcom/eightbeets/jsonapi/JsonApiClient;Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun page (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun page$default (Lcom/eightbeets/jsonapi/JsonApiClient;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun replaceToOne (Ljava/lang/String;Lcom/eightbeets/jsonapi/ResourceIdentifier;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun replaceToOne (Ljava/lang/String;Lcom/eightbeets/jsonapi/ResourceIdentifier;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun updateToMany (Ljava/lang/String;Lio/ktor/http/HttpMethod;Ljava/util/List;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun updateToMany (Ljava/lang/String;Lio/ktor/http/HttpMethod;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun write (Lio/ktor/http/HttpMethod;Ljava/lang/String;Lcom/eightbeets/jsonapi/Resource;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun write$default (Lcom/eightbeets/jsonapi/JsonApiClient;Lio/ktor/http/HttpMethod;Ljava/lang/String;Lcom/eightbeets/jsonapi/Resource;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun writeOne (Lio/ktor/http/HttpMethod;Ljava/lang/String;Lcom/eightbeets/jsonapi/Resource;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun writeResult (Lio/ktor/http/HttpMethod;Ljava/lang/String;Lcom/eightbeets/jsonapi/Resource;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun writeResult (Lio/ktor/http/HttpMethod;Ljava/lang/String;Lcom/eightbeets/jsonapi/Resource;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun writeResult$default (Lcom/eightbeets/jsonapi/JsonApiClient;Lio/ktor/http/HttpMethod;Ljava/lang/String;Lcom/eightbeets/jsonapi/Resource;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public abstract interface annotation class com/eightbeets/jsonapi/JsonApiDsl : java/lang/annotation/Annotation {
+}
+
+public final class com/eightbeets/jsonapi/JsonApiInfo {
+	public static final field Companion Lcom/eightbeets/jsonapi/JsonApiInfo$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lkotlinx/serialization/json/JsonObject;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lkotlinx/serialization/json/JsonObject;)Lcom/eightbeets/jsonapi/JsonApiInfo;
+	public static synthetic fun copy$default (Lcom/eightbeets/jsonapi/JsonApiInfo;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Lcom/eightbeets/jsonapi/JsonApiInfo;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExt ()Ljava/util/List;
+	public final fun getMeta ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getProfile ()Ljava/util/List;
+	public final fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/eightbeets/jsonapi/JsonApiInfo$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/eightbeets/jsonapi/JsonApiInfo$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/eightbeets/jsonapi/JsonApiInfo;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/eightbeets/jsonapi/JsonApiInfo;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/eightbeets/jsonapi/JsonApiInfo$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/eightbeets/jsonapi/Link {
+	public static final field Companion Lcom/eightbeets/jsonapi/Link$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlinx/serialization/json/JsonObject;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lkotlinx/serialization/json/JsonElement;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/util/List;
+	public final fun component7 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlinx/serialization/json/JsonObject;)Lcom/eightbeets/jsonapi/Link;
+	public static synthetic fun copy$default (Lcom/eightbeets/jsonapi/Link;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Lcom/eightbeets/jsonapi/Link;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescribedby ()Lkotlinx/serialization/json/JsonElement;
+	public final fun getHref ()Ljava/lang/String;
+	public final fun getHreflang ()Ljava/util/List;
+	public final fun getMeta ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getRel ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/eightbeets/jsonapi/Link$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/eightbeets/jsonapi/Link$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/eightbeets/jsonapi/Link;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/eightbeets/jsonapi/Link;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/eightbeets/jsonapi/Link$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class com/eightbeets/jsonapi/Linkage {
+}
+
+public final class com/eightbeets/jsonapi/Linkage$Many : com/eightbeets/jsonapi/Linkage {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lcom/eightbeets/jsonapi/Linkage$Many;
+	public static synthetic fun copy$default (Lcom/eightbeets/jsonapi/Linkage$Many;Ljava/util/List;ILjava/lang/Object;)Lcom/eightbeets/jsonapi/Linkage$Many;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValues ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/eightbeets/jsonapi/Linkage$Null : com/eightbeets/jsonapi/Linkage {
+	public static final field INSTANCE Lcom/eightbeets/jsonapi/Linkage$Null;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/eightbeets/jsonapi/Linkage$Omitted : com/eightbeets/jsonapi/Linkage {
+	public static final field INSTANCE Lcom/eightbeets/jsonapi/Linkage$Omitted;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/eightbeets/jsonapi/Linkage$One : com/eightbeets/jsonapi/Linkage {
+	public fun <init> (Ljava/lang/Object;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun copy (Ljava/lang/Object;)Lcom/eightbeets/jsonapi/Linkage$One;
+	public static synthetic fun copy$default (Lcom/eightbeets/jsonapi/Linkage$One;Ljava/lang/Object;ILjava/lang/Object;)Lcom/eightbeets/jsonapi/Linkage$One;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/eightbeets/jsonapi/LinkageKt {
+	public static final fun linkage (Lcom/eightbeets/jsonapi/Resource;Ljava/lang/String;)Lcom/eightbeets/jsonapi/Linkage;
+	public static final fun map (Lcom/eightbeets/jsonapi/Linkage;Lkotlin/jvm/functions/Function1;)Lcom/eightbeets/jsonapi/Linkage;
+	public static final fun related (Lcom/eightbeets/jsonapi/Document;Lcom/eightbeets/jsonapi/Resource;Ljava/lang/String;Lcom/eightbeets/jsonapi/ResourceType;)Lcom/eightbeets/jsonapi/Linkage;
+}
+
+public final class com/eightbeets/jsonapi/Negotiation {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Set;Ljava/util/Set;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/Set;Ljava/util/Set;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class com/eightbeets/jsonapi/Negotiation$Preference {
+	public fun <init> (Lcom/eightbeets/jsonapi/Negotiation;I)V
+}
+
+public final class com/eightbeets/jsonapi/Patch {
+	public final fun field (Ljava/lang/String;Lkotlinx/serialization/KSerializer;)Lcom/eightbeets/jsonapi/PatchField;
+}
+
+public final class com/eightbeets/jsonapi/PatchField {
+	public final fun set (Ljava/lang/Object;)V
+}
+
+public final class com/eightbeets/jsonapi/PatchKt {
+	public static final fun clear (Lcom/eightbeets/jsonapi/PatchField;)V
+}
+
+public final class com/eightbeets/jsonapi/Query {
+	public final fun fields (Lcom/eightbeets/jsonapi/ResourceType;[Lkotlin/reflect/KProperty1;)V
+	public final fun fields (Ljava/lang/String;Lkotlin/reflect/KProperty1;[Lkotlin/reflect/KProperty1;)V
+	public final fun fields (Ljava/lang/String;[Ljava/lang/String;)V
+	public final fun filter (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun include ([Ljava/lang/String;)V
+	public final fun page (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun sort (Ljava/lang/String;Lcom/eightbeets/jsonapi/Direction;)V
+	public static synthetic fun sort$default (Lcom/eightbeets/jsonapi/Query;Ljava/lang/String;Lcom/eightbeets/jsonapi/Direction;ILjava/lang/Object;)V
+}
+
+public final class com/eightbeets/jsonapi/QueryKt {
+	public static final fun get (Lcom/eightbeets/jsonapi/JsonApiClient;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun query (Lkotlin/jvm/functions/Function1;)Ljava/util/Map;
+}
+
+public final class com/eightbeets/jsonapi/Related {
+	public fun <init> (Lcom/eightbeets/jsonapi/ResourceIdentifier;Lcom/eightbeets/jsonapi/DecodedResource;)V
+	public final fun component1 ()Lcom/eightbeets/jsonapi/ResourceIdentifier;
+	public final fun component2 ()Lcom/eightbeets/jsonapi/DecodedResource;
+	public final fun copy (Lcom/eightbeets/jsonapi/ResourceIdentifier;Lcom/eightbeets/jsonapi/DecodedResource;)Lcom/eightbeets/jsonapi/Related;
+	public static synthetic fun copy$default (Lcom/eightbeets/jsonapi/Related;Lcom/eightbeets/jsonapi/ResourceIdentifier;Lcom/eightbeets/jsonapi/DecodedResource;ILjava/lang/Object;)Lcom/eightbeets/jsonapi/Related;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIdentifier ()Lcom/eightbeets/jsonapi/ResourceIdentifier;
+	public final fun getIncluded ()Lcom/eightbeets/jsonapi/DecodedResource;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/eightbeets/jsonapi/Relationship {
+	public static final field Companion Lcom/eightbeets/jsonapi/Relationship$Companion;
+	public fun <init> ()V
+	public fun <init> (Lkotlinx/serialization/json/JsonElement;Ljava/util/Map;Lkotlinx/serialization/json/JsonObject;)V
+	public synthetic fun <init> (Lkotlinx/serialization/json/JsonElement;Ljava/util/Map;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lkotlinx/serialization/json/JsonElement;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun component3 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Lkotlinx/serialization/json/JsonElement;Ljava/util/Map;Lkotlinx/serialization/json/JsonObject;)Lcom/eightbeets/jsonapi/Relationship;
+	public static synthetic fun copy$default (Lcom/eightbeets/jsonapi/Relationship;Lkotlinx/serialization/json/JsonElement;Ljava/util/Map;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Lcom/eightbeets/jsonapi/Relationship;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getData ()Lkotlinx/serialization/json/JsonElement;
+	public final fun getLinks ()Ljava/util/Map;
+	public final fun getMeta ()Lkotlinx/serialization/json/JsonObject;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/eightbeets/jsonapi/Relationship$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/eightbeets/jsonapi/Resource {
+	public static final field Companion Lcom/eightbeets/jsonapi/Resource$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/util/Map;Ljava/util/Map;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/util/Map;Ljava/util/Map;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component4 ()Ljava/util/Map;
+	public final fun component5 ()Ljava/util/Map;
+	public final fun component6 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/util/Map;Ljava/util/Map;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)Lcom/eightbeets/jsonapi/Resource;
+	public static synthetic fun copy$default (Lcom/eightbeets/jsonapi/Resource;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/util/Map;Ljava/util/Map;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILjava/lang/Object;)Lcom/eightbeets/jsonapi/Resource;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttributes ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLid ()Ljava/lang/String;
+	public final fun getLinks ()Ljava/util/Map;
+	public final fun getMeta ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getRelationships ()Ljava/util/Map;
+	public final fun getRequiredId ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun reference (Ljava/lang/String;)Lcom/eightbeets/jsonapi/ResourceIdentifier;
+	public final fun references (Ljava/lang/String;)Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/eightbeets/jsonapi/Resource$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/eightbeets/jsonapi/Resource$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/eightbeets/jsonapi/Resource;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/eightbeets/jsonapi/Resource;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/eightbeets/jsonapi/Resource$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/eightbeets/jsonapi/ResourceIdentifier {
+	public static final field Companion Lcom/eightbeets/jsonapi/ResourceIdentifier$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)Lcom/eightbeets/jsonapi/ResourceIdentifier;
+	public static synthetic fun copy$default (Lcom/eightbeets/jsonapi/ResourceIdentifier;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Lcom/eightbeets/jsonapi/ResourceIdentifier;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLid ()Ljava/lang/String;
+	public final fun getMeta ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getRequiredId ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/eightbeets/jsonapi/ResourceIdentifier$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/eightbeets/jsonapi/ResourceIdentifier$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/eightbeets/jsonapi/ResourceIdentifier;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/eightbeets/jsonapi/ResourceIdentifier;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/eightbeets/jsonapi/ResourceIdentifier$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/eightbeets/jsonapi/ResourceType {
+	public fun <init> (Ljava/lang/String;Lkotlinx/serialization/DeserializationStrategy;)V
+	public final fun getName ()Ljava/lang/String;
+}
+
+public final class com/eightbeets/jsonapi/Validation : java/lang/Enum {
+	public static final field SparseFieldsets Lcom/eightbeets/jsonapi/Validation;
+	public static final field Strict Lcom/eightbeets/jsonapi/Validation;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun validate (Ljava/lang/String;)V
+	public static fun valueOf (Ljava/lang/String;)Lcom/eightbeets/jsonapi/Validation;
+	public static fun values ()[Lcom/eightbeets/jsonapi/Validation;
+}
+

@@ -1,0 +1,46 @@
+{
+  "data": [
+    {
+      "type": "comments",
+      "id": "01940000-0000-7000-8000-000000000009",
+      "attributes": {
+        "body": "Enjoy!",
+        "createdAt": 1735689600123,
+        "updatedAt": 1735689600123,
+        "mine": true,
+        "canEdit": true,
+        "canDelete": true,
+        "liked": false,
+        "likeCount": 0,
+        "muted": false
+      },
+      "relationships": {
+        "author": {
+          "data": {
+            "type": "people",
+            "id": "01940000-0000-7000-8000-000000000001"
+          }
+        }
+      }
+    }
+  ],
+  "links": {
+    "next": null,
+    "prev": null
+  },
+  "included": [
+    {
+      "type": "people",
+      "id": "01940000-0000-7000-8000-000000000001",
+      "attributes": {
+        "username": "reader",
+        "displayName": "Reader",
+        "avatarUrl": null
+      }
+    }
+  ],
+  "meta": {
+    "canComment": true,
+    "isOwner": true
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "data": {
+    "type": "sidebars",
+    "id": "01940000-0000-7000-8000-000000000001",
+    "attributes": {
+      "totalUnread": 2,
+      "starred": 0,
+      "peopleUnread": 0,
+      "sharedCount": 1,
+      "conversationsUnread": 0,
+      "notificationsUnread": 0
+    },
+    "relationships": {
+      "subscriptions": {
+        "data": [
+          {
+            "type": "subscriptions",
+            "id": "01940000-0000-7000-8000-000000000004"
+          }
+        ]
+      },
+      "folders": {
+        "data": []
+      },
+      "following": {
+        "data": []
+      }
+    }
+  },
+  "included": [
+    {
+      "type": "subscriptions",
+      "id": "01940000-0000-7000-8000-000000000004",
+      "attributes": {
+        "feedId": "01940000-0000-7000-8000-000000000002",
+        "lastError": null,
+        "folderId": null,
+        "title": "Coffee",
+        "comic": false,
+        "customTitle": null,
+        "url": "https://coffee.example/feed",
+        "siteUrl": null,
+        "errorCount": 0,
+        "lastSuccessAt": null,
+        "mediaKind": null,
+        "looksLikeComic": false,
+        "unread": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "data": {"type": "articles", "id": "1"},
+  "included": [
+    {
+      "type": "people", "id": "2",
+      "relationships": {"friend": {"data": {"type": "people", "id": "3"}}}
+    },
+    {
+      "type": "people", "id": "3",
+      "relationships": {"friend": {"data": {"type": "people", "id": "2"}}}
+    }
+  ]
+}

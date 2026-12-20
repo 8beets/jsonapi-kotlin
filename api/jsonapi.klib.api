@@ -1,0 +1,766 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.8beets:jsonapi>
+open annotation class com.eightbeets.jsonapi/JsonApiDsl : kotlin/Annotation { // com.eightbeets.jsonapi/JsonApiDsl|null[0]
+    constructor <init>() // com.eightbeets.jsonapi/JsonApiDsl.<init>|<init>(){}[0]
+}
+
+final enum class com.eightbeets.jsonapi/CursorProblem : kotlin/Enum<com.eightbeets.jsonapi/CursorProblem> { // com.eightbeets.jsonapi/CursorProblem|null[0]
+    enum entry InvalidParameter // com.eightbeets.jsonapi/CursorProblem.InvalidParameter|null[0]
+    enum entry MaxSizeExceeded // com.eightbeets.jsonapi/CursorProblem.MaxSizeExceeded|null[0]
+    enum entry RangeNotSupported // com.eightbeets.jsonapi/CursorProblem.RangeNotSupported|null[0]
+    enum entry UnsupportedSort // com.eightbeets.jsonapi/CursorProblem.UnsupportedSort|null[0]
+
+    final val entries // com.eightbeets.jsonapi/CursorProblem.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.eightbeets.jsonapi/CursorProblem> // com.eightbeets.jsonapi/CursorProblem.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.eightbeets.jsonapi/CursorProblem // com.eightbeets.jsonapi/CursorProblem.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.eightbeets.jsonapi/CursorProblem> // com.eightbeets.jsonapi/CursorProblem.values|values#static(){}[0]
+}
+
+final enum class com.eightbeets.jsonapi/Direction : kotlin/Enum<com.eightbeets.jsonapi/Direction> { // com.eightbeets.jsonapi/Direction|null[0]
+    enum entry Ascending // com.eightbeets.jsonapi/Direction.Ascending|null[0]
+    enum entry Descending // com.eightbeets.jsonapi/Direction.Descending|null[0]
+
+    final val entries // com.eightbeets.jsonapi/Direction.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.eightbeets.jsonapi/Direction> // com.eightbeets.jsonapi/Direction.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.eightbeets.jsonapi/Direction // com.eightbeets.jsonapi/Direction.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.eightbeets.jsonapi/Direction> // com.eightbeets.jsonapi/Direction.values|values#static(){}[0]
+}
+
+final enum class com.eightbeets.jsonapi/Validation : kotlin/Enum<com.eightbeets.jsonapi/Validation> { // com.eightbeets.jsonapi/Validation|null[0]
+    enum entry SparseFieldsets // com.eightbeets.jsonapi/Validation.SparseFieldsets|null[0]
+    enum entry Strict // com.eightbeets.jsonapi/Validation.Strict|null[0]
+
+    final val entries // com.eightbeets.jsonapi/Validation.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.eightbeets.jsonapi/Validation> // com.eightbeets.jsonapi/Validation.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun validate(kotlin/String) // com.eightbeets.jsonapi/Validation.validate|validate(kotlin.String){}[0]
+    final fun valueOf(kotlin/String): com.eightbeets.jsonapi/Validation // com.eightbeets.jsonapi/Validation.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.eightbeets.jsonapi/Validation> // com.eightbeets.jsonapi/Validation.values|values#static(){}[0]
+}
+
+sealed interface <#A: out kotlin/Any?> com.eightbeets.jsonapi/Conditional { // com.eightbeets.jsonapi/Conditional|null[0]
+    final class <#A1: kotlin/Any?> Modified : com.eightbeets.jsonapi/Conditional<#A1> { // com.eightbeets.jsonapi/Conditional.Modified|null[0]
+        constructor <init>(#A1, kotlin/String?) // com.eightbeets.jsonapi/Conditional.Modified.<init>|<init>(1:0;kotlin.String?){}[0]
+
+        final val etag // com.eightbeets.jsonapi/Conditional.Modified.etag|{}etag[0]
+            final fun <get-etag>(): kotlin/String? // com.eightbeets.jsonapi/Conditional.Modified.etag.<get-etag>|<get-etag>(){}[0]
+        final val value // com.eightbeets.jsonapi/Conditional.Modified.value|{}value[0]
+            final fun <get-value>(): #A1 // com.eightbeets.jsonapi/Conditional.Modified.value.<get-value>|<get-value>(){}[0]
+
+        final fun component1(): #A1 // com.eightbeets.jsonapi/Conditional.Modified.component1|component1(){}[0]
+        final fun component2(): kotlin/String? // com.eightbeets.jsonapi/Conditional.Modified.component2|component2(){}[0]
+        final fun copy(#A1 = ..., kotlin/String? = ...): com.eightbeets.jsonapi/Conditional.Modified<#A1> // com.eightbeets.jsonapi/Conditional.Modified.copy|copy(1:0;kotlin.String?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.eightbeets.jsonapi/Conditional.Modified.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.eightbeets.jsonapi/Conditional.Modified.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.eightbeets.jsonapi/Conditional.Modified.toString|toString(){}[0]
+    }
+
+    final class NotModified : com.eightbeets.jsonapi/Conditional<kotlin/Nothing> { // com.eightbeets.jsonapi/Conditional.NotModified|null[0]
+        constructor <init>(kotlin/String) // com.eightbeets.jsonapi/Conditional.NotModified.<init>|<init>(kotlin.String){}[0]
+
+        final val etag // com.eightbeets.jsonapi/Conditional.NotModified.etag|{}etag[0]
+            final fun <get-etag>(): kotlin/String // com.eightbeets.jsonapi/Conditional.NotModified.etag.<get-etag>|<get-etag>(){}[0]
+
+        final fun component1(): kotlin/String // com.eightbeets.jsonapi/Conditional.NotModified.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): com.eightbeets.jsonapi/Conditional.NotModified // com.eightbeets.jsonapi/Conditional.NotModified.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.eightbeets.jsonapi/Conditional.NotModified.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.eightbeets.jsonapi/Conditional.NotModified.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.eightbeets.jsonapi/Conditional.NotModified.toString|toString(){}[0]
+    }
+}
+
+sealed interface <#A: out kotlin/Any?> com.eightbeets.jsonapi/Linkage { // com.eightbeets.jsonapi/Linkage|null[0]
+    final class <#A1: kotlin/Any?> Many : com.eightbeets.jsonapi/Linkage<#A1> { // com.eightbeets.jsonapi/Linkage.Many|null[0]
+        constructor <init>(kotlin.collections/List<#A1>) // com.eightbeets.jsonapi/Linkage.Many.<init>|<init>(kotlin.collections.List<1:0>){}[0]
+
+        final val values // com.eightbeets.jsonapi/Linkage.Many.values|{}values[0]
+            final fun <get-values>(): kotlin.collections/List<#A1> // com.eightbeets.jsonapi/Linkage.Many.values.<get-values>|<get-values>(){}[0]
+
+        final fun component1(): kotlin.collections/List<#A1> // com.eightbeets.jsonapi/Linkage.Many.component1|component1(){}[0]
+        final fun copy(kotlin.collections/List<#A1> = ...): com.eightbeets.jsonapi/Linkage.Many<#A1> // com.eightbeets.jsonapi/Linkage.Many.copy|copy(kotlin.collections.List<1:0>){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.eightbeets.jsonapi/Linkage.Many.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.eightbeets.jsonapi/Linkage.Many.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.eightbeets.jsonapi/Linkage.Many.toString|toString(){}[0]
+    }
+
+    final class <#A1: kotlin/Any?> One : com.eightbeets.jsonapi/Linkage<#A1> { // com.eightbeets.jsonapi/Linkage.One|null[0]
+        constructor <init>(#A1) // com.eightbeets.jsonapi/Linkage.One.<init>|<init>(1:0){}[0]
+
+        final val value // com.eightbeets.jsonapi/Linkage.One.value|{}value[0]
+            final fun <get-value>(): #A1 // com.eightbeets.jsonapi/Linkage.One.value.<get-value>|<get-value>(){}[0]
+
+        final fun component1(): #A1 // com.eightbeets.jsonapi/Linkage.One.component1|component1(){}[0]
+        final fun copy(#A1 = ...): com.eightbeets.jsonapi/Linkage.One<#A1> // com.eightbeets.jsonapi/Linkage.One.copy|copy(1:0){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.eightbeets.jsonapi/Linkage.One.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.eightbeets.jsonapi/Linkage.One.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.eightbeets.jsonapi/Linkage.One.toString|toString(){}[0]
+    }
+
+    final object Null : com.eightbeets.jsonapi/Linkage<kotlin/Nothing> { // com.eightbeets.jsonapi/Linkage.Null|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.eightbeets.jsonapi/Linkage.Null.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.eightbeets.jsonapi/Linkage.Null.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.eightbeets.jsonapi/Linkage.Null.toString|toString(){}[0]
+    }
+
+    final object Omitted : com.eightbeets.jsonapi/Linkage<kotlin/Nothing> { // com.eightbeets.jsonapi/Linkage.Omitted|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.eightbeets.jsonapi/Linkage.Omitted.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.eightbeets.jsonapi/Linkage.Omitted.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.eightbeets.jsonapi/Linkage.Omitted.toString|toString(){}[0]
+    }
+}
+
+sealed interface com.eightbeets.jsonapi/ApiResult { // com.eightbeets.jsonapi/ApiResult|null[0]
+    final class Accepted : com.eightbeets.jsonapi/ApiResult { // com.eightbeets.jsonapi/ApiResult.Accepted|null[0]
+        constructor <init>(com.eightbeets.jsonapi/Document?, kotlin/String?) // com.eightbeets.jsonapi/ApiResult.Accepted.<init>|<init>(com.eightbeets.jsonapi.Document?;kotlin.String?){}[0]
+
+        final val document // com.eightbeets.jsonapi/ApiResult.Accepted.document|{}document[0]
+            final fun <get-document>(): com.eightbeets.jsonapi/Document? // com.eightbeets.jsonapi/ApiResult.Accepted.document.<get-document>|<get-document>(){}[0]
+        final val location // com.eightbeets.jsonapi/ApiResult.Accepted.location|{}location[0]
+            final fun <get-location>(): kotlin/String? // com.eightbeets.jsonapi/ApiResult.Accepted.location.<get-location>|<get-location>(){}[0]
+
+        final fun component1(): com.eightbeets.jsonapi/Document? // com.eightbeets.jsonapi/ApiResult.Accepted.component1|component1(){}[0]
+        final fun component2(): kotlin/String? // com.eightbeets.jsonapi/ApiResult.Accepted.component2|component2(){}[0]
+        final fun copy(com.eightbeets.jsonapi/Document? = ..., kotlin/String? = ...): com.eightbeets.jsonapi/ApiResult.Accepted // com.eightbeets.jsonapi/ApiResult.Accepted.copy|copy(com.eightbeets.jsonapi.Document?;kotlin.String?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.eightbeets.jsonapi/ApiResult.Accepted.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.eightbeets.jsonapi/ApiResult.Accepted.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.eightbeets.jsonapi/ApiResult.Accepted.toString|toString(){}[0]
+    }
+
+    final class Created : com.eightbeets.jsonapi/ApiResult { // com.eightbeets.jsonapi/ApiResult.Created|null[0]
+        constructor <init>(com.eightbeets.jsonapi/Document, kotlin/String?) // com.eightbeets.jsonapi/ApiResult.Created.<init>|<init>(com.eightbeets.jsonapi.Document;kotlin.String?){}[0]
+
+        final val document // com.eightbeets.jsonapi/ApiResult.Created.document|{}document[0]
+            final fun <get-document>(): com.eightbeets.jsonapi/Document // com.eightbeets.jsonapi/ApiResult.Created.document.<get-document>|<get-document>(){}[0]
+        final val location // com.eightbeets.jsonapi/ApiResult.Created.location|{}location[0]
+            final fun <get-location>(): kotlin/String? // com.eightbeets.jsonapi/ApiResult.Created.location.<get-location>|<get-location>(){}[0]
+
+        final fun component1(): com.eightbeets.jsonapi/Document // com.eightbeets.jsonapi/ApiResult.Created.component1|component1(){}[0]
+        final fun component2(): kotlin/String? // com.eightbeets.jsonapi/ApiResult.Created.component2|component2(){}[0]
+        final fun copy(com.eightbeets.jsonapi/Document = ..., kotlin/String? = ...): com.eightbeets.jsonapi/ApiResult.Created // com.eightbeets.jsonapi/ApiResult.Created.copy|copy(com.eightbeets.jsonapi.Document;kotlin.String?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.eightbeets.jsonapi/ApiResult.Created.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.eightbeets.jsonapi/ApiResult.Created.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.eightbeets.jsonapi/ApiResult.Created.toString|toString(){}[0]
+    }
+
+    final class Failure : com.eightbeets.jsonapi/ApiResult { // com.eightbeets.jsonapi/ApiResult.Failure|null[0]
+        constructor <init>(com.eightbeets.jsonapi/ApiException) // com.eightbeets.jsonapi/ApiResult.Failure.<init>|<init>(com.eightbeets.jsonapi.ApiException){}[0]
+
+        final val error // com.eightbeets.jsonapi/ApiResult.Failure.error|{}error[0]
+            final fun <get-error>(): com.eightbeets.jsonapi/ApiException // com.eightbeets.jsonapi/ApiResult.Failure.error.<get-error>|<get-error>(){}[0]
+
+        final fun component1(): com.eightbeets.jsonapi/ApiException // com.eightbeets.jsonapi/ApiResult.Failure.component1|component1(){}[0]
+        final fun copy(com.eightbeets.jsonapi/ApiException = ...): com.eightbeets.jsonapi/ApiResult.Failure // com.eightbeets.jsonapi/ApiResult.Failure.copy|copy(com.eightbeets.jsonapi.ApiException){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.eightbeets.jsonapi/ApiResult.Failure.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.eightbeets.jsonapi/ApiResult.Failure.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.eightbeets.jsonapi/ApiResult.Failure.toString|toString(){}[0]
+    }
+
+    final class Ok : com.eightbeets.jsonapi/ApiResult { // com.eightbeets.jsonapi/ApiResult.Ok|null[0]
+        constructor <init>(com.eightbeets.jsonapi/Document) // com.eightbeets.jsonapi/ApiResult.Ok.<init>|<init>(com.eightbeets.jsonapi.Document){}[0]
+
+        final val document // com.eightbeets.jsonapi/ApiResult.Ok.document|{}document[0]
+            final fun <get-document>(): com.eightbeets.jsonapi/Document // com.eightbeets.jsonapi/ApiResult.Ok.document.<get-document>|<get-document>(){}[0]
+
+        final fun component1(): com.eightbeets.jsonapi/Document // com.eightbeets.jsonapi/ApiResult.Ok.component1|component1(){}[0]
+        final fun copy(com.eightbeets.jsonapi/Document = ...): com.eightbeets.jsonapi/ApiResult.Ok // com.eightbeets.jsonapi/ApiResult.Ok.copy|copy(com.eightbeets.jsonapi.Document){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.eightbeets.jsonapi/ApiResult.Ok.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.eightbeets.jsonapi/ApiResult.Ok.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.eightbeets.jsonapi/ApiResult.Ok.toString|toString(){}[0]
+    }
+
+    final object NoContent : com.eightbeets.jsonapi/ApiResult { // com.eightbeets.jsonapi/ApiResult.NoContent|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.eightbeets.jsonapi/ApiResult.NoContent.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.eightbeets.jsonapi/ApiResult.NoContent.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.eightbeets.jsonapi/ApiResult.NoContent.toString|toString(){}[0]
+    }
+}
+
+final class <#A: kotlin/Any?> com.eightbeets.jsonapi/DecodedResource { // com.eightbeets.jsonapi/DecodedResource|null[0]
+    constructor <init>(com.eightbeets.jsonapi/Resource, #A) // com.eightbeets.jsonapi/DecodedResource.<init>|<init>(com.eightbeets.jsonapi.Resource;1:0){}[0]
+
+    final val attributes // com.eightbeets.jsonapi/DecodedResource.attributes|{}attributes[0]
+        final fun <get-attributes>(): #A // com.eightbeets.jsonapi/DecodedResource.attributes.<get-attributes>|<get-attributes>(){}[0]
+    final val resource // com.eightbeets.jsonapi/DecodedResource.resource|{}resource[0]
+        final fun <get-resource>(): com.eightbeets.jsonapi/Resource // com.eightbeets.jsonapi/DecodedResource.resource.<get-resource>|<get-resource>(){}[0]
+
+    final fun component1(): com.eightbeets.jsonapi/Resource // com.eightbeets.jsonapi/DecodedResource.component1|component1(){}[0]
+    final fun component2(): #A // com.eightbeets.jsonapi/DecodedResource.component2|component2(){}[0]
+    final fun copy(com.eightbeets.jsonapi/Resource = ..., #A = ...): com.eightbeets.jsonapi/DecodedResource<#A> // com.eightbeets.jsonapi/DecodedResource.copy|copy(com.eightbeets.jsonapi.Resource;1:0){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.eightbeets.jsonapi/DecodedResource.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.eightbeets.jsonapi/DecodedResource.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.eightbeets.jsonapi/DecodedResource.toString|toString(){}[0]
+}
+
+final class <#A: kotlin/Any?> com.eightbeets.jsonapi/Endpoint { // com.eightbeets.jsonapi/Endpoint|null[0]
+    constructor <init>(com.eightbeets.jsonapi/JsonApiClient, kotlin/String, kotlin/String, kotlinx.serialization/KSerializer<#A>) // com.eightbeets.jsonapi/Endpoint.<init>|<init>(com.eightbeets.jsonapi.JsonApiClient;kotlin.String;kotlin.String;kotlinx.serialization.KSerializer<1:0>){}[0]
+
+    final fun list(kotlin/Function1<com.eightbeets.jsonapi/EndpointQuery<#A>, kotlin/Unit> = ...): kotlinx.coroutines.flow/Flow<com.eightbeets.jsonapi/DecodedResource<#A>> // com.eightbeets.jsonapi/Endpoint.list|list(kotlin.Function1<com.eightbeets.jsonapi.EndpointQuery<1:0>,kotlin.Unit>){}[0]
+    final suspend fun create(#A): com.eightbeets.jsonapi/ApiResult // com.eightbeets.jsonapi/Endpoint.create|create(1:0){}[0]
+    final suspend fun delete(kotlin/String): com.eightbeets.jsonapi/ApiResult // com.eightbeets.jsonapi/Endpoint.delete|delete(kotlin.String){}[0]
+    final suspend fun delete(kotlin/String, kotlin/String?): com.eightbeets.jsonapi/ApiResult // com.eightbeets.jsonapi/Endpoint.delete|delete(kotlin.String;kotlin.String?){}[0]
+    final suspend fun find(kotlin/String, kotlin/Function1<com.eightbeets.jsonapi/EndpointQuery<#A>, kotlin/Unit> = ...): com.eightbeets.jsonapi/DecodedResource<#A> // com.eightbeets.jsonapi/Endpoint.find|find(kotlin.String;kotlin.Function1<com.eightbeets.jsonapi.EndpointQuery<1:0>,kotlin.Unit>){}[0]
+    final suspend fun findIfChanged(kotlin/String, kotlin/String? = ..., kotlin/Function1<com.eightbeets.jsonapi/EndpointQuery<#A>, kotlin/Unit> = ...): com.eightbeets.jsonapi/Conditional<com.eightbeets.jsonapi/DecodedResource<#A>> // com.eightbeets.jsonapi/Endpoint.findIfChanged|findIfChanged(kotlin.String;kotlin.String?;kotlin.Function1<com.eightbeets.jsonapi.EndpointQuery<1:0>,kotlin.Unit>){}[0]
+    final suspend fun patch(kotlin/String, kotlin/Function1<com.eightbeets.jsonapi/Patch<#A>, kotlin/Unit>): com.eightbeets.jsonapi/ApiResult // com.eightbeets.jsonapi/Endpoint.patch|patch(kotlin.String;kotlin.Function1<com.eightbeets.jsonapi.Patch<1:0>,kotlin.Unit>){}[0]
+    final suspend fun patch(kotlin/String, kotlin/String?, kotlin/Function1<com.eightbeets.jsonapi/Patch<#A>, kotlin/Unit>): com.eightbeets.jsonapi/ApiResult // com.eightbeets.jsonapi/Endpoint.patch|patch(kotlin.String;kotlin.String?;kotlin.Function1<com.eightbeets.jsonapi.Patch<1:0>,kotlin.Unit>){}[0]
+}
+
+final class <#A: kotlin/Any?> com.eightbeets.jsonapi/EndpointQuery { // com.eightbeets.jsonapi/EndpointQuery|null[0]
+    final fun fields(kotlin/Array<out kotlin.reflect/KProperty1<#A, *>>...) // com.eightbeets.jsonapi/EndpointQuery.fields|fields(kotlin.Array<out|kotlin.reflect.KProperty1<1:0,*>>...){}[0]
+    final fun query(kotlin/Function1<com.eightbeets.jsonapi/Query, kotlin/Unit>) // com.eightbeets.jsonapi/EndpointQuery.query|query(kotlin.Function1<com.eightbeets.jsonapi.Query,kotlin.Unit>){}[0]
+    final fun sort(kotlin.reflect/KProperty1<#A, *>, com.eightbeets.jsonapi/Direction = ...) // com.eightbeets.jsonapi/EndpointQuery.sort|sort(kotlin.reflect.KProperty1<1:0,*>;com.eightbeets.jsonapi.Direction){}[0]
+}
+
+final class <#A: kotlin/Any?> com.eightbeets.jsonapi/Patch { // com.eightbeets.jsonapi/Patch|null[0]
+    final fun <#A1: kotlin/Any?> field(kotlin/String, kotlinx.serialization/KSerializer<#A1>): com.eightbeets.jsonapi/PatchField<#A1> // com.eightbeets.jsonapi/Patch.field|field(kotlin.String;kotlinx.serialization.KSerializer<0:0>){0§<kotlin.Any?>}[0]
+    final inline fun <#A1: reified kotlin/Any?> field(kotlin.reflect/KProperty1<#A, #A1>, kotlin/String = ...): com.eightbeets.jsonapi/PatchField<#A1> // com.eightbeets.jsonapi/Patch.field|field(kotlin.reflect.KProperty1<1:0,0:0>;kotlin.String){0§<kotlin.Any?>}[0]
+}
+
+final class <#A: kotlin/Any?> com.eightbeets.jsonapi/PatchField { // com.eightbeets.jsonapi/PatchField|null[0]
+    final fun set(#A) // com.eightbeets.jsonapi/PatchField.set|set(1:0){}[0]
+}
+
+final class <#A: kotlin/Any?> com.eightbeets.jsonapi/Related { // com.eightbeets.jsonapi/Related|null[0]
+    constructor <init>(com.eightbeets.jsonapi/ResourceIdentifier, com.eightbeets.jsonapi/DecodedResource<#A>?) // com.eightbeets.jsonapi/Related.<init>|<init>(com.eightbeets.jsonapi.ResourceIdentifier;com.eightbeets.jsonapi.DecodedResource<1:0>?){}[0]
+
+    final val identifier // com.eightbeets.jsonapi/Related.identifier|{}identifier[0]
+        final fun <get-identifier>(): com.eightbeets.jsonapi/ResourceIdentifier // com.eightbeets.jsonapi/Related.identifier.<get-identifier>|<get-identifier>(){}[0]
+    final val included // com.eightbeets.jsonapi/Related.included|{}included[0]
+        final fun <get-included>(): com.eightbeets.jsonapi/DecodedResource<#A>? // com.eightbeets.jsonapi/Related.included.<get-included>|<get-included>(){}[0]
+
+    final fun component1(): com.eightbeets.jsonapi/ResourceIdentifier // com.eightbeets.jsonapi/Related.component1|component1(){}[0]
+    final fun component2(): com.eightbeets.jsonapi/DecodedResource<#A>? // com.eightbeets.jsonapi/Related.component2|component2(){}[0]
+    final fun copy(com.eightbeets.jsonapi/ResourceIdentifier = ..., com.eightbeets.jsonapi/DecodedResource<#A>? = ...): com.eightbeets.jsonapi/Related<#A> // com.eightbeets.jsonapi/Related.copy|copy(com.eightbeets.jsonapi.ResourceIdentifier;com.eightbeets.jsonapi.DecodedResource<1:0>?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.eightbeets.jsonapi/Related.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.eightbeets.jsonapi/Related.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.eightbeets.jsonapi/Related.toString|toString(){}[0]
+}
+
+final class <#A: kotlin/Any?> com.eightbeets.jsonapi/ResourceType { // com.eightbeets.jsonapi/ResourceType|null[0]
+    constructor <init>(kotlin/String, kotlinx.serialization/DeserializationStrategy<#A>) // com.eightbeets.jsonapi/ResourceType.<init>|<init>(kotlin.String;kotlinx.serialization.DeserializationStrategy<1:0>){}[0]
+
+    final val name // com.eightbeets.jsonapi/ResourceType.name|{}name[0]
+        final fun <get-name>(): kotlin/String // com.eightbeets.jsonapi/ResourceType.name.<get-name>|<get-name>(){}[0]
+}
+
+final class com.eightbeets.jsonapi/ApiError { // com.eightbeets.jsonapi/ApiError|null[0]
+    constructor <init>(kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., com.eightbeets.jsonapi/ErrorSource? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin.collections/Map<kotlin/String, com.eightbeets.jsonapi/Link?> = ..., kotlinx.serialization.json/JsonObject? = ...) // com.eightbeets.jsonapi/ApiError.<init>|<init>(kotlin.String?;kotlin.String?;kotlin.String?;com.eightbeets.jsonapi.ErrorSource?;kotlin.String?;kotlin.String?;kotlin.collections.Map<kotlin.String,com.eightbeets.jsonapi.Link?>;kotlinx.serialization.json.JsonObject?){}[0]
+
+    final val code // com.eightbeets.jsonapi/ApiError.code|{}code[0]
+        final fun <get-code>(): kotlin/String? // com.eightbeets.jsonapi/ApiError.code.<get-code>|<get-code>(){}[0]
+    final val detail // com.eightbeets.jsonapi/ApiError.detail|{}detail[0]
+        final fun <get-detail>(): kotlin/String? // com.eightbeets.jsonapi/ApiError.detail.<get-detail>|<get-detail>(){}[0]
+    final val id // com.eightbeets.jsonapi/ApiError.id|{}id[0]
+        final fun <get-id>(): kotlin/String? // com.eightbeets.jsonapi/ApiError.id.<get-id>|<get-id>(){}[0]
+    final val links // com.eightbeets.jsonapi/ApiError.links|{}links[0]
+        final fun <get-links>(): kotlin.collections/Map<kotlin/String, com.eightbeets.jsonapi/Link?> // com.eightbeets.jsonapi/ApiError.links.<get-links>|<get-links>(){}[0]
+    final val meta // com.eightbeets.jsonapi/ApiError.meta|{}meta[0]
+        final fun <get-meta>(): kotlinx.serialization.json/JsonObject? // com.eightbeets.jsonapi/ApiError.meta.<get-meta>|<get-meta>(){}[0]
+    final val source // com.eightbeets.jsonapi/ApiError.source|{}source[0]
+        final fun <get-source>(): com.eightbeets.jsonapi/ErrorSource? // com.eightbeets.jsonapi/ApiError.source.<get-source>|<get-source>(){}[0]
+    final val status // com.eightbeets.jsonapi/ApiError.status|{}status[0]
+        final fun <get-status>(): kotlin/String? // com.eightbeets.jsonapi/ApiError.status.<get-status>|<get-status>(){}[0]
+    final val title // com.eightbeets.jsonapi/ApiError.title|{}title[0]
+        final fun <get-title>(): kotlin/String? // com.eightbeets.jsonapi/ApiError.title.<get-title>|<get-title>(){}[0]
+
+    final fun component1(): kotlin/String? // com.eightbeets.jsonapi/ApiError.component1|component1(){}[0]
+    final fun component2(): kotlin/String? // com.eightbeets.jsonapi/ApiError.component2|component2(){}[0]
+    final fun component3(): kotlin/String? // com.eightbeets.jsonapi/ApiError.component3|component3(){}[0]
+    final fun component4(): com.eightbeets.jsonapi/ErrorSource? // com.eightbeets.jsonapi/ApiError.component4|component4(){}[0]
+    final fun component5(): kotlin/String? // com.eightbeets.jsonapi/ApiError.component5|component5(){}[0]
+    final fun component6(): kotlin/String? // com.eightbeets.jsonapi/ApiError.component6|component6(){}[0]
+    final fun component7(): kotlin.collections/Map<kotlin/String, com.eightbeets.jsonapi/Link?> // com.eightbeets.jsonapi/ApiError.component7|component7(){}[0]
+    final fun component8(): kotlinx.serialization.json/JsonObject? // com.eightbeets.jsonapi/ApiError.component8|component8(){}[0]
+    final fun copy(kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., com.eightbeets.jsonapi/ErrorSource? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin.collections/Map<kotlin/String, com.eightbeets.jsonapi/Link?> = ..., kotlinx.serialization.json/JsonObject? = ...): com.eightbeets.jsonapi/ApiError // com.eightbeets.jsonapi/ApiError.copy|copy(kotlin.String?;kotlin.String?;kotlin.String?;com.eightbeets.jsonapi.ErrorSource?;kotlin.String?;kotlin.String?;kotlin.collections.Map<kotlin.String,com.eightbeets.jsonapi.Link?>;kotlinx.serialization.json.JsonObject?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.eightbeets.jsonapi/ApiError.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.eightbeets.jsonapi/ApiError.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.eightbeets.jsonapi/ApiError.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.eightbeets.jsonapi/ApiError> { // com.eightbeets.jsonapi/ApiError.$serializer|null[0]
+        final val descriptor // com.eightbeets.jsonapi/ApiError.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.eightbeets.jsonapi/ApiError.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.eightbeets.jsonapi/ApiError.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.eightbeets.jsonapi/ApiError // com.eightbeets.jsonapi/ApiError.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.eightbeets.jsonapi/ApiError) // com.eightbeets.jsonapi/ApiError.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.eightbeets.jsonapi.ApiError){}[0]
+    }
+
+    final object Companion { // com.eightbeets.jsonapi/ApiError.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.eightbeets.jsonapi/ApiError> // com.eightbeets.jsonapi/ApiError.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.eightbeets.jsonapi/ApiException : kotlin/Exception { // com.eightbeets.jsonapi/ApiException|null[0]
+    constructor <init>(kotlin/Int, kotlin.collections/List<com.eightbeets.jsonapi/ApiError>, kotlin/Long?, com.eightbeets.jsonapi/ErrorDocument = ...) // com.eightbeets.jsonapi/ApiException.<init>|<init>(kotlin.Int;kotlin.collections.List<com.eightbeets.jsonapi.ApiError>;kotlin.Long?;com.eightbeets.jsonapi.ErrorDocument){}[0]
+
+    final val code // com.eightbeets.jsonapi/ApiException.code|{}code[0]
+        final fun <get-code>(): kotlin/String? // com.eightbeets.jsonapi/ApiException.code.<get-code>|<get-code>(){}[0]
+    final val document // com.eightbeets.jsonapi/ApiException.document|{}document[0]
+        final fun <get-document>(): com.eightbeets.jsonapi/ErrorDocument // com.eightbeets.jsonapi/ApiException.document.<get-document>|<get-document>(){}[0]
+    final val errors // com.eightbeets.jsonapi/ApiException.errors|{}errors[0]
+        final fun <get-errors>(): kotlin.collections/List<com.eightbeets.jsonapi/ApiError> // com.eightbeets.jsonapi/ApiException.errors.<get-errors>|<get-errors>(){}[0]
+    final val retryAfterSeconds // com.eightbeets.jsonapi/ApiException.retryAfterSeconds|{}retryAfterSeconds[0]
+        final fun <get-retryAfterSeconds>(): kotlin/Long? // com.eightbeets.jsonapi/ApiException.retryAfterSeconds.<get-retryAfterSeconds>|<get-retryAfterSeconds>(){}[0]
+    final val status // com.eightbeets.jsonapi/ApiException.status|{}status[0]
+        final fun <get-status>(): kotlin/Int // com.eightbeets.jsonapi/ApiException.status.<get-status>|<get-status>(){}[0]
+}
+
+final class com.eightbeets.jsonapi/BearerAuth : com.eightbeets.jsonapi/Auth { // com.eightbeets.jsonapi/BearerAuth|null[0]
+    constructor <init>(kotlin.coroutines/SuspendFunction0<kotlin/String>, kotlin.coroutines/SuspendFunction0<kotlin/Unit>? = ...) // com.eightbeets.jsonapi/BearerAuth.<init>|<init>(kotlin.coroutines.SuspendFunction0<kotlin.String>;kotlin.coroutines.SuspendFunction0<kotlin.Unit>?){}[0]
+    constructor <init>(kotlin/String) // com.eightbeets.jsonapi/BearerAuth.<init>|<init>(kotlin.String){}[0]
+}
+
+final class com.eightbeets.jsonapi/CursorMetadata { // com.eightbeets.jsonapi/CursorMetadata|null[0]
+    constructor <init>(kotlin/Long? = ..., com.eightbeets.jsonapi/EstimatedTotal? = ..., kotlin/Boolean = ..., kotlin/String? = ..., kotlin/Int? = ...) // com.eightbeets.jsonapi/CursorMetadata.<init>|<init>(kotlin.Long?;com.eightbeets.jsonapi.EstimatedTotal?;kotlin.Boolean;kotlin.String?;kotlin.Int?){}[0]
+
+    final val cursor // com.eightbeets.jsonapi/CursorMetadata.cursor|{}cursor[0]
+        final fun <get-cursor>(): kotlin/String? // com.eightbeets.jsonapi/CursorMetadata.cursor.<get-cursor>|<get-cursor>(){}[0]
+    final val estimatedTotal // com.eightbeets.jsonapi/CursorMetadata.estimatedTotal|{}estimatedTotal[0]
+        final fun <get-estimatedTotal>(): com.eightbeets.jsonapi/EstimatedTotal? // com.eightbeets.jsonapi/CursorMetadata.estimatedTotal.<get-estimatedTotal>|<get-estimatedTotal>(){}[0]
+    final val maxSize // com.eightbeets.jsonapi/CursorMetadata.maxSize|{}maxSize[0]
+        final fun <get-maxSize>(): kotlin/Int? // com.eightbeets.jsonapi/CursorMetadata.maxSize.<get-maxSize>|<get-maxSize>(){}[0]
+    final val rangeTruncated // com.eightbeets.jsonapi/CursorMetadata.rangeTruncated|{}rangeTruncated[0]
+        final fun <get-rangeTruncated>(): kotlin/Boolean // com.eightbeets.jsonapi/CursorMetadata.rangeTruncated.<get-rangeTruncated>|<get-rangeTruncated>(){}[0]
+    final val total // com.eightbeets.jsonapi/CursorMetadata.total|{}total[0]
+        final fun <get-total>(): kotlin/Long? // com.eightbeets.jsonapi/CursorMetadata.total.<get-total>|<get-total>(){}[0]
+
+    final fun component1(): kotlin/Long? // com.eightbeets.jsonapi/CursorMetadata.component1|component1(){}[0]
+    final fun component2(): com.eightbeets.jsonapi/EstimatedTotal? // com.eightbeets.jsonapi/CursorMetadata.component2|component2(){}[0]
+    final fun component3(): kotlin/Boolean // com.eightbeets.jsonapi/CursorMetadata.component3|component3(){}[0]
+    final fun component4(): kotlin/String? // com.eightbeets.jsonapi/CursorMetadata.component4|component4(){}[0]
+    final fun component5(): kotlin/Int? // com.eightbeets.jsonapi/CursorMetadata.component5|component5(){}[0]
+    final fun copy(kotlin/Long? = ..., com.eightbeets.jsonapi/EstimatedTotal? = ..., kotlin/Boolean = ..., kotlin/String? = ..., kotlin/Int? = ...): com.eightbeets.jsonapi/CursorMetadata // com.eightbeets.jsonapi/CursorMetadata.copy|copy(kotlin.Long?;com.eightbeets.jsonapi.EstimatedTotal?;kotlin.Boolean;kotlin.String?;kotlin.Int?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.eightbeets.jsonapi/CursorMetadata.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.eightbeets.jsonapi/CursorMetadata.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.eightbeets.jsonapi/CursorMetadata.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.eightbeets.jsonapi/CursorMetadata> { // com.eightbeets.jsonapi/CursorMetadata.$serializer|null[0]
+        final val descriptor // com.eightbeets.jsonapi/CursorMetadata.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.eightbeets.jsonapi/CursorMetadata.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.eightbeets.jsonapi/CursorMetadata.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.eightbeets.jsonapi/CursorMetadata // com.eightbeets.jsonapi/CursorMetadata.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.eightbeets.jsonapi/CursorMetadata) // com.eightbeets.jsonapi/CursorMetadata.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.eightbeets.jsonapi.CursorMetadata){}[0]
+    }
+
+    final object Companion { // com.eightbeets.jsonapi/CursorMetadata.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.eightbeets.jsonapi/CursorMetadata> // com.eightbeets.jsonapi/CursorMetadata.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.eightbeets.jsonapi/CursorPage { // com.eightbeets.jsonapi/CursorPage|null[0]
+    final val document // com.eightbeets.jsonapi/CursorPage.document|{}document[0]
+        final fun <get-document>(): com.eightbeets.jsonapi/Document // com.eightbeets.jsonapi/CursorPage.document.<get-document>|<get-document>(){}[0]
+    final val metadata // com.eightbeets.jsonapi/CursorPage.metadata|{}metadata[0]
+        final fun <get-metadata>(): com.eightbeets.jsonapi/CursorMetadata? // com.eightbeets.jsonapi/CursorPage.metadata.<get-metadata>|<get-metadata>(){}[0]
+    final val resources // com.eightbeets.jsonapi/CursorPage.resources|{}resources[0]
+        final fun <get-resources>(): kotlin.collections/List<com.eightbeets.jsonapi/Resource> // com.eightbeets.jsonapi/CursorPage.resources.<get-resources>|<get-resources>(){}[0]
+
+    final suspend fun next(): com.eightbeets.jsonapi/CursorPage? // com.eightbeets.jsonapi/CursorPage.next|next(){}[0]
+    final suspend fun previous(): com.eightbeets.jsonapi/CursorPage? // com.eightbeets.jsonapi/CursorPage.previous|previous(){}[0]
+}
+
+final class com.eightbeets.jsonapi/Document { // com.eightbeets.jsonapi/Document|null[0]
+    constructor <init>(kotlinx.serialization.json/JsonElement = ..., kotlinx.serialization.json/JsonObject = ..., kotlin.collections/Map<kotlin/String, com.eightbeets.jsonapi/Link?> = ..., kotlin.collections/List<com.eightbeets.jsonapi/Resource> = ..., com.eightbeets.jsonapi/JsonApiInfo? = ...) // com.eightbeets.jsonapi/Document.<init>|<init>(kotlinx.serialization.json.JsonElement;kotlinx.serialization.json.JsonObject;kotlin.collections.Map<kotlin.String,com.eightbeets.jsonapi.Link?>;kotlin.collections.List<com.eightbeets.jsonapi.Resource>;com.eightbeets.jsonapi.JsonApiInfo?){}[0]
+
+    final val data // com.eightbeets.jsonapi/Document.data|{}data[0]
+        final fun <get-data>(): kotlinx.serialization.json/JsonElement // com.eightbeets.jsonapi/Document.data.<get-data>|<get-data>(){}[0]
+    final val jsonapi // com.eightbeets.jsonapi/Document.jsonapi|{}jsonapi[0]
+        final fun <get-jsonapi>(): com.eightbeets.jsonapi/JsonApiInfo? // com.eightbeets.jsonapi/Document.jsonapi.<get-jsonapi>|<get-jsonapi>(){}[0]
+    final val links // com.eightbeets.jsonapi/Document.links|{}links[0]
+        final fun <get-links>(): kotlin.collections/Map<kotlin/String, com.eightbeets.jsonapi/Link?> // com.eightbeets.jsonapi/Document.links.<get-links>|<get-links>(){}[0]
+    final val meta // com.eightbeets.jsonapi/Document.meta|{}meta[0]
+        final fun <get-meta>(): kotlinx.serialization.json/JsonObject // com.eightbeets.jsonapi/Document.meta.<get-meta>|<get-meta>(){}[0]
+    final val resources // com.eightbeets.jsonapi/Document.resources|{}resources[0]
+        final fun <get-resources>(): kotlin.collections/List<com.eightbeets.jsonapi/Resource> // com.eightbeets.jsonapi/Document.resources.<get-resources>|<get-resources>(){}[0]
+
+    final var extendedDocument // com.eightbeets.jsonapi/Document.extendedDocument|{}extendedDocument[0]
+        final fun <get-extendedDocument>(): kotlinx.serialization.json/JsonObject? // com.eightbeets.jsonapi/Document.extendedDocument.<get-extendedDocument>|<get-extendedDocument>(){}[0]
+    final var extensions // com.eightbeets.jsonapi/Document.extensions|{}extensions[0]
+        final fun <get-extensions>(): kotlinx.serialization.json/JsonObject // com.eightbeets.jsonapi/Document.extensions.<get-extensions>|<get-extensions>(){}[0]
+
+    final fun get(com.eightbeets.jsonapi/ResourceIdentifier): com.eightbeets.jsonapi/Resource? // com.eightbeets.jsonapi/Document.get|get(com.eightbeets.jsonapi.ResourceIdentifier){}[0]
+    final fun related(com.eightbeets.jsonapi/Resource, kotlin/String): kotlin.collections/List<com.eightbeets.jsonapi/Resource?> // com.eightbeets.jsonapi/Document.related|related(com.eightbeets.jsonapi.Resource;kotlin.String){}[0]
+    final fun single(): com.eightbeets.jsonapi/Resource // com.eightbeets.jsonapi/Document.single|single(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.eightbeets.jsonapi/Document> { // com.eightbeets.jsonapi/Document.$serializer|null[0]
+        final val descriptor // com.eightbeets.jsonapi/Document.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.eightbeets.jsonapi/Document.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.eightbeets.jsonapi/Document.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.eightbeets.jsonapi/Document // com.eightbeets.jsonapi/Document.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.eightbeets.jsonapi/Document) // com.eightbeets.jsonapi/Document.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.eightbeets.jsonapi.Document){}[0]
+    }
+
+    final object Companion { // com.eightbeets.jsonapi/Document.Companion|null[0]
+        final val $childSerializers // com.eightbeets.jsonapi/Document.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<com.eightbeets.jsonapi/Document> // com.eightbeets.jsonapi/Document.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.eightbeets.jsonapi/ErrorDocument { // com.eightbeets.jsonapi/ErrorDocument|null[0]
+    constructor <init>(kotlin.collections/List<com.eightbeets.jsonapi/ApiError> = ..., kotlinx.serialization.json/JsonObject? = ..., kotlin.collections/Map<kotlin/String, com.eightbeets.jsonapi/Link?> = ..., com.eightbeets.jsonapi/JsonApiInfo? = ...) // com.eightbeets.jsonapi/ErrorDocument.<init>|<init>(kotlin.collections.List<com.eightbeets.jsonapi.ApiError>;kotlinx.serialization.json.JsonObject?;kotlin.collections.Map<kotlin.String,com.eightbeets.jsonapi.Link?>;com.eightbeets.jsonapi.JsonApiInfo?){}[0]
+
+    final val errors // com.eightbeets.jsonapi/ErrorDocument.errors|{}errors[0]
+        final fun <get-errors>(): kotlin.collections/List<com.eightbeets.jsonapi/ApiError> // com.eightbeets.jsonapi/ErrorDocument.errors.<get-errors>|<get-errors>(){}[0]
+    final val jsonapi // com.eightbeets.jsonapi/ErrorDocument.jsonapi|{}jsonapi[0]
+        final fun <get-jsonapi>(): com.eightbeets.jsonapi/JsonApiInfo? // com.eightbeets.jsonapi/ErrorDocument.jsonapi.<get-jsonapi>|<get-jsonapi>(){}[0]
+    final val links // com.eightbeets.jsonapi/ErrorDocument.links|{}links[0]
+        final fun <get-links>(): kotlin.collections/Map<kotlin/String, com.eightbeets.jsonapi/Link?> // com.eightbeets.jsonapi/ErrorDocument.links.<get-links>|<get-links>(){}[0]
+    final val meta // com.eightbeets.jsonapi/ErrorDocument.meta|{}meta[0]
+        final fun <get-meta>(): kotlinx.serialization.json/JsonObject? // com.eightbeets.jsonapi/ErrorDocument.meta.<get-meta>|<get-meta>(){}[0]
+
+    final fun component1(): kotlin.collections/List<com.eightbeets.jsonapi/ApiError> // com.eightbeets.jsonapi/ErrorDocument.component1|component1(){}[0]
+    final fun component2(): kotlinx.serialization.json/JsonObject? // com.eightbeets.jsonapi/ErrorDocument.component2|component2(){}[0]
+    final fun component3(): kotlin.collections/Map<kotlin/String, com.eightbeets.jsonapi/Link?> // com.eightbeets.jsonapi/ErrorDocument.component3|component3(){}[0]
+    final fun component4(): com.eightbeets.jsonapi/JsonApiInfo? // com.eightbeets.jsonapi/ErrorDocument.component4|component4(){}[0]
+    final fun copy(kotlin.collections/List<com.eightbeets.jsonapi/ApiError> = ..., kotlinx.serialization.json/JsonObject? = ..., kotlin.collections/Map<kotlin/String, com.eightbeets.jsonapi/Link?> = ..., com.eightbeets.jsonapi/JsonApiInfo? = ...): com.eightbeets.jsonapi/ErrorDocument // com.eightbeets.jsonapi/ErrorDocument.copy|copy(kotlin.collections.List<com.eightbeets.jsonapi.ApiError>;kotlinx.serialization.json.JsonObject?;kotlin.collections.Map<kotlin.String,com.eightbeets.jsonapi.Link?>;com.eightbeets.jsonapi.JsonApiInfo?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.eightbeets.jsonapi/ErrorDocument.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.eightbeets.jsonapi/ErrorDocument.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.eightbeets.jsonapi/ErrorDocument.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.eightbeets.jsonapi/ErrorDocument> { // com.eightbeets.jsonapi/ErrorDocument.$serializer|null[0]
+        final val descriptor // com.eightbeets.jsonapi/ErrorDocument.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.eightbeets.jsonapi/ErrorDocument.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.eightbeets.jsonapi/ErrorDocument.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.eightbeets.jsonapi/ErrorDocument // com.eightbeets.jsonapi/ErrorDocument.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.eightbeets.jsonapi/ErrorDocument) // com.eightbeets.jsonapi/ErrorDocument.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.eightbeets.jsonapi.ErrorDocument){}[0]
+    }
+
+    final object Companion { // com.eightbeets.jsonapi/ErrorDocument.Companion|null[0]
+        final val $childSerializers // com.eightbeets.jsonapi/ErrorDocument.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<com.eightbeets.jsonapi/ErrorDocument> // com.eightbeets.jsonapi/ErrorDocument.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.eightbeets.jsonapi/ErrorSource { // com.eightbeets.jsonapi/ErrorSource|null[0]
+    constructor <init>(kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ...) // com.eightbeets.jsonapi/ErrorSource.<init>|<init>(kotlin.String?;kotlin.String?;kotlin.String?){}[0]
+
+    final val header // com.eightbeets.jsonapi/ErrorSource.header|{}header[0]
+        final fun <get-header>(): kotlin/String? // com.eightbeets.jsonapi/ErrorSource.header.<get-header>|<get-header>(){}[0]
+    final val parameter // com.eightbeets.jsonapi/ErrorSource.parameter|{}parameter[0]
+        final fun <get-parameter>(): kotlin/String? // com.eightbeets.jsonapi/ErrorSource.parameter.<get-parameter>|<get-parameter>(){}[0]
+    final val pointer // com.eightbeets.jsonapi/ErrorSource.pointer|{}pointer[0]
+        final fun <get-pointer>(): kotlin/String? // com.eightbeets.jsonapi/ErrorSource.pointer.<get-pointer>|<get-pointer>(){}[0]
+
+    final fun component1(): kotlin/String? // com.eightbeets.jsonapi/ErrorSource.component1|component1(){}[0]
+    final fun component2(): kotlin/String? // com.eightbeets.jsonapi/ErrorSource.component2|component2(){}[0]
+    final fun component3(): kotlin/String? // com.eightbeets.jsonapi/ErrorSource.component3|component3(){}[0]
+    final fun copy(kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ...): com.eightbeets.jsonapi/ErrorSource // com.eightbeets.jsonapi/ErrorSource.copy|copy(kotlin.String?;kotlin.String?;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.eightbeets.jsonapi/ErrorSource.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.eightbeets.jsonapi/ErrorSource.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.eightbeets.jsonapi/ErrorSource.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.eightbeets.jsonapi/ErrorSource> { // com.eightbeets.jsonapi/ErrorSource.$serializer|null[0]
+        final val descriptor // com.eightbeets.jsonapi/ErrorSource.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.eightbeets.jsonapi/ErrorSource.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.eightbeets.jsonapi/ErrorSource.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.eightbeets.jsonapi/ErrorSource // com.eightbeets.jsonapi/ErrorSource.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.eightbeets.jsonapi/ErrorSource) // com.eightbeets.jsonapi/ErrorSource.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.eightbeets.jsonapi.ErrorSource){}[0]
+    }
+
+    final object Companion { // com.eightbeets.jsonapi/ErrorSource.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.eightbeets.jsonapi/ErrorSource> // com.eightbeets.jsonapi/ErrorSource.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.eightbeets.jsonapi/EstimatedTotal { // com.eightbeets.jsonapi/EstimatedTotal|null[0]
+    constructor <init>(kotlin/Long? = ...) // com.eightbeets.jsonapi/EstimatedTotal.<init>|<init>(kotlin.Long?){}[0]
+
+    final val bestGuess // com.eightbeets.jsonapi/EstimatedTotal.bestGuess|{}bestGuess[0]
+        final fun <get-bestGuess>(): kotlin/Long? // com.eightbeets.jsonapi/EstimatedTotal.bestGuess.<get-bestGuess>|<get-bestGuess>(){}[0]
+
+    final fun component1(): kotlin/Long? // com.eightbeets.jsonapi/EstimatedTotal.component1|component1(){}[0]
+    final fun copy(kotlin/Long? = ...): com.eightbeets.jsonapi/EstimatedTotal // com.eightbeets.jsonapi/EstimatedTotal.copy|copy(kotlin.Long?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.eightbeets.jsonapi/EstimatedTotal.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.eightbeets.jsonapi/EstimatedTotal.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.eightbeets.jsonapi/EstimatedTotal.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.eightbeets.jsonapi/EstimatedTotal> { // com.eightbeets.jsonapi/EstimatedTotal.$serializer|null[0]
+        final val descriptor // com.eightbeets.jsonapi/EstimatedTotal.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.eightbeets.jsonapi/EstimatedTotal.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.eightbeets.jsonapi/EstimatedTotal.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.eightbeets.jsonapi/EstimatedTotal // com.eightbeets.jsonapi/EstimatedTotal.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.eightbeets.jsonapi/EstimatedTotal) // com.eightbeets.jsonapi/EstimatedTotal.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.eightbeets.jsonapi.EstimatedTotal){}[0]
+    }
+
+    final object Companion { // com.eightbeets.jsonapi/EstimatedTotal.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.eightbeets.jsonapi/EstimatedTotal> // com.eightbeets.jsonapi/EstimatedTotal.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.eightbeets.jsonapi/HeaderAuth : com.eightbeets.jsonapi/Auth { // com.eightbeets.jsonapi/HeaderAuth|null[0]
+    constructor <init>(kotlin/String, kotlin.coroutines/SuspendFunction0<kotlin/String>, kotlin.coroutines/SuspendFunction0<kotlin/Unit>? = ...) // com.eightbeets.jsonapi/HeaderAuth.<init>|<init>(kotlin.String;kotlin.coroutines.SuspendFunction0<kotlin.String>;kotlin.coroutines.SuspendFunction0<kotlin.Unit>?){}[0]
+    constructor <init>(kotlin/String, kotlin/String) // com.eightbeets.jsonapi/HeaderAuth.<init>|<init>(kotlin.String;kotlin.String){}[0]
+}
+
+final class com.eightbeets.jsonapi/JsonApiClient : kotlin/AutoCloseable { // com.eightbeets.jsonapi/JsonApiClient|null[0]
+    constructor <init>(kotlin/String, com.eightbeets.jsonapi/Auth? = ..., kotlin/String? = ..., io.ktor.client.engine/HttpClientEngine? = ..., com.eightbeets.jsonapi/Negotiation = ..., com.eightbeets.jsonapi/Validation? = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Boolean = ...) // com.eightbeets.jsonapi/JsonApiClient.<init>|<init>(kotlin.String;com.eightbeets.jsonapi.Auth?;kotlin.String?;io.ktor.client.engine.HttpClientEngine?;com.eightbeets.jsonapi.Negotiation;com.eightbeets.jsonapi.Validation?;kotlin.Int;kotlin.Int;kotlin.Boolean){}[0]
+
+    final fun close() // com.eightbeets.jsonapi/JsonApiClient.close|close(){}[0]
+    final suspend fun get(kotlin/String, kotlin.collections/Map<kotlin/String, kotlin/String> = ...): com.eightbeets.jsonapi/Document // com.eightbeets.jsonapi/JsonApiClient.get|get(kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+    final suspend fun getIfChanged(kotlin/String, kotlin/String? = ..., kotlin.collections/Map<kotlin/String, kotlin/String> = ...): com.eightbeets.jsonapi/Conditional<com.eightbeets.jsonapi/Document> // com.eightbeets.jsonapi/JsonApiClient.getIfChanged|getIfChanged(kotlin.String;kotlin.String?;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+    final suspend fun getResult(kotlin/String, kotlin.collections/Map<kotlin/String, kotlin/String> = ...): com.eightbeets.jsonapi/ApiResult // com.eightbeets.jsonapi/JsonApiClient.getResult|getResult(kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+    final suspend fun page(kotlin/String?, kotlin/String = ...): com.eightbeets.jsonapi/Document? // com.eightbeets.jsonapi/JsonApiClient.page|page(kotlin.String?;kotlin.String){}[0]
+    final suspend fun replaceToOne(kotlin/String, com.eightbeets.jsonapi/ResourceIdentifier?): com.eightbeets.jsonapi/Document? // com.eightbeets.jsonapi/JsonApiClient.replaceToOne|replaceToOne(kotlin.String;com.eightbeets.jsonapi.ResourceIdentifier?){}[0]
+    final suspend fun replaceToOne(kotlin/String, com.eightbeets.jsonapi/ResourceIdentifier?, kotlin/String?): com.eightbeets.jsonapi/Document? // com.eightbeets.jsonapi/JsonApiClient.replaceToOne|replaceToOne(kotlin.String;com.eightbeets.jsonapi.ResourceIdentifier?;kotlin.String?){}[0]
+    final suspend fun updateToMany(kotlin/String, io.ktor.http/HttpMethod, kotlin.collections/List<com.eightbeets.jsonapi/ResourceIdentifier>): com.eightbeets.jsonapi/Document? // com.eightbeets.jsonapi/JsonApiClient.updateToMany|updateToMany(kotlin.String;io.ktor.http.HttpMethod;kotlin.collections.List<com.eightbeets.jsonapi.ResourceIdentifier>){}[0]
+    final suspend fun updateToMany(kotlin/String, io.ktor.http/HttpMethod, kotlin.collections/List<com.eightbeets.jsonapi/ResourceIdentifier>, kotlin/String?): com.eightbeets.jsonapi/Document? // com.eightbeets.jsonapi/JsonApiClient.updateToMany|updateToMany(kotlin.String;io.ktor.http.HttpMethod;kotlin.collections.List<com.eightbeets.jsonapi.ResourceIdentifier>;kotlin.String?){}[0]
+    final suspend fun write(io.ktor.http/HttpMethod, kotlin/String, com.eightbeets.jsonapi/Resource? = ...): com.eightbeets.jsonapi/Document? // com.eightbeets.jsonapi/JsonApiClient.write|write(io.ktor.http.HttpMethod;kotlin.String;com.eightbeets.jsonapi.Resource?){}[0]
+    final suspend fun writeOne(io.ktor.http/HttpMethod, kotlin/String, com.eightbeets.jsonapi/Resource): com.eightbeets.jsonapi/Resource // com.eightbeets.jsonapi/JsonApiClient.writeOne|writeOne(io.ktor.http.HttpMethod;kotlin.String;com.eightbeets.jsonapi.Resource){}[0]
+    final suspend fun writeResult(io.ktor.http/HttpMethod, kotlin/String, com.eightbeets.jsonapi/Resource? = ...): com.eightbeets.jsonapi/ApiResult // com.eightbeets.jsonapi/JsonApiClient.writeResult|writeResult(io.ktor.http.HttpMethod;kotlin.String;com.eightbeets.jsonapi.Resource?){}[0]
+    final suspend fun writeResult(io.ktor.http/HttpMethod, kotlin/String, com.eightbeets.jsonapi/Resource?, kotlin/String?): com.eightbeets.jsonapi/ApiResult // com.eightbeets.jsonapi/JsonApiClient.writeResult|writeResult(io.ktor.http.HttpMethod;kotlin.String;com.eightbeets.jsonapi.Resource?;kotlin.String?){}[0]
+}
+
+final class com.eightbeets.jsonapi/JsonApiInfo { // com.eightbeets.jsonapi/JsonApiInfo|null[0]
+    constructor <init>(kotlin/String? = ..., kotlin.collections/List<kotlin/String> = ..., kotlin.collections/List<kotlin/String> = ..., kotlinx.serialization.json/JsonObject? = ...) // com.eightbeets.jsonapi/JsonApiInfo.<init>|<init>(kotlin.String?;kotlin.collections.List<kotlin.String>;kotlin.collections.List<kotlin.String>;kotlinx.serialization.json.JsonObject?){}[0]
+
+    final val ext // com.eightbeets.jsonapi/JsonApiInfo.ext|{}ext[0]
+        final fun <get-ext>(): kotlin.collections/List<kotlin/String> // com.eightbeets.jsonapi/JsonApiInfo.ext.<get-ext>|<get-ext>(){}[0]
+    final val meta // com.eightbeets.jsonapi/JsonApiInfo.meta|{}meta[0]
+        final fun <get-meta>(): kotlinx.serialization.json/JsonObject? // com.eightbeets.jsonapi/JsonApiInfo.meta.<get-meta>|<get-meta>(){}[0]
+    final val profile // com.eightbeets.jsonapi/JsonApiInfo.profile|{}profile[0]
+        final fun <get-profile>(): kotlin.collections/List<kotlin/String> // com.eightbeets.jsonapi/JsonApiInfo.profile.<get-profile>|<get-profile>(){}[0]
+    final val version // com.eightbeets.jsonapi/JsonApiInfo.version|{}version[0]
+        final fun <get-version>(): kotlin/String? // com.eightbeets.jsonapi/JsonApiInfo.version.<get-version>|<get-version>(){}[0]
+
+    final fun component1(): kotlin/String? // com.eightbeets.jsonapi/JsonApiInfo.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/List<kotlin/String> // com.eightbeets.jsonapi/JsonApiInfo.component2|component2(){}[0]
+    final fun component3(): kotlin.collections/List<kotlin/String> // com.eightbeets.jsonapi/JsonApiInfo.component3|component3(){}[0]
+    final fun component4(): kotlinx.serialization.json/JsonObject? // com.eightbeets.jsonapi/JsonApiInfo.component4|component4(){}[0]
+    final fun copy(kotlin/String? = ..., kotlin.collections/List<kotlin/String> = ..., kotlin.collections/List<kotlin/String> = ..., kotlinx.serialization.json/JsonObject? = ...): com.eightbeets.jsonapi/JsonApiInfo // com.eightbeets.jsonapi/JsonApiInfo.copy|copy(kotlin.String?;kotlin.collections.List<kotlin.String>;kotlin.collections.List<kotlin.String>;kotlinx.serialization.json.JsonObject?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.eightbeets.jsonapi/JsonApiInfo.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.eightbeets.jsonapi/JsonApiInfo.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.eightbeets.jsonapi/JsonApiInfo.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.eightbeets.jsonapi/JsonApiInfo> { // com.eightbeets.jsonapi/JsonApiInfo.$serializer|null[0]
+        final val descriptor // com.eightbeets.jsonapi/JsonApiInfo.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.eightbeets.jsonapi/JsonApiInfo.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.eightbeets.jsonapi/JsonApiInfo.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.eightbeets.jsonapi/JsonApiInfo // com.eightbeets.jsonapi/JsonApiInfo.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.eightbeets.jsonapi/JsonApiInfo) // com.eightbeets.jsonapi/JsonApiInfo.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.eightbeets.jsonapi.JsonApiInfo){}[0]
+    }
+
+    final object Companion { // com.eightbeets.jsonapi/JsonApiInfo.Companion|null[0]
+        final val $childSerializers // com.eightbeets.jsonapi/JsonApiInfo.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<com.eightbeets.jsonapi/JsonApiInfo> // com.eightbeets.jsonapi/JsonApiInfo.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.eightbeets.jsonapi/Link { // com.eightbeets.jsonapi/Link|null[0]
+    constructor <init>(kotlin/String, kotlin/String? = ..., kotlinx.serialization.json/JsonElement? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin.collections/List<kotlin/String> = ..., kotlinx.serialization.json/JsonObject? = ...) // com.eightbeets.jsonapi/Link.<init>|<init>(kotlin.String;kotlin.String?;kotlinx.serialization.json.JsonElement?;kotlin.String?;kotlin.String?;kotlin.collections.List<kotlin.String>;kotlinx.serialization.json.JsonObject?){}[0]
+
+    final val describedby // com.eightbeets.jsonapi/Link.describedby|{}describedby[0]
+        final fun <get-describedby>(): kotlinx.serialization.json/JsonElement? // com.eightbeets.jsonapi/Link.describedby.<get-describedby>|<get-describedby>(){}[0]
+    final val href // com.eightbeets.jsonapi/Link.href|{}href[0]
+        final fun <get-href>(): kotlin/String // com.eightbeets.jsonapi/Link.href.<get-href>|<get-href>(){}[0]
+    final val hreflang // com.eightbeets.jsonapi/Link.hreflang|{}hreflang[0]
+        final fun <get-hreflang>(): kotlin.collections/List<kotlin/String> // com.eightbeets.jsonapi/Link.hreflang.<get-hreflang>|<get-hreflang>(){}[0]
+    final val meta // com.eightbeets.jsonapi/Link.meta|{}meta[0]
+        final fun <get-meta>(): kotlinx.serialization.json/JsonObject? // com.eightbeets.jsonapi/Link.meta.<get-meta>|<get-meta>(){}[0]
+    final val rel // com.eightbeets.jsonapi/Link.rel|{}rel[0]
+        final fun <get-rel>(): kotlin/String? // com.eightbeets.jsonapi/Link.rel.<get-rel>|<get-rel>(){}[0]
+    final val title // com.eightbeets.jsonapi/Link.title|{}title[0]
+        final fun <get-title>(): kotlin/String? // com.eightbeets.jsonapi/Link.title.<get-title>|<get-title>(){}[0]
+    final val type // com.eightbeets.jsonapi/Link.type|{}type[0]
+        final fun <get-type>(): kotlin/String? // com.eightbeets.jsonapi/Link.type.<get-type>|<get-type>(){}[0]
+
+    final fun component1(): kotlin/String // com.eightbeets.jsonapi/Link.component1|component1(){}[0]
+    final fun component2(): kotlin/String? // com.eightbeets.jsonapi/Link.component2|component2(){}[0]
+    final fun component3(): kotlinx.serialization.json/JsonElement? // com.eightbeets.jsonapi/Link.component3|component3(){}[0]
+    final fun component4(): kotlin/String? // com.eightbeets.jsonapi/Link.component4|component4(){}[0]
+    final fun component5(): kotlin/String? // com.eightbeets.jsonapi/Link.component5|component5(){}[0]
+    final fun component6(): kotlin.collections/List<kotlin/String> // com.eightbeets.jsonapi/Link.component6|component6(){}[0]
+    final fun component7(): kotlinx.serialization.json/JsonObject? // com.eightbeets.jsonapi/Link.component7|component7(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlinx.serialization.json/JsonElement? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin.collections/List<kotlin/String> = ..., kotlinx.serialization.json/JsonObject? = ...): com.eightbeets.jsonapi/Link // com.eightbeets.jsonapi/Link.copy|copy(kotlin.String;kotlin.String?;kotlinx.serialization.json.JsonElement?;kotlin.String?;kotlin.String?;kotlin.collections.List<kotlin.String>;kotlinx.serialization.json.JsonObject?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.eightbeets.jsonapi/Link.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.eightbeets.jsonapi/Link.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.eightbeets.jsonapi/Link.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.eightbeets.jsonapi/Link> { // com.eightbeets.jsonapi/Link.$serializer|null[0]
+        final val descriptor // com.eightbeets.jsonapi/Link.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.eightbeets.jsonapi/Link.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.eightbeets.jsonapi/Link.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.eightbeets.jsonapi/Link // com.eightbeets.jsonapi/Link.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.eightbeets.jsonapi/Link) // com.eightbeets.jsonapi/Link.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.eightbeets.jsonapi.Link){}[0]
+    }
+
+    final object Companion { // com.eightbeets.jsonapi/Link.Companion|null[0]
+        final val $childSerializers // com.eightbeets.jsonapi/Link.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<com.eightbeets.jsonapi/Link> // com.eightbeets.jsonapi/Link.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.eightbeets.jsonapi/Negotiation { // com.eightbeets.jsonapi/Negotiation|null[0]
+    constructor <init>(kotlin.collections/Set<kotlin/String> = ..., kotlin.collections/Set<kotlin/String> = ..., kotlin.collections/List<com.eightbeets.jsonapi/Negotiation.Preference> = ...) // com.eightbeets.jsonapi/Negotiation.<init>|<init>(kotlin.collections.Set<kotlin.String>;kotlin.collections.Set<kotlin.String>;kotlin.collections.List<com.eightbeets.jsonapi.Negotiation.Preference>){}[0]
+
+    final class Preference { // com.eightbeets.jsonapi/Negotiation.Preference|null[0]
+        constructor <init>(com.eightbeets.jsonapi/Negotiation, kotlin/Int) // com.eightbeets.jsonapi/Negotiation.Preference.<init>|<init>(com.eightbeets.jsonapi.Negotiation;kotlin.Int){}[0]
+    }
+}
+
+final class com.eightbeets.jsonapi/Query { // com.eightbeets.jsonapi/Query|null[0]
+    final fun <#A1: kotlin/Any?> fields(com.eightbeets.jsonapi/ResourceType<#A1>, kotlin/Array<out kotlin.reflect/KProperty1<#A1, *>>...) // com.eightbeets.jsonapi/Query.fields|fields(com.eightbeets.jsonapi.ResourceType<0:0>;kotlin.Array<out|kotlin.reflect.KProperty1<0:0,*>>...){0§<kotlin.Any?>}[0]
+    final fun <#A1: kotlin/Any?> fields(kotlin/String, kotlin.reflect/KProperty1<#A1, *>, kotlin/Array<out kotlin.reflect/KProperty1<#A1, *>>...) // com.eightbeets.jsonapi/Query.fields|fields(kotlin.String;kotlin.reflect.KProperty1<0:0,*>;kotlin.Array<out|kotlin.reflect.KProperty1<0:0,*>>...){0§<kotlin.Any?>}[0]
+    final fun fields(kotlin/String, kotlin/Array<out kotlin/String>...) // com.eightbeets.jsonapi/Query.fields|fields(kotlin.String;kotlin.Array<out|kotlin.String>...){}[0]
+    final fun filter(kotlin/String, kotlin/String) // com.eightbeets.jsonapi/Query.filter|filter(kotlin.String;kotlin.String){}[0]
+    final fun include(kotlin/Array<out kotlin/String>...) // com.eightbeets.jsonapi/Query.include|include(kotlin.Array<out|kotlin.String>...){}[0]
+    final fun page(kotlin/String, kotlin/String) // com.eightbeets.jsonapi/Query.page|page(kotlin.String;kotlin.String){}[0]
+    final fun sort(kotlin/String, com.eightbeets.jsonapi/Direction = ...) // com.eightbeets.jsonapi/Query.sort|sort(kotlin.String;com.eightbeets.jsonapi.Direction){}[0]
+}
+
+final class com.eightbeets.jsonapi/Relationship { // com.eightbeets.jsonapi/Relationship|null[0]
+    constructor <init>(kotlinx.serialization.json/JsonElement? = ..., kotlin.collections/Map<kotlin/String, com.eightbeets.jsonapi/Link?> = ..., kotlinx.serialization.json/JsonObject? = ...) // com.eightbeets.jsonapi/Relationship.<init>|<init>(kotlinx.serialization.json.JsonElement?;kotlin.collections.Map<kotlin.String,com.eightbeets.jsonapi.Link?>;kotlinx.serialization.json.JsonObject?){}[0]
+
+    final val data // com.eightbeets.jsonapi/Relationship.data|{}data[0]
+        final fun <get-data>(): kotlinx.serialization.json/JsonElement? // com.eightbeets.jsonapi/Relationship.data.<get-data>|<get-data>(){}[0]
+    final val links // com.eightbeets.jsonapi/Relationship.links|{}links[0]
+        final fun <get-links>(): kotlin.collections/Map<kotlin/String, com.eightbeets.jsonapi/Link?> // com.eightbeets.jsonapi/Relationship.links.<get-links>|<get-links>(){}[0]
+    final val meta // com.eightbeets.jsonapi/Relationship.meta|{}meta[0]
+        final fun <get-meta>(): kotlinx.serialization.json/JsonObject? // com.eightbeets.jsonapi/Relationship.meta.<get-meta>|<get-meta>(){}[0]
+
+    final fun component1(): kotlinx.serialization.json/JsonElement? // com.eightbeets.jsonapi/Relationship.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/Map<kotlin/String, com.eightbeets.jsonapi/Link?> // com.eightbeets.jsonapi/Relationship.component2|component2(){}[0]
+    final fun component3(): kotlinx.serialization.json/JsonObject? // com.eightbeets.jsonapi/Relationship.component3|component3(){}[0]
+    final fun copy(kotlinx.serialization.json/JsonElement? = ..., kotlin.collections/Map<kotlin/String, com.eightbeets.jsonapi/Link?> = ..., kotlinx.serialization.json/JsonObject? = ...): com.eightbeets.jsonapi/Relationship // com.eightbeets.jsonapi/Relationship.copy|copy(kotlinx.serialization.json.JsonElement?;kotlin.collections.Map<kotlin.String,com.eightbeets.jsonapi.Link?>;kotlinx.serialization.json.JsonObject?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.eightbeets.jsonapi/Relationship.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.eightbeets.jsonapi/Relationship.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.eightbeets.jsonapi/Relationship.toString|toString(){}[0]
+
+    final object Companion { // com.eightbeets.jsonapi/Relationship.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.eightbeets.jsonapi/Relationship> // com.eightbeets.jsonapi/Relationship.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.eightbeets.jsonapi/Resource { // com.eightbeets.jsonapi/Resource|null[0]
+    constructor <init>(kotlin/String, kotlin/String? = ..., kotlinx.serialization.json/JsonObject = ..., kotlin.collections/Map<kotlin/String, com.eightbeets.jsonapi/Relationship> = ..., kotlin.collections/Map<kotlin/String, com.eightbeets.jsonapi/Link?> = ..., kotlinx.serialization.json/JsonObject? = ..., kotlin/String? = ...) // com.eightbeets.jsonapi/Resource.<init>|<init>(kotlin.String;kotlin.String?;kotlinx.serialization.json.JsonObject;kotlin.collections.Map<kotlin.String,com.eightbeets.jsonapi.Relationship>;kotlin.collections.Map<kotlin.String,com.eightbeets.jsonapi.Link?>;kotlinx.serialization.json.JsonObject?;kotlin.String?){}[0]
+
+    final val attributes // com.eightbeets.jsonapi/Resource.attributes|{}attributes[0]
+        final fun <get-attributes>(): kotlinx.serialization.json/JsonObject // com.eightbeets.jsonapi/Resource.attributes.<get-attributes>|<get-attributes>(){}[0]
+    final val id // com.eightbeets.jsonapi/Resource.id|{}id[0]
+        final fun <get-id>(): kotlin/String? // com.eightbeets.jsonapi/Resource.id.<get-id>|<get-id>(){}[0]
+    final val lid // com.eightbeets.jsonapi/Resource.lid|{}lid[0]
+        final fun <get-lid>(): kotlin/String? // com.eightbeets.jsonapi/Resource.lid.<get-lid>|<get-lid>(){}[0]
+    final val links // com.eightbeets.jsonapi/Resource.links|{}links[0]
+        final fun <get-links>(): kotlin.collections/Map<kotlin/String, com.eightbeets.jsonapi/Link?> // com.eightbeets.jsonapi/Resource.links.<get-links>|<get-links>(){}[0]
+    final val meta // com.eightbeets.jsonapi/Resource.meta|{}meta[0]
+        final fun <get-meta>(): kotlinx.serialization.json/JsonObject? // com.eightbeets.jsonapi/Resource.meta.<get-meta>|<get-meta>(){}[0]
+    final val relationships // com.eightbeets.jsonapi/Resource.relationships|{}relationships[0]
+        final fun <get-relationships>(): kotlin.collections/Map<kotlin/String, com.eightbeets.jsonapi/Relationship> // com.eightbeets.jsonapi/Resource.relationships.<get-relationships>|<get-relationships>(){}[0]
+    final val requiredId // com.eightbeets.jsonapi/Resource.requiredId|{}requiredId[0]
+        final fun <get-requiredId>(): kotlin/String // com.eightbeets.jsonapi/Resource.requiredId.<get-requiredId>|<get-requiredId>(){}[0]
+    final val type // com.eightbeets.jsonapi/Resource.type|{}type[0]
+        final fun <get-type>(): kotlin/String // com.eightbeets.jsonapi/Resource.type.<get-type>|<get-type>(){}[0]
+
+    final fun component1(): kotlin/String // com.eightbeets.jsonapi/Resource.component1|component1(){}[0]
+    final fun component2(): kotlin/String? // com.eightbeets.jsonapi/Resource.component2|component2(){}[0]
+    final fun component3(): kotlinx.serialization.json/JsonObject // com.eightbeets.jsonapi/Resource.component3|component3(){}[0]
+    final fun component4(): kotlin.collections/Map<kotlin/String, com.eightbeets.jsonapi/Relationship> // com.eightbeets.jsonapi/Resource.component4|component4(){}[0]
+    final fun component5(): kotlin.collections/Map<kotlin/String, com.eightbeets.jsonapi/Link?> // com.eightbeets.jsonapi/Resource.component5|component5(){}[0]
+    final fun component6(): kotlinx.serialization.json/JsonObject? // com.eightbeets.jsonapi/Resource.component6|component6(){}[0]
+    final fun component7(): kotlin/String? // com.eightbeets.jsonapi/Resource.component7|component7(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlinx.serialization.json/JsonObject = ..., kotlin.collections/Map<kotlin/String, com.eightbeets.jsonapi/Relationship> = ..., kotlin.collections/Map<kotlin/String, com.eightbeets.jsonapi/Link?> = ..., kotlinx.serialization.json/JsonObject? = ..., kotlin/String? = ...): com.eightbeets.jsonapi/Resource // com.eightbeets.jsonapi/Resource.copy|copy(kotlin.String;kotlin.String?;kotlinx.serialization.json.JsonObject;kotlin.collections.Map<kotlin.String,com.eightbeets.jsonapi.Relationship>;kotlin.collections.Map<kotlin.String,com.eightbeets.jsonapi.Link?>;kotlinx.serialization.json.JsonObject?;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.eightbeets.jsonapi/Resource.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.eightbeets.jsonapi/Resource.hashCode|hashCode(){}[0]
+    final fun reference(kotlin/String): com.eightbeets.jsonapi/ResourceIdentifier // com.eightbeets.jsonapi/Resource.reference|reference(kotlin.String){}[0]
+    final fun references(kotlin/String): kotlin.collections/List<com.eightbeets.jsonapi/ResourceIdentifier> // com.eightbeets.jsonapi/Resource.references|references(kotlin.String){}[0]
+    final fun toString(): kotlin/String // com.eightbeets.jsonapi/Resource.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.eightbeets.jsonapi/Resource> { // com.eightbeets.jsonapi/Resource.$serializer|null[0]
+        final val descriptor // com.eightbeets.jsonapi/Resource.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.eightbeets.jsonapi/Resource.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.eightbeets.jsonapi/Resource.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.eightbeets.jsonapi/Resource // com.eightbeets.jsonapi/Resource.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.eightbeets.jsonapi/Resource) // com.eightbeets.jsonapi/Resource.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.eightbeets.jsonapi.Resource){}[0]
+    }
+
+    final object Companion { // com.eightbeets.jsonapi/Resource.Companion|null[0]
+        final val $childSerializers // com.eightbeets.jsonapi/Resource.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<com.eightbeets.jsonapi/Resource> // com.eightbeets.jsonapi/Resource.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.eightbeets.jsonapi/ResourceIdentifier { // com.eightbeets.jsonapi/ResourceIdentifier|null[0]
+    constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/String? = ..., kotlinx.serialization.json/JsonObject? = ...) // com.eightbeets.jsonapi/ResourceIdentifier.<init>|<init>(kotlin.String;kotlin.String?;kotlin.String?;kotlinx.serialization.json.JsonObject?){}[0]
+
+    final val id // com.eightbeets.jsonapi/ResourceIdentifier.id|{}id[0]
+        final fun <get-id>(): kotlin/String? // com.eightbeets.jsonapi/ResourceIdentifier.id.<get-id>|<get-id>(){}[0]
+    final val lid // com.eightbeets.jsonapi/ResourceIdentifier.lid|{}lid[0]
+        final fun <get-lid>(): kotlin/String? // com.eightbeets.jsonapi/ResourceIdentifier.lid.<get-lid>|<get-lid>(){}[0]
+    final val meta // com.eightbeets.jsonapi/ResourceIdentifier.meta|{}meta[0]
+        final fun <get-meta>(): kotlinx.serialization.json/JsonObject? // com.eightbeets.jsonapi/ResourceIdentifier.meta.<get-meta>|<get-meta>(){}[0]
+    final val requiredId // com.eightbeets.jsonapi/ResourceIdentifier.requiredId|{}requiredId[0]
+        final fun <get-requiredId>(): kotlin/String // com.eightbeets.jsonapi/ResourceIdentifier.requiredId.<get-requiredId>|<get-requiredId>(){}[0]
+    final val type // com.eightbeets.jsonapi/ResourceIdentifier.type|{}type[0]
+        final fun <get-type>(): kotlin/String // com.eightbeets.jsonapi/ResourceIdentifier.type.<get-type>|<get-type>(){}[0]
+
+    final fun component1(): kotlin/String // com.eightbeets.jsonapi/ResourceIdentifier.component1|component1(){}[0]
+    final fun component2(): kotlin/String? // com.eightbeets.jsonapi/ResourceIdentifier.component2|component2(){}[0]
+    final fun component3(): kotlin/String? // com.eightbeets.jsonapi/ResourceIdentifier.component3|component3(){}[0]
+    final fun component4(): kotlinx.serialization.json/JsonObject? // com.eightbeets.jsonapi/ResourceIdentifier.component4|component4(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., kotlinx.serialization.json/JsonObject? = ...): com.eightbeets.jsonapi/ResourceIdentifier // com.eightbeets.jsonapi/ResourceIdentifier.copy|copy(kotlin.String;kotlin.String?;kotlin.String?;kotlinx.serialization.json.JsonObject?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.eightbeets.jsonapi/ResourceIdentifier.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.eightbeets.jsonapi/ResourceIdentifier.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.eightbeets.jsonapi/ResourceIdentifier.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.eightbeets.jsonapi/ResourceIdentifier> { // com.eightbeets.jsonapi/ResourceIdentifier.$serializer|null[0]
+        final val descriptor // com.eightbeets.jsonapi/ResourceIdentifier.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.eightbeets.jsonapi/ResourceIdentifier.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.eightbeets.jsonapi/ResourceIdentifier.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.eightbeets.jsonapi/ResourceIdentifier // com.eightbeets.jsonapi/ResourceIdentifier.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.eightbeets.jsonapi/ResourceIdentifier) // com.eightbeets.jsonapi/ResourceIdentifier.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.eightbeets.jsonapi.ResourceIdentifier){}[0]
+    }
+
+    final object Companion { // com.eightbeets.jsonapi/ResourceIdentifier.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.eightbeets.jsonapi/ResourceIdentifier> // com.eightbeets.jsonapi/ResourceIdentifier.Companion.serializer|serializer(){}[0]
+    }
+}
+
+sealed class com.eightbeets.jsonapi/Auth // com.eightbeets.jsonapi/Auth|null[0]
+
+final const val com.eightbeets.jsonapi/CURSOR_PROFILE // com.eightbeets.jsonapi/CURSOR_PROFILE|{}CURSOR_PROFILE[0]
+    final fun <get-CURSOR_PROFILE>(): kotlin/String // com.eightbeets.jsonapi/CURSOR_PROFILE.<get-CURSOR_PROFILE>|<get-CURSOR_PROFILE>(){}[0]
+
+final val com.eightbeets.jsonapi/cursor // com.eightbeets.jsonapi/cursor|@com.eightbeets.jsonapi.Resource{}cursor[0]
+    final fun (com.eightbeets.jsonapi/Resource).<get-cursor>(): kotlin/String? // com.eightbeets.jsonapi/cursor.<get-cursor>|<get-cursor>@com.eightbeets.jsonapi.Resource(){}[0]
+final val com.eightbeets.jsonapi/cursorMetadata // com.eightbeets.jsonapi/cursorMetadata|@kotlinx.serialization.json.JsonObject{}cursorMetadata[0]
+    final fun (kotlinx.serialization.json/JsonObject).<get-cursorMetadata>(): com.eightbeets.jsonapi/CursorMetadata? // com.eightbeets.jsonapi/cursorMetadata.<get-cursorMetadata>|<get-cursorMetadata>@kotlinx.serialization.json.JsonObject(){}[0]
+final val com.eightbeets.jsonapi/cursorProblem // com.eightbeets.jsonapi/cursorProblem|@com.eightbeets.jsonapi.ApiError{}cursorProblem[0]
+    final fun (com.eightbeets.jsonapi/ApiError).<get-cursorProblem>(): com.eightbeets.jsonapi/CursorProblem? // com.eightbeets.jsonapi/cursorProblem.<get-cursorProblem>|<get-cursorProblem>@com.eightbeets.jsonapi.ApiError(){}[0]
+
+final fun (com.eightbeets.jsonapi/ApiResult).com.eightbeets.jsonapi/documentOrThrow(): com.eightbeets.jsonapi/Document? // com.eightbeets.jsonapi/documentOrThrow|documentOrThrow@com.eightbeets.jsonapi.ApiResult(){}[0]
+final fun (com.eightbeets.jsonapi/JsonApiClient).com.eightbeets.jsonapi/cursorPages(kotlin/String, kotlin/Function1<com.eightbeets.jsonapi/Query, kotlin/Unit> = ...): kotlinx.coroutines.flow/Flow<com.eightbeets.jsonapi/CursorPage> // com.eightbeets.jsonapi/cursorPages|cursorPages@com.eightbeets.jsonapi.JsonApiClient(kotlin.String;kotlin.Function1<com.eightbeets.jsonapi.Query,kotlin.Unit>){}[0]
+final fun (com.eightbeets.jsonapi/JsonApiClient).com.eightbeets.jsonapi/pages(kotlin/String, kotlin/Function1<com.eightbeets.jsonapi/Query, kotlin/Unit> = ...): kotlinx.coroutines.flow/Flow<com.eightbeets.jsonapi/Document> // com.eightbeets.jsonapi/pages|pages@com.eightbeets.jsonapi.JsonApiClient(kotlin.String;kotlin.Function1<com.eightbeets.jsonapi.Query,kotlin.Unit>){}[0]
+final fun (com.eightbeets.jsonapi/Query).com.eightbeets.jsonapi/after(kotlin/String) // com.eightbeets.jsonapi/after|after@com.eightbeets.jsonapi.Query(kotlin.String){}[0]
+final fun (com.eightbeets.jsonapi/Query).com.eightbeets.jsonapi/before(kotlin/String) // com.eightbeets.jsonapi/before|before@com.eightbeets.jsonapi.Query(kotlin.String){}[0]
+final fun (com.eightbeets.jsonapi/Query).com.eightbeets.jsonapi/size(kotlin/Int) // com.eightbeets.jsonapi/size|size@com.eightbeets.jsonapi.Query(kotlin.Int){}[0]
+final fun (com.eightbeets.jsonapi/Resource).com.eightbeets.jsonapi/linkage(kotlin/String): com.eightbeets.jsonapi/Linkage<com.eightbeets.jsonapi/ResourceIdentifier> // com.eightbeets.jsonapi/linkage|linkage@com.eightbeets.jsonapi.Resource(kotlin.String){}[0]
+final fun <#A: kotlin/Any?> (com.eightbeets.jsonapi/Document).com.eightbeets.jsonapi/related(com.eightbeets.jsonapi/Resource, kotlin/String, com.eightbeets.jsonapi/ResourceType<#A>): com.eightbeets.jsonapi/Linkage<com.eightbeets.jsonapi/Related<#A>> // com.eightbeets.jsonapi/related|related@com.eightbeets.jsonapi.Document(com.eightbeets.jsonapi.Resource;kotlin.String;com.eightbeets.jsonapi.ResourceType<0:0>){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> (com.eightbeets.jsonapi/JsonApiClient).com.eightbeets.jsonapi/resources(kotlin/String, com.eightbeets.jsonapi/ResourceType<#A>, kotlin/Function1<com.eightbeets.jsonapi/Query, kotlin/Unit> = ...): kotlinx.coroutines.flow/Flow<com.eightbeets.jsonapi/DecodedResource<#A>> // com.eightbeets.jsonapi/resources|resources@com.eightbeets.jsonapi.JsonApiClient(kotlin.String;com.eightbeets.jsonapi.ResourceType<0:0>;kotlin.Function1<com.eightbeets.jsonapi.Query,kotlin.Unit>){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> (com.eightbeets.jsonapi/PatchField<#A?>).com.eightbeets.jsonapi/clear() // com.eightbeets.jsonapi/clear|clear@com.eightbeets.jsonapi.PatchField<0:0?>(){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> (com.eightbeets.jsonapi/Resource).com.eightbeets.jsonapi/decode(com.eightbeets.jsonapi/ResourceType<#A>): com.eightbeets.jsonapi/DecodedResource<#A> // com.eightbeets.jsonapi/decode|decode@com.eightbeets.jsonapi.Resource(com.eightbeets.jsonapi.ResourceType<0:0>){0§<kotlin.Any?>}[0]
+final fun com.eightbeets.jsonapi/query(kotlin/Function1<com.eightbeets.jsonapi/Query, kotlin/Unit>): kotlin.collections/Map<kotlin/String, kotlin/String> // com.eightbeets.jsonapi/query|query(kotlin.Function1<com.eightbeets.jsonapi.Query,kotlin.Unit>){}[0]
+final inline fun <#A: kotlin/Any?, #B: kotlin/Any?> (com.eightbeets.jsonapi/Linkage<#A>).com.eightbeets.jsonapi/map(kotlin/Function1<#A, #B>): com.eightbeets.jsonapi/Linkage<#B> // com.eightbeets.jsonapi/map|map@com.eightbeets.jsonapi.Linkage<0:0>(kotlin.Function1<0:0,0:1>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+final inline fun <#A: reified kotlin/Any?> (com.eightbeets.jsonapi/JsonApiClient).com.eightbeets.jsonapi/endpoint(kotlin/String, kotlin/String = ...): com.eightbeets.jsonapi/Endpoint<#A> // com.eightbeets.jsonapi/endpoint|endpoint@com.eightbeets.jsonapi.JsonApiClient(kotlin.String;kotlin.String){0§<kotlin.Any?>}[0]
+final inline fun <#A: reified kotlin/Any?> com.eightbeets.jsonapi/resourceType(kotlin/String): com.eightbeets.jsonapi/ResourceType<#A> // com.eightbeets.jsonapi/resourceType|resourceType(kotlin.String){0§<kotlin.Any?>}[0]
+final suspend fun (com.eightbeets.jsonapi/JsonApiClient).com.eightbeets.jsonapi/cursorPage(kotlin/String, kotlin/Function1<com.eightbeets.jsonapi/Query, kotlin/Unit> = ...): com.eightbeets.jsonapi/CursorPage // com.eightbeets.jsonapi/cursorPage|cursorPage@com.eightbeets.jsonapi.JsonApiClient(kotlin.String;kotlin.Function1<com.eightbeets.jsonapi.Query,kotlin.Unit>){}[0]
+final suspend fun (com.eightbeets.jsonapi/JsonApiClient).com.eightbeets.jsonapi/get(kotlin/String, kotlin/Function1<com.eightbeets.jsonapi/Query, kotlin/Unit>): com.eightbeets.jsonapi/Document // com.eightbeets.jsonapi/get|get@com.eightbeets.jsonapi.JsonApiClient(kotlin.String;kotlin.Function1<com.eightbeets.jsonapi.Query,kotlin.Unit>){}[0]

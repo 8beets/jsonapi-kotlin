@@ -1,0 +1,20 @@
+{
+  "errors": [
+    {
+      "status": "400",
+      "code": "VALIDATION_FAILED",
+      "title": "Invalid request",
+      "source": {
+        "parameter": "filter[medium]"
+      }
+    },
+    {
+      "status": "400",
+      "code": "VALIDATION_FAILED",
+      "title": "Invalid request",
+      "source": {
+        "parameter": "page[size]"
+      }
+    }
+  ]
+}

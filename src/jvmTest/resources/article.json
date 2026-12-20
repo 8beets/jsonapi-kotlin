@@ -1,0 +1,14 @@
+{
+  "data": {
+    "type": "articles",
+    "id": "01940000-0000-7000-8000-000000000003",
+    "attributes": {
+      "title": "Café",
+      "url": null,
+      "author": null,
+      "publishedAt": 1735689600123,
+      "contentGz": "1F8B0800000000000003B329B0734E4C3BBC52E1D18CA936FA05760035DDE6EE10000000",
+      "content": null
+    }
+  }
+}
