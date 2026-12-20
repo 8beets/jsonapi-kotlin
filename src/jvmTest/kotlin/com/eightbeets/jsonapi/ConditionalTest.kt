@@ -29,7 +29,12 @@ class ConditionalTest {
             validators += sent
             if (sent == tag) respond("", HttpStatusCode.NotModified) else respond(body, headers = tagged)
         }.use { engine ->
-            JsonApiClient(root, BearerAuth("a"), "en", engine, cacheEntries = 1).use { client ->
+            JsonApiClient(root) {
+                auth = BearerAuth("a")
+                language = "en"
+                this.engine = engine
+                cache { entries = 1 }
+            }.use { client ->
                 val first = client.get("posts")
                 assertSame(first, client.get("posts"))
                 client.get("posts", mapOf("filter[q]" to "other"))
@@ -46,12 +51,23 @@ class ConditionalTest {
         var token = "a"
         MockEngine { request ->
             assertNull(request.headers[HttpHeaders.IfNoneMatch])
-            respond(body, headers = headers {
-                append(HttpHeaders.ETag, tag)
-                if (token == "b") append(HttpHeaders.CacheControl, "private, no-store")
-            })
+            respond(
+                body,
+                headers = headers {
+                    append(HttpHeaders.ETag, tag)
+                    if (token == "b") append(HttpHeaders.CacheControl, "private, no-store")
+                },
+            )
         }.use { engine ->
-            JsonApiClient(root, BearerAuth({ token }), "en", engine, cacheEntries = 2).use { client ->
+            JsonApiClient(root) {
+                auth = BearerAuth({ token })
+                language = "en"
+                this.engine = engine
+                cache {
+                    entries =
+                        2
+                }
+            }.use { client ->
                 client.get("posts")
                 token = "b"
                 repeat(2) { client.get("posts") }
@@ -66,7 +82,10 @@ class ConditionalTest {
         var attempts = 0
         var token = "old"
         var refreshes = 0
-        val auth = BearerAuth({ token }) { refreshes++; token = "new" }
+        val auth = BearerAuth({ token }) {
+            refreshes++
+            token = "new"
+        }
         MockEngine { request ->
             if (request.headers[HttpHeaders.Authorization] == "Bearer old") {
                 mutex.withLock { if (++attempts == 2) both.complete(Unit) }
@@ -77,7 +96,11 @@ class ConditionalTest {
                 respond(body)
             }
         }.use { engine ->
-            JsonApiClient(root, auth, "en", engine).use { client ->
+            JsonApiClient(root) {
+                this.auth = auth
+                language = "en"
+                this.engine = engine
+            }.use { client ->
                 val rows = List(2) { async { client.get("posts/1").single().id } }.awaitAll()
                 assertEquals(listOf("1", "1"), rows)
             }
@@ -92,7 +115,11 @@ class ConditionalTest {
             calls++
             respond("", HttpStatusCode.Unauthorized)
         }.use { engine ->
-            JsonApiClient(root, BearerAuth({ "old" }) { fail() }, "en", engine).use { client ->
+            JsonApiClient(root) {
+                auth = BearerAuth({ "old" }) { fail() }
+                language = "en"
+                this.engine = engine
+            }.use { client ->
                 val result = client.writeResult(HttpMethod.Post, "posts", Resource("posts"))
                 assertEquals(401, assertIs<ApiResult.Failure>(result).error.status)
             }
@@ -106,7 +133,9 @@ class ConditionalTest {
         MockEngine { request ->
             if (request.method == HttpMethod.Get) {
                 val sent = request.headers[HttpHeaders.IfNoneMatch]
-                if (sent == null) respond(body, headers = tagged) else {
+                if (sent == null) {
+                    respond(body, headers = tagged)
+                } else {
                     assertEquals(tag, sent)
                     respond("", HttpStatusCode.NotModified, tagged)
                 }
@@ -116,7 +145,11 @@ class ConditionalTest {
                 respond("""{"errors":[{"code":"conflict"}]}""", HttpStatusCode.PreconditionFailed)
             }
         }.use { engine ->
-            JsonApiClient(root, BearerAuth("token"), "en", engine).use { client ->
+            JsonApiClient(root) {
+                auth = BearerAuth("token")
+                language = "en"
+                this.engine = engine
+            }.use { client ->
                 val posts = client.endpoint<Post>("posts")
                 val first = assertIs<Conditional.Modified<DecodedResource<Post>>>(posts.findIfChanged("1"))
                 assertEquals("First", first.value.attributes.title)
@@ -140,7 +173,12 @@ class ConditionalTest {
             calls++
             respond("", HttpStatusCode.Unauthorized)
         }.use { engine ->
-            JsonApiClient(root, BearerAuth({ "expired" }) { refreshes++ }, "en", engine).use {
+            JsonApiClient(root) {
+                auth = BearerAuth({ "expired" }) { refreshes++ }
+                language = "en"
+                this.engine =
+                    engine
+            }.use {
                 assertIs<ApiResult.Failure>(it.getResult("posts"))
             }
         }
@@ -151,7 +189,11 @@ class ConditionalTest {
     @Test
     fun rejectsUnsolicitedOrMismatchedNotModified() = runTest {
         MockEngine { respond("", HttpStatusCode.NotModified, tagged) }.use { engine ->
-            JsonApiClient(root, BearerAuth("token"), "en", engine).use { client ->
+            JsonApiClient(root) {
+                auth = BearerAuth("token")
+                language = "en"
+                this.engine = engine
+            }.use { client ->
                 assertFailsWith<IllegalArgumentException> { client.get("posts") }
                 assertFailsWith<IllegalArgumentException> { client.getIfChanged("posts", "\"other\"") }
                 assertEquals(Conditional.NotModified(tag), client.getIfChanged("posts", "W/$tag"))
@@ -165,7 +207,11 @@ class ConditionalTest {
             assertEquals(tag, request.headers[HttpHeaders.IfMatch])
             respond("", HttpStatusCode.NoContent)
         }.use { engine ->
-            JsonApiClient(root, BearerAuth("token"), "en", engine).use { client ->
+            JsonApiClient(root) {
+                auth = BearerAuth("token")
+                language = "en"
+                this.engine = engine
+            }.use { client ->
                 client.replaceToOne("posts/1/relationships/author", null, tag)
                 client.updateToMany("posts/1/relationships/tags", HttpMethod.Patch, emptyList(), tag)
             }
@@ -186,7 +232,12 @@ class ConditionalTest {
             assertNull(request.headers[HttpHeaders.IfNoneMatch])
             respond(body, headers = tagged)
         }.use { engine ->
-            JsonApiClient(root, BearerAuth("token"), "en", engine, cacheEntries = 2).use { client ->
+            JsonApiClient(root) {
+                auth = BearerAuth("token")
+                language = "en"
+                this.engine = engine
+                cache { entries = 2 }
+            }.use { client ->
                 val late = async { client.get("posts") }
                 started.await()
                 client.write(HttpMethod.Put, "posts/1")
@@ -209,7 +260,12 @@ class ConditionalTest {
             finish.await()
             respond(body, headers = tagged)
         }.use { engine ->
-            JsonApiClient(root, BearerAuth("token"), "en", engine, cacheEntries = 2).use { client ->
+            JsonApiClient(root) {
+                auth = BearerAuth("token")
+                language = "en"
+                this.engine = engine
+                cache { entries = 2 }
+            }.use { client ->
                 val first = async { client.get("posts") }
                 started.await()
                 val second = async(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) { client.get("posts") }
@@ -229,10 +285,26 @@ class ConditionalTest {
         val seen = mutableListOf<String?>()
         MockEngine { request ->
             seen += request.headers[HttpHeaders.IfNoneMatch]
-            val text = if (request.url.encodedPath.endsWith("/big")) body.replace("First", "é".repeat(body.length)) else body
+            val text = if (request.url.encodedPath.endsWith(
+                    "/big",
+                )
+            ) {
+                body.replace("First", "é".repeat(body.length))
+            } else {
+                body
+            }
             respond(text, headers = tagged)
         }.use { engine ->
-            JsonApiClient(root, BearerAuth("token"), "en", engine, cacheEntries = 5, cacheBytes = body.length * 2).use { client ->
+            JsonApiClient(root) {
+                auth = BearerAuth("token")
+                language = "en"
+                this.engine = engine
+                cache {
+                    entries = 5
+                    bytes =
+                        body.length * 2
+                }
+            }.use { client ->
                 for (id in listOf("1", "2", "1", "3", "big", "big", "1", "2")) client.get("posts/$id")
             }
         }
@@ -247,7 +319,12 @@ class ConditionalTest {
             seen += request.headers[HttpHeaders.IfNoneMatch]
             respond(body, headers = tagged)
         }.use { engine ->
-            JsonApiClient(root, BearerAuth("token"), "en", engine, cacheEntries = 4).use { client ->
+            JsonApiClient(root) {
+                auth = BearerAuth("token")
+                language = "en"
+                this.engine = engine
+                cache { entries = 4 }
+            }.use { client ->
                 val paths = listOf("articles/1", "articles/10", "items", "sidebar")
                 for (path in paths) client.get(path)
                 client.write(HttpMethod.Put, "articles/1/read")
@@ -274,7 +351,15 @@ class ConditionalTest {
                 respond(body.replace("First", "Second"), headers = headersOf(HttpHeaders.ETag, newTag))
             }
         }.use { engine ->
-            JsonApiClient(root, BearerAuth({ token }), "en", engine, cacheEntries = 2).use { client ->
+            JsonApiClient(root) {
+                auth = BearerAuth({ token })
+                language = "en"
+                this.engine = engine
+                cache {
+                    entries =
+                        2
+                }
+            }.use { client ->
                 val old = async { client.get("posts") }
                 started.await()
                 token = "new"
@@ -291,10 +376,18 @@ class ConditionalTest {
     fun failedRequestCanBeRetried() = runTest {
         var calls = 0
         MockEngine {
-            if (++calls == 1) respond("", HttpStatusCode.NotModified)
-            else respond(body, headers = tagged)
+            if (++calls == 1) {
+                respond("", HttpStatusCode.NotModified)
+            } else {
+                respond(body, headers = tagged)
+            }
         }.use { engine ->
-            JsonApiClient(root, BearerAuth("token"), "en", engine, cacheEntries = 1).use { client ->
+            JsonApiClient(root) {
+                auth = BearerAuth("token")
+                language = "en"
+                this.engine = engine
+                cache { entries = 1 }
+            }.use { client ->
                 assertFailsWith<IllegalArgumentException> { client.get("posts") }
                 assertEquals("1", client.get("posts").single().id)
             }
@@ -304,10 +397,21 @@ class ConditionalTest {
     @Test
     fun invalidLimitsAreRejectedBeforeCreatingTheEngine() {
         assertFailsWith<IllegalArgumentException> {
-            JsonApiClient(root, BearerAuth("token"), "en", cacheEntries = 1, cacheBytes = 0)
+            JsonApiClient(root) {
+                auth = BearerAuth("token")
+                language = "en"
+                cache {
+                    entries = 1
+                    bytes = 0
+                }
+            }
         }
         assertFailsWith<IllegalArgumentException> {
-            JsonApiClient(root, BearerAuth("token"), "en", cacheEntries = -1)
+            JsonApiClient(root) {
+                auth = BearerAuth("token")
+                language = "en"
+                cache { entries = -1 }
+            }
         }
     }
 
@@ -317,12 +421,20 @@ class ConditionalTest {
         MockEngine { request ->
             assertNull(request.headers[HttpHeaders.IfNoneMatch])
             calls++
-            respond(body, headers = headers {
-                append(HttpHeaders.ETag, tag)
-                if (calls > 1) append(HttpHeaders.Vary, "X-Custom")
-            })
+            respond(
+                body,
+                headers = headers {
+                    append(HttpHeaders.ETag, tag)
+                    if (calls > 1) append(HttpHeaders.Vary, "X-Custom")
+                },
+            )
         }.use { engine ->
-            JsonApiClient(root, BearerAuth("token"), "en", engine, cacheEntries = 1).use { client ->
+            JsonApiClient(root) {
+                auth = BearerAuth("token")
+                language = "en"
+                this.engine = engine
+                cache { entries = 1 }
+            }.use { client ->
                 val fresh = assertIs<Conditional.Modified<Document>>(client.getIfChanged("posts"))
                 assertEquals(tag, fresh.etag)
                 repeat(2) { client.get("posts") }

@@ -7,18 +7,20 @@ import kotlinx.io.IOException
 import kotlinx.serialization.json.*
 import kotlin.test.*
 
-private const val base = "https://reader.example/api/v1"
+private const val BASE = "https://reader.example/api/v1"
 
 class JsonApiClientTest {
-    private fun fixture(name: String) =
-        checkNotNull(javaClass.getResource("/$name.json")).readText()
+    private fun fixture(name: String) = checkNotNull(javaClass.getResource("/$name.json")).readText()
 
-    private fun testClient(handler: MockRequestHandler, test: suspend JsonApiClient.() -> Unit) =
-        runTest {
-            MockEngine(handler).use { engine ->
-                JsonApiClient(base, BearerAuth("test-token"), "ca", engine).use { it.test() }
-            }
+    private fun testClient(handler: MockRequestHandler, test: suspend JsonApiClient.() -> Unit) = runTest {
+        MockEngine(handler).use { engine ->
+            JsonApiClient(BASE) {
+                auth = BearerAuth("test-token")
+                language = "ca"
+                this.engine = engine
+            }.use { it.test() }
         }
+    }
 
     @Test
     fun compoundPages() = testClient({ request ->
@@ -74,6 +76,7 @@ class JsonApiClientTest {
                 assertNull(request.body.contentType)
                 assertTrue(request.body.toByteArray().isEmpty())
             }
+
             HttpMethod.Post -> {
                 assertEquals("application/vnd.api+json", request.body.contentType.toString())
                 assertEquals(
@@ -81,23 +84,31 @@ class JsonApiClientTest {
                     request.body.toByteArray().decodeToString(),
                 )
             }
+
             else -> fail("Unexpected method")
         }
         respond("", HttpStatusCode.NoContent)
     }) {
         assertNull(write(HttpMethod.Put, "articles/01/read"))
         assertNull(write(HttpMethod.Delete, "articles/01/read"))
-        write(HttpMethod.Post, "read-markers", Resource("read-markers", attributes = buildJsonObject {
-            put("stream", "all")
-            put("upTo", "01")
-        }))
+        write(
+            HttpMethod.Post,
+            "read-markers",
+            Resource(
+                "read-markers",
+                attributes = buildJsonObject {
+                    put("stream", "all")
+                    put("upTo", "01")
+                },
+            ),
+        )
     }
 
     @Test
     fun pageAfterMutationUsesGet() = testClient({ request ->
         if (request.url.encodedPath.endsWith("/read-markers")) {
             assertEquals(HttpMethod.Post, request.method)
-            respond("""{"data":null,"links":{"next":"$base/items"}}""")
+            respond("""{"data":null,"links":{"next":"$BASE/items"}}""")
         } else {
             assertEquals(HttpMethod.Get, request.method)
             respond(fixture("items"))
@@ -110,8 +121,11 @@ class JsonApiClientTest {
 
     @Test
     fun errorsRetainEveryIssue() = testClient({
-        if (it.url.encodedPath.endsWith("/me")) respond(fixture("unauthenticated"), HttpStatusCode.Unauthorized)
-        else respond(fixture("validation"), HttpStatusCode.BadRequest)
+        if (it.url.encodedPath.endsWith("/me")) {
+            respond(fixture("unauthenticated"), HttpStatusCode.Unauthorized)
+        } else {
+            respond(fixture("validation"), HttpStatusCode.BadRequest)
+        }
     }) {
         val auth = assertFailsWith<ApiException> { get("me") }
         assertEquals(401, auth.status)
@@ -120,9 +134,12 @@ class JsonApiClientTest {
         assertEquals("VALIDATION_FAILED", invalid.code)
         assertEquals("Invalid request", invalid.errors.first().title)
         assertEquals("400", invalid.errors.first().status)
-        assertEquals(listOf("filter[medium]", "page[size]"), invalid.errors.map {
-            it.source?.parameter
-        })
+        assertEquals(
+            listOf("filter[medium]", "page[size]"),
+            invalid.errors.map {
+                it.source?.parameter
+            },
+        )
     }
 
     @Test
@@ -145,7 +162,7 @@ class JsonApiClientTest {
     @Test
     fun redirectsAndRateLimitsGoBackToCaller() = testClient({
         if (it.url.encodedPath.endsWith("/items")) {
-            respond("", HttpStatusCode.Found, headersOf(HttpHeaders.Location, "$base/other"))
+            respond("", HttpStatusCode.Found, headersOf(HttpHeaders.Location, "$BASE/other"))
         } else {
             respond("", HttpStatusCode.TooManyRequests, headersOf(HttpHeaders.RetryAfter, "30"))
         }
@@ -159,19 +176,34 @@ class JsonApiClientTest {
         for (link in listOf(
             "https://other.example/api/v1/items", "http://reader.example/api/v1/items",
             "https://reader.example:444/api/v1/items", "https://reader.example/api/v10/items",
-            "https://user@reader.example/api/v1/items", "$base/items#fragment",
-            "$base/%2e/private", "$base/items%5cprivate", "$base/%252e%252e/private",
-            "$base/../private", "$base/%2e%2e/private", "$base/items%2f..%2fprivate",
-        )) assertFailsWith<IllegalArgumentException>(link) { page(link) }
+            "https://user@reader.example/api/v1/items", "$BASE/items#fragment",
+            "$BASE/%2e/private", "$BASE/items%5cprivate", "$BASE/%252e%252e/private",
+            "$BASE/../private", "$BASE/%2e%2e/private", "$BASE/items%2f..%2fprivate",
+        )) {
+            assertFailsWith<IllegalArgumentException>(link) { page(link) }
+        }
     }
+
     @Test
     fun deploymentRequiresCleanHttpsRootBeforeOpeningDefaultEngine() {
         for (root in listOf(
-            "http://reader.example", "https://user@reader.example", "$base?q=one", "$base#fragment",
+            "http://reader.example",
+            "https://user@reader.example",
+            "$BASE?q=one",
+            "$BASE#fragment",
         )) {
-            assertFailsWith<IllegalArgumentException>(root) { JsonApiClient(root, BearerAuth("token"), "en") }
+            assertFailsWith<IllegalArgumentException>(root) {
+                JsonApiClient(root) {
+                    auth = BearerAuth("token")
+                    language =
+                        "en"
+                }
+            }
         }
-        JsonApiClient("$base/", BearerAuth("token"), "en").close()
+        JsonApiClient("$BASE/") {
+            auth = BearerAuth("token")
+            language = "en"
+        }.close()
     }
 
     @Test
@@ -180,7 +212,7 @@ class JsonApiClientTest {
         respond("", HttpStatusCode.NoContent)
     }) {
         assertFailsWith<IllegalArgumentException> { get("items") }
-        assertFailsWith<IllegalArgumentException> { page("$base/items") }
+        assertFailsWith<IllegalArgumentException> { page("$BASE/items") }
         assertFailsWith<IllegalArgumentException> { write(HttpMethod.Get, "items") }
     }
 
@@ -256,9 +288,12 @@ class JsonApiClientTest {
     fun objectCursorsFollowTheSameTrustRulesAsStrings() = testClient({ request ->
         assertEquals("reader.example", request.url.host)
         when (request.url.encodedPath) {
-            "/api/v1/items" -> respond("""{"data":[],"links":{
-              "next":{"href":"$base/items?after=abc","hreflang":"en"},
-              "prev":{"href":"https://other.example/api/v1/items"}}}""")
+            "/api/v1/items" -> respond(
+                """{"data":[],"links":{
+              "next":{"href":"$BASE/items?after=abc","hreflang":"en"},
+              "prev":{"href":"https://other.example/api/v1/items"}}}""",
+            )
+
             else -> fail("Unexpected endpoint")
         }
     }) {
@@ -270,10 +305,13 @@ class JsonApiClientTest {
 
     @Test
     fun errorsNeedNeitherTitleNorCode() = testClient({
-        respond("""{"errors":[
+        respond(
+            """{"errors":[
           {"id":"e","detail":"Missing title","source":{"pointer":"/data/attributes/title"},
            "links":{"about":{"href":"https://example.org/help"}},"meta":{"retry":false}},
-          {"source":{"header":"Accept"}},{"title":"Another error"}]}""", HttpStatusCode.BadRequest)
+          {"source":{"header":"Accept"}},{"title":"Another error"}]}""",
+            HttpStatusCode.BadRequest,
+        )
     }) {
         val failure = assertFailsWith<ApiException> { get("items") }
         assertNull(failure.code)
@@ -298,7 +336,11 @@ class JsonApiClientTest {
             writes += request.method to payload.jsonObject.getValue("data")
             respond("", HttpStatusCode.NoContent)
         }.use { engine ->
-            JsonApiClient(base, BearerAuth("token"), "en", engine).use { client ->
+            JsonApiClient(BASE) {
+                auth = BearerAuth("token")
+                language = "en"
+                this.engine = engine
+            }.use { client ->
                 val path = "posts/1/relationships/"
                 val person = ResourceIdentifier("people", "1")
                 assertEquals("1", person.requiredId)
@@ -315,9 +357,17 @@ class JsonApiClientTest {
         }
         val one = json.parseToJsonElement("""{"type":"people","id":"1"}""")
         val many = JsonArray(listOf(one))
-        assertEquals(listOf(HttpMethod.Patch to one, HttpMethod.Patch to JsonNull,
-            HttpMethod.Post to many, HttpMethod.Delete to many, HttpMethod.Patch to JsonArray(emptyList()),
-            HttpMethod.Post to json.parseToJsonElement("""{"type":"people","lid":"draft"}""")), writes)
+        assertEquals(
+            listOf(
+                HttpMethod.Patch to one,
+                HttpMethod.Patch to JsonNull,
+                HttpMethod.Post to many,
+                HttpMethod.Delete to many,
+                HttpMethod.Patch to JsonArray(emptyList()),
+                HttpMethod.Post to json.parseToJsonElement("""{"type":"people","lid":"draft"}"""),
+            ),
+            writes,
+        )
     }
 
     @Test
@@ -329,10 +379,21 @@ class JsonApiClientTest {
             assertEquals(expected, request.headers[HttpHeaders.Accept])
             assertEquals(expected, request.body.contentType.toString())
             val ext = if (request.url.encodedPath.endsWith("/ok")) "urn:two" else "urn:unknown"
-            respond("""{"data":null}""", headers = headersOf(HttpHeaders.ContentType,
-                """application/vnd.api+json; ext="$ext"; profile="urn:unknown"; other=ignored"""))
+            respond(
+                """{"data":null}""",
+                headers = headersOf(
+                    HttpHeaders.ContentType,
+                    """application/vnd.api+json; ext="$ext"; profile="urn:unknown"; other=ignored""",
+                ),
+            )
         }.use { engine ->
-            JsonApiClient(base, BearerAuth("token"), "en", engine, options).use { client ->
+            JsonApiClient(BASE) {
+                auth = BearerAuth("token")
+                language = "en"
+                this.engine = engine
+                negotiation =
+                    options
+            }.use { client ->
                 assertNotNull(client.write(HttpMethod.Post, "ok", Resource("posts")))
                 assertFailsWith<IllegalArgumentException> { client.write(HttpMethod.Post, "bad", Resource("posts")) }
             }
@@ -347,18 +408,31 @@ class JsonApiClientTest {
         Validation.SparseFieldsets.validate(disconnected)
         Validation.Strict.validate(fixture("validation"))
         MockEngine { request ->
-            respond(when (request.url.encodedPath.substringAfterLast('/')) {
-                "article" -> fixture("jsonapi/compound")
-                "errors" -> fixture("validation")
-                else -> disconnected
-            }, headers = headersOf(HttpHeaders.ContentType, "application/vnd.api+json"))
+            respond(
+                when (request.url.encodedPath.substringAfterLast('/')) {
+                    "article" -> fixture("jsonapi/compound")
+                    "errors" -> fixture("validation")
+                    else -> disconnected
+                },
+                headers = headersOf(HttpHeaders.ContentType, "application/vnd.api+json"),
+            )
         }.use { engine ->
-            JsonApiClient(base, BearerAuth("token"), "en", engine, validation = Validation.Strict).use { client ->
+            JsonApiClient(BASE) {
+                auth = BearerAuth("token")
+                language = "en"
+                this.engine = engine
+                validation =
+                    Validation.Strict
+            }.use { client ->
                 assertEquals("1", client.get("article").single().id)
                 assertFailsWith<IllegalArgumentException> { client.get("disconnected") }
                 assertFailsWith<IllegalArgumentException> { client.get("errors") }
             }
-            JsonApiClient(base, BearerAuth("token"), "en", engine).use { client ->
+            JsonApiClient(BASE) {
+                auth = BearerAuth("token")
+                language = "en"
+                this.engine = engine
+            }.use { client ->
                 assertEquals("1", client.get("disconnected").single().id)
             }
         }

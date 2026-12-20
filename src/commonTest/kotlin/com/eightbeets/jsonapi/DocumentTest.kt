@@ -1,7 +1,7 @@
 package com.eightbeets.jsonapi
 
-import kotlinx.serialization.json.encodeToJsonElement
 import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.encodeToJsonElement
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -10,10 +10,13 @@ import kotlin.test.assertTrue
 class DocumentTest {
     @Test
     fun missingLinksOnlyAndNullRelationshipsHaveNoReferences() {
-        val item = Resource("items", relationships = mapOf(
-            "linksOnly" to Relationship(links = mapOf("self" to Link("self"))),
-            "author" to Relationship(JsonNull),
-        ))
+        val item = Resource(
+            "items",
+            relationships = mapOf(
+                "linksOnly" to Relationship(links = mapOf("self" to Link("self"))),
+                "author" to Relationship(JsonNull),
+            ),
+        )
         assertEquals(setOf("linksOnly", "author"), item.relationships.keys)
         for (name in listOf("missing", "linksOnly", "author")) {
             assertTrue(item.references(name).isEmpty(), name)
@@ -26,7 +29,7 @@ class DocumentTest {
     @Test
     fun compoundDocumentPreservesLinkOrderAndUnresolvedSlots() {
         val linkage = json.decodeFromString<Relationship>(
-            """{"data":[{"type":"people","id":"02"},{"type":"people","id":"missing"},{"type":"people","id":"01"}]}"""
+            """{"data":[{"type":"people","id":"02"},{"type":"people","id":"missing"},{"type":"people","id":"01"}]}""",
         )
         val first = Resource("people", "01")
         val second = Resource("people", "02")
@@ -42,9 +45,12 @@ class DocumentTest {
 
     @Test
     fun includedResourcesNeedAnIdentity() {
-        val item = Resource("items", relationships = mapOf(
-            "author" to json.decodeFromString<Relationship>("""{"data":{"type":"people","id":"01"}}"""),
-        ))
+        val item = Resource(
+            "items",
+            relationships = mapOf(
+                "author" to json.decodeFromString<Relationship>("""{"data":{"type":"people","id":"01"}}"""),
+            ),
+        )
         assertEquals(ResourceIdentifier("people", "01"), item.reference("author"))
         val malformed = """{"included":[{"type":"people"}]}"""
         val documents = listOf(
@@ -58,14 +64,16 @@ class DocumentTest {
 
     @Test
     fun resourceAndRelationshipLinksRoundTripWithMetadata() {
-        val resource = json.decodeFromString<Resource>("""{
+        val resource = json.decodeFromString<Resource>(
+            """{
           "type":"articles","id":"a","meta":{"revision":2},
           "links":{"self":{"href":"/articles/a","rel":"self","type":"text/html",
             "describedby":{"href":"/schema"},"title":"Read","hreflang":["en","fr"],"meta":{"x":1}}},
           "relationships":{
             "author":{"data":null},
             "comments":{"links":{"related":"/comments","next":null},"meta":{"count":0}}
-          }}""")
+          }}""",
+        )
         val link = resource.links.getValue("self")!!
         assertEquals("/articles/a", link.href)
         assertEquals("self", link.rel)
@@ -95,12 +103,14 @@ class DocumentTest {
 
     @Test
     fun localAndServerIdentifiersAreDistinctAndMetadataIsNotIdentity() {
-        val document = json.decodeFromString<Document>("""{
+        val document = json.decodeFromString<Document>(
+            """{
           "jsonapi":{"version":"1.1","ext":["urn:ext"],"profile":["urn:profile"],"meta":{"v":1}},
           "data":{"type":"posts","id":"p","relationships":{"authors":{"data":[
             {"type":"people","lid":"x","meta":{"role":"editor"}},
             {"type":"people","id":"x"},{"type":"people","lid":"y"}]}}},
-          "included":[{"type":"people","lid":"x"},{"type":"people","id":"x","lid":"y"}]}""")
+          "included":[{"type":"people","lid":"x"},{"type":"people","id":"x","lid":"y"}]}""",
+        )
         val info = requireNotNull(document.jsonapi)
         assertEquals("1.1", info.version)
         assertEquals(listOf("urn:ext"), info.ext)

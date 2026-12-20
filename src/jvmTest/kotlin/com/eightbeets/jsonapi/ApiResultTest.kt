@@ -16,12 +16,22 @@ class ApiResultTest {
         check: suspend JsonApiClient.() -> Unit,
     ) {
         MockEngine {
-            respond(content, status, headers {
-                append(HttpHeaders.ContentType, "application/vnd.api+json")
-                append(HttpHeaders.Location, location)
-            })
+            respond(
+                content,
+                status,
+                headers {
+                    append(HttpHeaders.ContentType, "application/vnd.api+json")
+                    append(HttpHeaders.Location, location)
+                },
+            )
         }.use { engine ->
-            JsonApiClient("https://example.org", BearerAuth("token"), "en", engine, validation = Validation.Strict).use { it.check() }
+            JsonApiClient("https://example.org") {
+                auth = BearerAuth("token")
+                language = "en"
+                this.engine = engine
+                validation =
+                    Validation.Strict
+            }.use { it.check() }
         }
     }
 
@@ -32,11 +42,13 @@ class ApiResultTest {
             assertEquals("/items/1", result.location)
             assertEquals("1", result.documentOrThrow()?.single()?.id)
         }
-        for (content in listOf("", body)) response(HttpStatusCode.Accepted, content, "/jobs/1") {
-            val result = assertIs<ApiResult.Accepted>(writeResult(HttpMethod.Post, "items", item))
-            assertEquals("/jobs/1", result.location)
-            assertEquals(content.isEmpty(), result.documentOrThrow() == null)
-            assertEquals(content.isEmpty(), write(HttpMethod.Post, "items", item) == null)
+        for (content in listOf("", body)) {
+            response(HttpStatusCode.Accepted, content, "/jobs/1") {
+                val result = assertIs<ApiResult.Accepted>(writeResult(HttpMethod.Post, "items", item))
+                assertEquals("/jobs/1", result.location)
+                assertEquals(content.isEmpty(), result.documentOrThrow() == null)
+                assertEquals(content.isEmpty(), write(HttpMethod.Post, "items", item) == null)
+            }
         }
         response(HttpStatusCode.NoContent, "") {
             assertSame(ApiResult.NoContent, writeResult(HttpMethod.Delete, "items/1"))
@@ -51,7 +63,9 @@ class ApiResultTest {
             assertSame(result.error, assertFailsWith<ApiException> { result.documentOrThrow() })
         }
         for (bad in listOf(body, """{"errors":[{}]}""", """{"errors":[],"data":null}""")) {
-            response(HttpStatusCode.BadRequest, bad) { assertFailsWith<IllegalArgumentException> { getResult("items") } }
+            response(HttpStatusCode.BadRequest, bad) {
+                assertFailsWith<IllegalArgumentException> { getResult("items") }
+            }
         }
     }
 
@@ -79,10 +93,19 @@ class ApiResultTest {
     @Test
     fun negotiatedExtensionMaySupplyTheEnvelope() = runTest {
         MockEngine {
-            respond("""{"demo:result":{"demo:note":true}}""",
-                headers = headersOf(HttpHeaders.ContentType, "application/vnd.api+json; ext=\"urn:demo\""))
+            respond(
+                """{"demo:result":{"demo:note":true}}""",
+                headers = headersOf(HttpHeaders.ContentType, "application/vnd.api+json; ext=\"urn:demo\""),
+            )
         }.use { engine ->
-            JsonApiClient("https://example.org", BearerAuth("token"), "en", engine, Negotiation(setOf("urn:demo")), Validation.Strict).use {
+            JsonApiClient("https://example.org") {
+                auth = BearerAuth("token")
+                language = "en"
+                this.engine = engine
+                negotiation =
+                    Negotiation(setOf("urn:demo"))
+                validation = Validation.Strict
+            }.use {
                 val doc = it.get("items")
                 assertNotNull(doc.extendedDocument)
                 assertEquals(doc.extensions["demo:result"], doc.extendedDocument?.get("demo:result"))

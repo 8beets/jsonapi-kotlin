@@ -21,7 +21,11 @@ class EndpointTest {
 
     private fun scenario(handler: MockRequestHandler, test: suspend Endpoint<Post>.() -> Unit) = runTest {
         MockEngine(handler).use { engine ->
-            JsonApiClient("https://example.org/api", BearerAuth("token"), "en", engine).use {
+            JsonApiClient("https://example.org/api") {
+                auth = BearerAuth("token")
+                language = "en"
+                this.engine = engine
+            }.use {
                 it.endpoint<Post>("posts").test()
             }
         }
@@ -54,7 +58,11 @@ class EndpointTest {
                 respond("""{"data":[]}""")
             }
         }.use { engine ->
-            JsonApiClient("https://example.org/api", BearerAuth("token"), "en", engine).use {
+            JsonApiClient("https://example.org/api") {
+                auth = BearerAuth("token")
+                language = "en"
+                this.engine = engine
+            }.use {
                 val rows = it.endpoint<Post>("users/1/articles", "posts").list {
                     sort(Post::visible, Direction.Descending)
                     sort(Post::title)
@@ -71,9 +79,12 @@ class EndpointTest {
         assertEquals(HttpMethod.Patch, request.method)
         assertEquals("/api/posts/a%20b", request.url.encodedPath)
         val sent = json.parseToJsonElement(request.body.toByteArray().decodeToString())
-        assertEquals(json.parseToJsonElement(
-            """{"data":{"type":"posts","id":"a b","attributes":{"visible":false,"sub-title":null}}}"""
-        ), sent)
+        assertEquals(
+            json.parseToJsonElement(
+                """{"data":{"type":"posts","id":"a b","attributes":{"visible":false,"sub-title":null}}}""",
+            ),
+            sent,
+        )
         respond("""{"data":$row}""")
     }) {
         val result = patch("a b") {
@@ -89,13 +100,18 @@ class EndpointTest {
             HttpMethod.Post -> {
                 assertEquals("/api/posts", request.url.encodedPath)
                 val sent = json.parseToJsonElement(request.body.toByteArray().decodeToString())
-                assertEquals(json.parseToJsonElement("""{"data":{"type":"posts","attributes":{"title":"First"}}}"""), sent)
+                assertEquals(
+                    json.parseToJsonElement("""{"data":{"type":"posts","attributes":{"title":"First"}}}"""),
+                    sent,
+                )
                 respond("""{"data":$row}""", HttpStatusCode.Created)
             }
+
             HttpMethod.Delete -> {
                 assertEquals("/api/posts/1", request.url.encodedPath)
                 respond("", HttpStatusCode.NoContent)
             }
+
             else -> fail()
         }
     }) {
@@ -132,8 +148,11 @@ class EndpointTest {
 
     @Test
     fun writeOutcomesMayLackARepresentation() = scenario({ request ->
-        if (request.method == HttpMethod.Post) respond("", HttpStatusCode.Accepted)
-        else respond("""{"meta":{"changed":true}}""")
+        if (request.method == HttpMethod.Post) {
+            respond("", HttpStatusCode.Accepted)
+        } else {
+            respond("""{"meta":{"changed":true}}""")
+        }
     }) {
         assertIs<ApiResult.Accepted>(create(Post("First")))
         assertIs<ApiResult.Ok>(patch("1") { field(Post::title) set "Changed" })

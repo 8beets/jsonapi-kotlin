@@ -1,5 +1,6 @@
 package com.eightbeets.jsonapi
 
+import dev.drewhamilton.poko.Poko
 import io.ktor.http.ContentType
 import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
@@ -16,11 +17,11 @@ import kotlinx.serialization.json.JsonObject
  * @property meta non-standard information
  */
 @Serializable
-data class JsonApiInfo(
-    val version: String? = null,
-    val ext: List<String> = emptyList(),
-    val profile: List<String> = emptyList(),
-    val meta: JsonObject? = null,
+@Poko public class JsonApiInfo(
+    public val version: String? = null,
+    public val ext: List<String> = emptyList(),
+    public val profile: List<String> = emptyList(),
+    public val meta: JsonObject? = null,
 )
 
 private const val MAX_ALTERNATIVE = 999
@@ -34,7 +35,7 @@ private val uri = Regex("""[a-zA-Z][a-zA-Z0-9+.-]*:[^\s"\\<>]+""")
  * @param profiles the URIs of profiles to request
  * @param alternatives other acceptable representations, with a lower preference
  */
-class Negotiation(
+public class Negotiation(
     extensions: Set<String> = emptySet(),
     profiles: Set<String> = emptySet(),
     alternatives: List<Preference> = emptyList(),
@@ -45,8 +46,10 @@ class Negotiation(
      * @param format the representation
      * @param weight the preference in thousandths, from 1 to 999. The primary representation has 1000
      */
-    class Preference(internal val format: Negotiation, internal val weight: Int) {
-        init { require(weight in 1..MAX_ALTERNATIVE) }
+    public class Preference(internal val format: Negotiation, internal val weight: Int) {
+        init {
+            require(weight in 1..MAX_ALTERNATIVE)
+        }
     }
 
     private val supported = extensions.toSet()
@@ -78,9 +81,14 @@ internal fun checkStatus(method: HttpMethod, status: HttpStatusCode) {
     if (!status.isSuccess()) return
     val allowed = when (method) {
         HttpMethod.Get -> setOf(HttpStatusCode.OK)
+
         HttpMethod.Post -> setOf(
-            HttpStatusCode.OK, HttpStatusCode.Created, HttpStatusCode.Accepted, HttpStatusCode.NoContent,
+            HttpStatusCode.OK,
+            HttpStatusCode.Created,
+            HttpStatusCode.Accepted,
+            HttpStatusCode.NoContent,
         )
+
         else -> setOf(HttpStatusCode.OK, HttpStatusCode.Accepted, HttpStatusCode.NoContent)
     }
     require(status in allowed) { "Unexpected $status for $method" }

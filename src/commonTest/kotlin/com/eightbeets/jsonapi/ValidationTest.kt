@@ -6,8 +6,12 @@ import kotlin.test.assertFailsWith
 class ValidationTest {
     @Test
     fun acceptsEmptyCollectionsNullAndMetadata() {
-        for (body in listOf("""{"data":[]}""", """{"data":null}""", """{"meta":{}}""",
-            """{"errors":[{"detail":"Unavailable"}]}""")) {
+        for (body in listOf(
+            """{"data":[]}""",
+            """{"data":null}""",
+            """{"meta":{}}""",
+            """{"errors":[{"detail":"Unavailable"}]}""",
+        )) {
             Validation.Strict.validate(body)
         }
     }
@@ -15,8 +19,12 @@ class ValidationTest {
     @Test
     fun rejectsInvalidEnvelopesAndErrors() {
         for (body in listOf(
-            "{}", """{"meta":false}""", """{"data":null,"errors":[]}""", """{"meta":{},"included":[]}""",
-            """{"errors":[{}]}""", """{"data":{"type":"items"}}""",
+            "{}",
+            """{"meta":false}""",
+            """{"data":null,"errors":[]}""",
+            """{"meta":{},"included":[]}""",
+            """{"errors":[{}]}""",
+            """{"data":{"type":"items"}}""",
         )) {
             assertFailsWith<IllegalArgumentException>(body) { Validation.Strict.validate(body) }
         }

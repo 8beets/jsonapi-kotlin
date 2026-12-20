@@ -1,23 +1,25 @@
 package com.eightbeets.jsonapi
 
+import dev.drewhamilton.poko.Poko
 import io.ktor.http.Headers
 import io.ktor.http.HttpHeaders
 
 /** The outcome of a read that sent a saved entity tag. */
-sealed interface Conditional<out T> {
+public sealed interface Conditional<out T> {
     /**
      * The server returned a representation.
      *
      * @property value the new representation
      * @property etag the tag to send next time, or null if the server supplied no usable one
      */
-    data class Modified<T>(val value: T, val etag: String?) : Conditional<T>
+    @Poko public class Modified<T>(public val value: T, public val etag: String?) : Conditional<T>
+
     /**
      * The saved representation is still current.
      *
      * @property etag the confirmed tag to keep with the saved representation
      */
-    data class NotModified(val etag: String) : Conditional<Nothing>
+    @Poko public class NotModified(public val etag: String) : Conditional<Nothing>
 }
 
 private val tagPattern = Regex("(?:W/)?\"[!#-~\\x80-\\xFF]*\"")
