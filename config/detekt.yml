@@ -1,0 +1,11 @@
+# Detekt settings on top of the defaults. CI runs: detekt-cli -c config/detekt.yml --build-upon-default-config
+complexity:
+  LongParameterList:
+    # Serializable classes mirror JSON:API objects member by member, so their constructors follow the specification.
+    ignoreAnnotated:
+      - Serializable
+  TooManyFunctions:
+    # JsonApiClient and Endpoint are the public entry points: count only the API they expose.
+    ignorePrivate: true
+    ignoreOverridden: true
+    thresholdInClasses: 16

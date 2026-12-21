@@ -63,6 +63,8 @@ public class JsonApiConfig internal constructor() {
     public fun timeouts(build: TimeoutConfig.() -> Unit): Unit = timeouts.build()
 }
 
+private const val DEFAULT_CACHE_BYTES = 1024 * 1024
+
 /** Keeps responses for ETag revalidation. Entries always require revalidation with the server. */
 @JsonApiDsl
 public class CacheConfig internal constructor() {
@@ -73,8 +75,8 @@ public class CacheConfig internal constructor() {
             field = value
         }
 
-    /** The most response body bytes to keep. */
-    public var bytes: Int = 1_048_576
+    /** The most response body bytes to keep. One MiB by default. */
+    public var bytes: Int = DEFAULT_CACHE_BYTES
         set(value) {
             require(value > 0) { "Cache bytes must be positive" }
             field = value

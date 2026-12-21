@@ -1,102 +1,21 @@
 package com.eightbeets.jsonapi
 
-import io.ktor.client.HttpClient
-import io.ktor.client.HttpClientConfig
-import io.ktor.client.plugins.HttpRequestRetry
-import io.ktor.client.plugins.HttpTimeout
-import io.ktor.client.plugins.api.Send
-import io.ktor.client.plugins.api.createClientPlugin
-import io.ktor.client.request.header
-import io.ktor.client.request.request
-import io.ktor.client.request.setBody
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsBytes
-import io.ktor.client.statement.bodyAsText
-import io.ktor.client.statement.request
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.URLBuilder
 import io.ktor.http.URLProtocol
 import io.ktor.http.Url
-import io.ktor.http.contentType
-import io.ktor.http.decodeURLPart
 import io.ktor.http.isSuccess
-import kotlinx.io.IOException
-import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.JsonArray
-import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.decodeFromJsonElement
-import kotlinx.serialization.json.jsonObject
-import kotlin.time.TimeSource
 
 private val relationshipMethods = setOf(HttpMethod.Post, HttpMethod.Patch, HttpMethod.Delete)
 
 private val writeMethods = setOf(HttpMethod.Post, HttpMethod.Patch, HttpMethod.Put, HttpMethod.Delete)
 
 private inline fun <reified T> encodeData(data: T) = json.encodeToString(mapOf("data" to data))
-
-private fun decodeErrors(body: String): ErrorDocument = try {
-    json.decodeFromString<ErrorDocument>(body)
-} catch (_: SerializationException) {
-    ErrorDocument() // A proxy can return HTML instead of a JSON:API error.
-}
-
-private fun Url.requireTrustedEndpoint(root: Url) {
-    // Check before adding credentials. Reject encoded traversal and separator tricks.
-    require(protocol == root.protocol && host == root.host && port == root.port)
-    require(user == null && fragment.isEmpty() && encodedPath.startsWith(root.encodedPath))
-    require(
-        encodedPath.split('/').none {
-            val part = it.decodeURLPart()
-            part == "." || part == ".." || part.any { char -> char in "/\\%" }
-        },
-    )
-}
-
-private fun HttpClientConfig<*>.setUp(settings: JsonApiConfig) {
-    followRedirects = false
-    settings.timeouts.takeIf { it.isSet }?.let { limits ->
-        install(HttpTimeout) {
-            limits.request?.let { requestTimeoutMillis = it.inWholeMilliseconds }
-            limits.connect?.let { connectTimeoutMillis = it.inWholeMilliseconds }
-            limits.socket?.let { socketTimeoutMillis = it.inWholeMilliseconds }
-        }
-    }
-    if (settings.retries > 0) installRetry(settings.retries)
-    settings.logger?.let { install(logging(it)) }
-}
-
-private fun logging(logger: RequestLogger) = createClientPlugin("JsonApiRequestLogger") {
-    // Installed after HttpRequestRetry, so every attempt is reported.
-    on(Send) { request ->
-        val start = TimeSource.Monotonic.markNow()
-        val method = request.method.value
-        val url = request.url.buildString()
-        try {
-            proceed(request).also {
-                logger.log(RequestEvent(method, url, it.response.status.value, start.elapsedNow(), null))
-            }
-        } catch (e: Throwable) {
-            logger.log(RequestEvent(method, url, null, start.elapsedNow(), e))
-            throw e
-        }
-    }
-}
-
-private fun HttpClientConfig<*>.installRetry(times: Int) {
-    install(HttpRequestRetry) {
-        maxRetries = times
-        retryIf { request, response ->
-            request.method == HttpMethod.Get &&
-                response.status.value in HttpStatusCode.BadGateway.value..HttpStatusCode.GatewayTimeout.value
-        }
-        retryOnExceptionIf { request, cause ->
-            request.method == HttpMethod.Get && cause is IOException
-        }
-        exponentialDelay()
-    }
-}
 
 /**
  * Reads and writes JSON:API documents below one base URL. Use one client per server and signed-in account,
@@ -112,10 +31,8 @@ private fun HttpClientConfig<*>.installRetry(times: Int) {
 public class JsonApiClient(baseUrl: String, configure: JsonApiConfig.() -> Unit = {}) : AutoCloseable {
     private val settings = JsonApiConfig().apply(configure)
     private val auth = settings.auth
-    private val language = settings.language
-    private val negotiation = settings.negotiation
     private val validation = settings.validation
-    private val userAgent = settings.userAgent
+    private val decoder = ResponseDecoder(validation, settings.negotiation)
 
     private val cache = settings.cache.let { if (it.entries == 0) null else RevalidationCache(it.entries, it.bytes) }
 
@@ -127,9 +44,7 @@ public class JsonApiClient(baseUrl: String, configure: JsonApiConfig.() -> Unit 
             "The base URL cannot contain credentials, a query or a fragment"
         }
     }
-    private val http = settings.engine.let { engine ->
-        if (engine == null) HttpClient { setUp(settings) } else HttpClient(engine) { setUp(settings) }
-    }
+    private val transport = Transport(settings, root)
 
     /** Read a document. Throws [ApiException] for an HTTP failure. */
     public suspend fun get(path: String, query: Map<String, String> = emptyMap()): Document =
@@ -172,7 +87,10 @@ public class JsonApiClient(baseUrl: String, configure: JsonApiConfig.() -> Unit 
     public suspend fun writeResult(method: HttpMethod, path: String, resource: Resource? = null): ApiResult =
         writeResult(method, path, resource, null)
 
-    /** Send a resource only if [ifMatch], a strong quoted entity tag, is still current. Null sends it unconditionally. */
+    /**
+     * Send a resource only if [ifMatch], a strong quoted entity tag, is still current. Null sends it
+     * unconditionally.
+     */
     public suspend fun writeResult(method: HttpMethod, path: String, resource: Resource?, ifMatch: String?): ApiResult {
         require(method in writeMethods)
         if (validation != null) {
@@ -252,7 +170,7 @@ public class JsonApiClient(baseUrl: String, configure: JsonApiConfig.() -> Unit 
         if (response.status == HttpStatusCode.NotModified) {
             return Conditional.NotModified(response.confirmedTag(etag))
         }
-        val document = requireNotNull(decode(HttpMethod.Get, response).documentOrThrow())
+        val document = requireNotNull(decoder.decode(HttpMethod.Get, response).documentOrThrow())
         return Conditional.Modified(document, response.headers.entityTag)
     }
 
@@ -275,130 +193,53 @@ public class JsonApiClient(baseUrl: String, configure: JsonApiConfig.() -> Unit 
         response: HttpResponse,
         previous: RevalidationCache.Entry?,
     ): RevalidationCache.Response {
-        val headers = response.headers
-        if (response.status == HttpStatusCode.NotModified) {
-            val tag = response.confirmedTag(previous?.tag)
-            val saved = requireNotNull(previous)
-            val entry = if (headers.storable()) RevalidationCache.Entry(tag, saved.document, saved.bytes) else null
-            return RevalidationCache.Response(ApiResult.Ok(saved.document), entry)
+        val tag = response.headers.entityTag?.takeIf { cache != null && response.headers.storable() }
+        return when {
+            response.status == HttpStatusCode.NotModified -> revalidated(response, previous)
+            tag == null -> RevalidationCache.Response(decoder.decode(HttpMethod.Get, response), null)
+            else -> stored(response, tag)
         }
-        val tag = headers.entityTag
-        if (cache == null || tag == null || !headers.storable()) {
-            return RevalidationCache.Response(decode(HttpMethod.Get, response), null)
-        }
+    }
+
+    /** Reuse the saved document after a `304`, keeping it only if the response may be stored. */
+    private fun revalidated(response: HttpResponse, previous: RevalidationCache.Entry?): RevalidationCache.Response {
+        val tag = response.confirmedTag(previous?.tag)
+        val saved = requireNotNull(previous)
+        val entry = RevalidationCache.Entry(tag, saved.document, saved.bytes).takeIf { response.headers.storable() }
+        return RevalidationCache.Response(ApiResult.Ok(saved.document), entry)
+    }
+
+    private suspend fun stored(response: HttpResponse, tag: String): RevalidationCache.Response {
         val bytes = response.bodyAsBytes()
-        val result = decode(HttpMethod.Get, response, bytes)
+        val result = decoder.decode(HttpMethod.Get, response, bytes)
         val entry = if (result is ApiResult.Ok) RevalidationCache.Entry(tag, result.document, bytes.size) else null
         return RevalidationCache.Response(result, entry)
     }
 
     private suspend fun fetch(url: Url, credential: Auth.Credential?, tag: String?): HttpResponse {
-        val response = send(HttpMethod.Get, url, credential, ifNoneMatch = tag)
-        if (credential == null || response.status != HttpStatusCode.Unauthorized) return response
-        val next = auth?.renew(credential) ?: return response
+        val response = transport.send(HttpMethod.Get, url, credential, precondition = Precondition.ifNoneMatch(tag))
+        val renewed = credential?.takeIf { response.status == HttpStatusCode.Unauthorized }?.let { auth?.renew(it) }
+        return if (renewed == null) response else refetch(url, renewed)
+    }
+
+    private suspend fun refetch(url: Url, credential: Auth.Credential): HttpResponse {
         cache?.invalidate()
         // A different credential must never reuse the previous representation.
-        return send(HttpMethod.Get, url, next).also {
+        return transport.send(HttpMethod.Get, url, credential).also {
             protocol(it.status != HttpStatusCode.NotModified) { "304 response to a request without a validator" }
         }
     }
 
     private suspend fun request(verb: HttpMethod, url: Url, payload: String?, ifMatch: String? = null): ApiResult {
-        val response = send(verb, url, auth?.current(), payload, ifMatch?.checkedTag(strong = true))
+        val precondition = Precondition.ifMatch(ifMatch?.checkedTag(strong = true))
+        val response = transport.send(verb, url, auth?.current(), payload, precondition)
         if (response.status.isSuccess()) cache?.written(url.toString())
-        return decode(verb, response)
-    }
-
-    private suspend fun send(
-        verb: HttpMethod,
-        url: Url,
-        credential: Auth.Credential?,
-        payload: String? = null,
-        ifMatch: String? = null,
-        ifNoneMatch: String? = null,
-    ): HttpResponse {
-        url.requireTrustedEndpoint(root)
-        return http.request(url) {
-            method = verb
-            credential?.let { header(it.header, it.value) }
-            header(HttpHeaders.Accept, negotiation.accept)
-            userAgent?.let { header(HttpHeaders.UserAgent, it) }
-            language?.let { header(HttpHeaders.AcceptLanguage, it) }
-            ifMatch?.let { header(HttpHeaders.IfMatch, it) }
-            ifNoneMatch?.let { header(HttpHeaders.IfNoneMatch, it) }
-            if (payload != null) {
-                contentType(negotiation.mediaType)
-                setBody(payload)
-            }
-        }
-    }
-
-    private suspend fun decode(verb: HttpMethod, response: HttpResponse, bytes: ByteArray? = null): ApiResult {
-        val body = if (response.status ==
-            HttpStatusCode.NoContent
-        ) {
-            ""
-        } else {
-            bytes?.decodeToString() ?: response.bodyAsText()
-        }
-        return fromServer { interpret(verb, response, body) }
-    }
-
-    private fun interpret(verb: HttpMethod, response: HttpResponse, body: String): ApiResult {
-        val status = response.status
-        if (validation != null) checkStatus(verb, status)
-        if (status == HttpStatusCode.NoContent) return ApiResult.NoContent
-        val location = response.headers[HttpHeaders.Location]
-        if (status == HttpStatusCode.Accepted && body.isEmpty()) return ApiResult.Accepted(null, location)
-        val type = response.contentType()
-        if (!status.isSuccess()) {
-            val retryAfter = response.headers[HttpHeaders.RetryAfter]?.toLongOrNull()
-            val error = if (validation != null &&
-                type?.withoutParameters() == negotiation.mediaType.withoutParameters()
-            ) {
-                negotiation.checkResponse(type)
-                validation.decodeFailure(json.parseToJsonElement(body).jsonObject)
-            } else {
-                decodeErrors(body)
-            }
-            return ApiResult.Failure(ApiException(status.value, error.errors, retryAfter, error))
-        }
-        if (validation != null) {
-            protocol(type?.withoutParameters() == negotiation.mediaType.withoutParameters()) {
-                "Unexpected media type $type"
-            }
-        }
-        negotiation.checkResponse(type)
-        val document = decodeDocument(body, validation, type?.parameter("ext") != null)
-            .received(response.request.url.toString())
-        return when (status) {
-            HttpStatusCode.Accepted -> ApiResult.Accepted(document, location)
-
-            HttpStatusCode.Created -> {
-                val self = document.resources.singleOrNull()?.links?.get("self")?.href
-                if (validation != null && self != null && location != null) {
-                    protocol(self == location) { "Location and resource self link disagree" }
-                }
-                ApiResult.Created(document, location)
-            }
-
-            else -> ApiResult.Ok(document)
-        }
+        return decoder.decode(verb, response)
     }
 
     /** Cancel shared reads and release the client. An engine passed to the constructor stays open. */
     override fun close() {
         cache?.close()
-        http.close()
+        transport.close()
     }
 }
-
-private fun decodeDocument(body: String, validation: Validation?, extended: Boolean): Document {
-    if (validation == null && !extended) return json.decodeFromString<Document>(body)
-    val root = json.parseToJsonElement(body).jsonObject
-    val document = validation?.decodeSuccess(root, extended) ?: json.decodeFromJsonElement<Document>(root)
-    if (!extended) return document
-    return document.received("", JsonObject(root.filterKeys(extension::matches)), root)
-}
-
-private fun Url.endpoint(path: String) = Url(toString() + path.trimStart('/'))
