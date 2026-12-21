@@ -45,8 +45,11 @@ changes in `config/detekt.yml`; keep it at zero findings. CI sends raw reports a
 
 ## Releasing
 
-Releases are cut from tags. Update the changelog, then push a tag such as `v0.1.0`. The
-[release workflow](.github/workflows/release.yml) verifies the build and, once publishing is switched on, uploads signed
+Choose **Actions → Release → Run workflow** on `main` and select `patch`, `minor` or `major`.
+The workflow uses release-it and skips versions already reserved by stable tags.
+Gradle receives the version through `-PreleaseVersion`. The workflow runs verification,
+tags the tested commit and generates the changelog in the GitHub release. The protected
+branch and local snapshot version stay unchanged. Once enabled, the publishing job uploads signed
 artifacts to the Maven Central Portal, where a maintainer presses Publish. Publishing stays off until the repository
 variable `PUBLISH_TO_CENTRAL` is `true` and these secrets exist in the `maven-central` environment:
 `MAVEN_CENTRAL_USERNAME`, `MAVEN_CENTRAL_PASSWORD` (a Central Portal user token), `SIGNING_KEY` (an ASCII-armored GPG
