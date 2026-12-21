@@ -88,9 +88,9 @@ jobs:
           curl -fsSL --max-time 40 https://repo.maven.apache.org/maven2/io/gitlab/arturbosch/detekt/detekt-cli/1.23.8/detekt-cli-1.23.8-all.jar -o "$jar"
           echo "3afe89a11120303c73c9bdda3d8fe558dd9070a6937d27819ddc04b275381245  $jar" | sha256sum -c -
           # Exit 2 means findings. Other errors leave the result unavailable.
-          java -jar "$jar" -i src/commonMain/kotlin -r "sarif:$RUNNER_TEMP/detekt.sarif" || test "$?" -eq 2
+          java -jar "$jar" -i src/commonMain/kotlin -c config/detekt.yml --build-upon-default-config -r "sarif:$RUNNER_TEMP/detekt.sarif" || test "$?" -eq 2
           if [[ -d "$RUNNER_TEMP/base" ]]; then
-            java -jar "$jar" -i "$RUNNER_TEMP/base/src/commonMain/kotlin" -r "sarif:$RUNNER_TEMP/detekt-base.sarif" || test "$?" -eq 2
+            java -jar "$jar" -i "$RUNNER_TEMP/base/src/commonMain/kotlin" -c config/detekt.yml --build-upon-default-config -r "sarif:$RUNNER_TEMP/detekt-base.sarif" || test "$?" -eq 2
           fi
       - name: Install Kimün (advisory)
         if: ${{ !cancelled() }}

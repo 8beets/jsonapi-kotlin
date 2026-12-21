@@ -16,7 +16,7 @@ You need JDK 17 or newer. The library targets Java 11. The Android SDK is not re
 
 `check` runs the JVM, JavaScript, WebAssembly and host native tests. Apple tests need macOS with Xcode
 (`./gradlew iosSimulatorArm64Test macosArm64Test`) and Windows tests need Windows (`./gradlew mingwX64Test`). CI runs
-all of them. Coverage comes from the JVM tests and must stay at 95% of lines and 75% of branches (set in
+all of them. Coverage comes from the JVM tests and must stay at 99% of lines and 88% of branches (set in
 `gradle.properties`).
 
 The generated document tests use seeds 0 through 127. Reproduce a failure with the seed in its assertion message.
@@ -27,14 +27,16 @@ Tests use Ktor's `MockEngine` and need no server or credentials.
 CI attaches a **Code Quality** artifact to every pull request from this repository (`scripts/quality.py`). It compares
 JVM coverage with the base commit and fails if line coverage drops or less than 80% of added executable lines are
 covered. As advice only, it also shows the [Kimün](https://github.com/lnds/kimun) health score, functions above
-cyclomatic complexity 15 and [Detekt](https://detekt.dev) findings. To see it locally, run `./gradlew koverXmlReport`
+cyclomatic complexity 15 and [Detekt](https://detekt.dev) findings. Detekt uses its default rules with the
+changes in `config/detekt.yml`; keep it at zero findings. To see it locally, run `./gradlew koverXmlReport`
 and `python3 scripts/quality.py` (with `km` on your `PATH`, and `QUALITY_BASE` set to a checkout of the base commit with
 its own Kover report to compare). `python3 -m unittest discover -s scripts` tests the report helpers.
 
 ## Changing the public API
 
 - Document every public declaration. The API reference build fails on undocumented ones.
-- Explicit API mode is on, so every public declaration needs `public` and a return type.
+- Explicit API mode is on, so every public declaration needs `public` and a return type. Compiler warnings fail the
+  build.
 - Avoid `data class` in the public API, because adding a property breaks binary compatibility. Use a plain class with
   `@Poko` for `equals`, `hashCode` and `toString`.
 - The files in `api` record the public API for every target. After an intentional change, run

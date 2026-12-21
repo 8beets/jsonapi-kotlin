@@ -26,6 +26,7 @@ kotlin {
     @OptIn(ExperimentalAbiValidation::class)
     abiValidation()
     explicitApi()
+    compilerOptions { allWarningsAsErrors = true }
     // Target Java 11 bytecode from any JDK 17 or newer, so builds that include this one need no extra JDK.
     jvm { compilerOptions { jvmTarget = JvmTarget.JVM_11 } }
     iosArm64()

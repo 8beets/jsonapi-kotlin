@@ -107,8 +107,8 @@ class ApiResultTest {
                 validation = Validation.Strict
             }.use {
                 val doc = it.get("items")
-                assertNotNull(doc.extendedDocument)
-                assertEquals(doc.extensions["demo:result"], doc.extendedDocument?.get("demo:result"))
+                val extended = assertNotNull(doc.extendedDocument)
+                assertEquals(doc.extensions["demo:result"], extended["demo:result"])
             }
         }
     }

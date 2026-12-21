@@ -13,7 +13,8 @@ import kotlinx.serialization.json.jsonObject
 /**
  * A relationship object. See [linkage] for typed access.
  *
- * @property data the undecoded linkage. Kotlin null means it was omitted, and `JsonNull` is an empty to-one relationship
+ * @property data the undecoded linkage. Kotlin null means it was omitted, and `JsonNull` is an empty to-one
+ * relationship
  * @property links the relationship links by name
  * @property meta non-standard information
  */
