@@ -69,8 +69,6 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
-      - name: Test the report helpers
-        run: python3 -m unittest discover -s scripts
       - name: JVM coverage
         run: ./gradlew koverXmlReport
       - name: Measure the merge commit's first parent
@@ -101,13 +99,51 @@ jobs:
           echo "012fdc512fcdbda484771b9ffcdbe8bc4b7597871f7f41ee9e1f51207cc1c155  $RUNNER_TEMP/km.tgz" | sha256sum -c -
           mkdir "$RUNNER_TEMP/kimun"
           tar -xzf "$RUNNER_TEMP/km.tgz" -C "$RUNNER_TEMP/kimun" km
-      - name: Summarize quality
-        id: report
+      - name: Collect report inputs
+        id: inputs
         if: ${{ !cancelled() && hashFiles('build/reports/kover/report.xml') != '' }}
         run: |
-          if [[ -f "$RUNNER_TEMP/base/build/reports/kover/report.xml" ]]; then export QUALITY_BASE="$RUNNER_TEMP/base"; fi
-          KM="$RUNNER_TEMP/kimun/km" DETEKT_SARIF="$RUNNER_TEMP/detekt.sarif" DETEKT_BASE_SARIF="$RUNNER_TEMP/detekt-base.sarif" \
-            python3 -I scripts/quality.py >> "$GITHUB_STEP_SUMMARY"
+          mkdir .quality
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            cp "$RUNNER_TEMP/base/build/reports/kover/report.xml" .quality/base
+            git -c core.quotePath=false diff --no-color --find-renames --unified=0 HEAD^1 HEAD -- src/commonMain/kotlin > .quality/changes.diff
+          fi
+          for file in detekt detekt-base; do
+            if [[ -s "$RUNNER_TEMP/$file.sarif" ]]; then cp "$RUNNER_TEMP/$file.sarif" ".quality/$file.sarif"; fi
+          done
+          jq -cn --arg lines "$(sed -n 's/^coverage.minimumLines=//p' gradle.properties)" \
+            --arg branches "$(sed -n 's/^coverage.minimumBranches=//p' gradle.properties)" '
+            [{"name":"Kotlin","source":"src/commonMain/kotlin","source-root":"src/commonMain/kotlin",
+              "coverage":"build/reports/kover/report.xml","min-lines":($lines|tonumber),"min-branches":($branches|tonumber)}]' > .quality/components
+          if [[ -f .quality/detekt.sarif ]]; then
+            base=""
+            if [[ -f .quality/detekt-base.sarif ]]; then base=.quality/detekt-base.sarif; fi
+            jq -c --arg base "$base" '.[0] += {detekt:".quality/detekt.sarif","base-detekt":$base}' .quality/components > .quality/with-detekt
+            mv .quality/with-detekt .quality/components
+          fi
+          jq -c 'if env.GITHUB_EVENT_NAME == "pull_request" then
+            .[0] += {"base-coverage":".quality/base","diff":".quality/changes.diff","min-added-lines":80}
+            else . end' .quality/components | sed 's/^/components=/' >> "$GITHUB_OUTPUT"
+      - name: Collect health and complexity
+        id: scans
+        if: ${{ !cancelled() && steps.inputs.outcome == 'success' }}
+        uses: 8beets/quality-report-action/kimun@17b8a6c7b25951bd4e47498a92756a9cba3d30eb # v1.2.0
+        with:
+          components: ${{ steps.inputs.outputs.components }}
+          binary: ${{ runner.temp }}/kimun/km
+          base: ${{ github.event_name == 'pull_request' && format('{0}/base', runner.temp) || '' }}
+      - name: Evaluate quality
+        id: report
+        if: ${{ !cancelled() && steps.scans.outcome == 'success' }}
+        uses: 8beets/quality-report-action@17b8a6c7b25951bd4e47498a92756a9cba3d30eb # v1.2.0
+        with:
+          components: ${{ steps.scans.outputs.components }}
+          regression-metrics: lines
+          fail-on-regression: 'true'
+          advisory-findings: 'true'
+          complexity-threshold: '15'
+          detail-limit: '50'
+          blocking: 'true'
 
   quality-artifact:
     name: Publish Code Quality artifact
@@ -122,7 +158,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Create or update report
-        uses: 8beets/quality-report-action@d42aa0d7a518be092f7eecdad80493aeac46958a # v1.1.0
+        uses: 8beets/quality-report-action@17b8a6c7b25951bd4e47498a92756a9cba3d30eb # v1.2.0
         with:
           artifact: "true"
           markdown: ${{ needs.quality.outputs.report }}
