@@ -123,7 +123,7 @@ mavenPublishing {
         developers {
             developer {
                 id = "akira28"
-                name = "Andrea"
+                name = "Andrea De Pirro"
                 url = "https://github.com/akira28"
                 organization = "8beets"
                 organizationUrl = "https://8beets.com"
