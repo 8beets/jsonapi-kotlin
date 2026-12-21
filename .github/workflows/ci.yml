@@ -127,7 +127,7 @@ jobs:
       - name: Collect health and complexity
         id: scans
         if: ${{ !cancelled() && steps.inputs.outcome == 'success' }}
-        uses: 8beets/quality-report-action/kimun@747379de3fc418a6c7a83e662758d2d5ca77c811
+        uses: 8beets/quality-report-action/kimun@17b8a6c7b25951bd4e47498a92756a9cba3d30eb # v1.2.0
         with:
           components: ${{ steps.inputs.outputs.components }}
           binary: ${{ runner.temp }}/kimun/km
@@ -135,7 +135,7 @@ jobs:
       - name: Evaluate quality
         id: report
         if: ${{ !cancelled() && steps.scans.outcome == 'success' }}
-        uses: 8beets/quality-report-action@747379de3fc418a6c7a83e662758d2d5ca77c811
+        uses: 8beets/quality-report-action@17b8a6c7b25951bd4e47498a92756a9cba3d30eb # v1.2.0
         with:
           components: ${{ steps.scans.outputs.components }}
           regression-metrics: lines
@@ -158,7 +158,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Create or update report
-        uses: 8beets/quality-report-action@d42aa0d7a518be092f7eecdad80493aeac46958a # v1.1.0
+        uses: 8beets/quality-report-action@17b8a6c7b25951bd4e47498a92756a9cba3d30eb # v1.2.0
         with:
           artifact: "true"
           markdown: ${{ needs.quality.outputs.report }}
