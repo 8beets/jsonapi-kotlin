@@ -122,18 +122,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Create or update report
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-        env:
-          REPORT: ${{ needs.quality.outputs.report }}
+        uses: 8beets/quality-report-action@1ae387ef6ae90f468396151e92bd395cfb92ac6f
         with:
-          script: |
-            const pr = context.payload.pull_request
-            const { data } = await github.request('PUT /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{name}', {
-              ...context.repo,
-              pull_number: pr.number,
-              name: 'Code Quality',
-              type: 'generic',
-              body: process.env.REPORT,
-              commit_oid: pr.head.sha,
-            })
-            await core.summary.addLink('View Code Quality artifact', `${pr.html_url}/artifacts/${data.number}`).write()
+          artifact: "true"
+          markdown: ${{ needs.quality.outputs.report }}
