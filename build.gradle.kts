@@ -57,8 +57,8 @@ tasks.withType<JavaCompile>().configureEach { options.release = 11 }
 
 kover {
     reports.verify.rule {
-        minBound(95)
-        minBound(75, CoverageUnit.BRANCH)
+        minBound(providers.gradleProperty("coverage.minimumLines").get().toInt())
+        minBound(providers.gradleProperty("coverage.minimumBranches").get().toInt(), CoverageUnit.BRANCH)
     }
 }
 
