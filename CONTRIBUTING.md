@@ -16,10 +16,20 @@ You need JDK 17 or newer. The library targets Java 11. The Android SDK is not re
 
 `check` runs the JVM, JavaScript, WebAssembly and host native tests. Apple tests need macOS with Xcode
 (`./gradlew iosSimulatorArm64Test macosArm64Test`) and Windows tests need Windows (`./gradlew mingwX64Test`). CI runs
-all of them. Coverage comes from the JVM tests and must stay at 95% of lines and 75% of branches.
+all of them. Coverage comes from the JVM tests and must stay at 95% of lines and 75% of branches (set in
+`gradle.properties`).
 
 The generated document tests use seeds 0 through 127. Reproduce a failure with the seed in its assertion message.
 Tests use Ktor's `MockEngine` and need no server or credentials.
+
+## Code Quality report
+
+CI attaches a **Code Quality** artifact to every pull request from this repository (`scripts/quality.py`). It compares
+JVM coverage with the base commit and fails if line coverage drops or less than 80% of added executable lines are
+covered. As advice only, it also shows the [Kimün](https://github.com/lnds/kimun) health score, functions above
+cyclomatic complexity 15 and [Detekt](https://detekt.dev) findings. To see it locally, run `./gradlew koverXmlReport`
+and `python3 scripts/quality.py` (with `km` on your `PATH`, and `QUALITY_BASE` set to a checkout of the base commit with
+its own Kover report to compare). `python3 -m unittest discover -s scripts` tests the report helpers.
 
 ## Changing the public API
 
