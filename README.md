@@ -26,8 +26,8 @@ dependencies {
 }
 ```
 
-Until 0.1.0 is on Maven Central, run `./gradlew publishToMavenLocal` in a checkout and use `0.1.0-SNAPSHOT` with
-`mavenLocal()`, or point your build at the checkout with `includeBuild`. JavaScript and WebAssembly need no engine.
+JavaScript and WebAssembly need no engine. To try unreleased changes, run `./gradlew publishToMavenLocal` in a checkout
+and use `0.2.0-SNAPSHOT` with `mavenLocal()`, or point your build at the checkout with `includeBuild`.
 
 The Maven group is `com.8beets`. Kotlin package names cannot start with a digit, so imports use `com.eightbeets.jsonapi`.
 

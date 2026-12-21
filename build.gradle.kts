@@ -17,7 +17,7 @@ plugins {
 }
 
 // The release workflow passes -PreleaseVersion from the tag. Everything else builds a snapshot.
-val releaseVersion = providers.gradleProperty("releaseVersion").orElse("0.1.0-SNAPSHOT")
+val releaseVersion = providers.gradleProperty("releaseVersion").orElse("0.2.0-SNAPSHOT")
 
 group = "com.8beets"
 version = releaseVersion.get()
