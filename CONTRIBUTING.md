@@ -24,13 +24,12 @@ Tests use Ktor's `MockEngine` and need no server or credentials.
 
 ## Code Quality report
 
-CI attaches a **Code Quality** artifact to every pull request from this repository (`scripts/quality.py`). It compares
+CI attaches a **Code Quality** artifact to every pull request from this repository. It compares
 JVM coverage with the base commit and fails if line coverage drops or less than 80% of added executable lines are
 covered. As advice only, it also shows the [Kimün](https://github.com/lnds/kimun) health score, functions above
 cyclomatic complexity 15 and [Detekt](https://detekt.dev) findings. Detekt uses its default rules with the
-changes in `config/detekt.yml`; keep it at zero findings. To see it locally, run `./gradlew koverXmlReport`
-and `python3 scripts/quality.py` (with `km` on your `PATH`, and `QUALITY_BASE` set to a checkout of the base commit with
-its own Kover report to compare). `python3 -m unittest discover -s scripts` tests the report helpers.
+changes in `config/detekt.yml`; keep it at zero findings. CI sends raw reports and thresholds to
+[quality-report-action](https://github.com/8beets/quality-report-action) for evaluation.
 
 ## Changing the public API
 
