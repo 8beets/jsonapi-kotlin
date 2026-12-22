@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   checks:
-    uses: ./.github/workflows/ci.yml
+    uses: $/.github/workflows/ci.yml
     permissions:
       contents: read
       pull-requests: write # Only the PR artifact job requests this permission.
