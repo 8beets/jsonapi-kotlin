@@ -187,4 +187,10 @@ public class ApiException(
 
     /** Whether any error has the exact, case-sensitive application [code]. */
     public fun hasCode(code: String): Boolean = errors.any { it.code == code }
+
+    /** All errors with this exact JSON [pointer] into the request document, in response order. */
+    public fun errorsAt(pointer: String): List<ApiError> = errors.filter { it.source?.pointer == pointer }
+
+    /** All errors for the query parameter with this exact [name], in response order. */
+    public fun errorsForParameter(name: String): List<ApiError> = errors.filter { it.source?.parameter == name }
 }
