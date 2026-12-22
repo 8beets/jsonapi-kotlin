@@ -5,9 +5,20 @@ import kotlinx.serialization.json.encodeToJsonElement
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class DocumentTest {
+    @Test
+    fun matchesExactCodesAcrossAllErrors() {
+        val errors = listOf(ApiError(title = "Invalid request"), ApiError(code = "INVALID_CURSOR"))
+        val failure = ApiException(400, errors, null)
+        assertTrue(failure.hasCode("INVALID_CURSOR"))
+        assertFalse(failure.hasCode("invalid_cursor"))
+        assertFalse(failure.hasCode("INVALID"))
+        assertFalse(ApiException(502, emptyList(), null).hasCode("INVALID_CURSOR"))
+    }
+
     @Test
     fun missingLinksOnlyAndNullRelationshipsHaveNoReferences() {
         val item = Resource(

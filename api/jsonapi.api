@@ -39,6 +39,7 @@ public final class com/eightbeets/jsonapi/ApiException : java/lang/Exception {
 	public final fun getErrors ()Ljava/util/List;
 	public final fun getRetryAfterSeconds ()Ljava/lang/Long;
 	public final fun getStatus ()I
+	public final fun hasCode (Ljava/lang/String;)Z
 }
 
 public abstract interface class com/eightbeets/jsonapi/ApiResult {

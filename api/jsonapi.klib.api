@@ -280,6 +280,8 @@ final class com.eightbeets.jsonapi/ApiException : kotlin/Exception { // com.eigh
         final fun <get-retryAfterSeconds>(): kotlin/Long? // com.eightbeets.jsonapi/ApiException.retryAfterSeconds.<get-retryAfterSeconds>|<get-retryAfterSeconds>(){}[0]
     final val status // com.eightbeets.jsonapi/ApiException.status|{}status[0]
         final fun <get-status>(): kotlin/Int // com.eightbeets.jsonapi/ApiException.status.<get-status>|<get-status>(){}[0]
+
+    final fun hasCode(kotlin/String): kotlin/Boolean // com.eightbeets.jsonapi/ApiException.hasCode|hasCode(kotlin.String){}[0]
 }
 
 final class com.eightbeets.jsonapi/BearerAuth : com.eightbeets.jsonapi/Auth { // com.eightbeets.jsonapi/BearerAuth|null[0]
