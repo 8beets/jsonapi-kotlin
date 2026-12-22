@@ -1,29 +1,61 @@
-# Builds a release from a v* tag. Publishing to Maven Central stays off until the repository variable
-# PUBLISH_TO_CENTRAL is 'true' and the maven-central environment holds the secrets listed in CONTRIBUTING.md.
 name: Release
 
 on:
   push:
-    tags: ['v*']
+    branches: [main]
 
 permissions: {}
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-main
   cancel-in-progress: false
 
 jobs:
+  checks:
+    uses: $/.github/workflows/ci.yml
+    permissions:
+      contents: read
+      pull-requests: write # Only the PR artifact job requests this permission.
+
   release:
-    name: Verify and publish
-    # macOS builds every target, including the Apple ones, natively.
+    needs: checks
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 'lts/*'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+        working-directory: .github/release
+      - run: npm audit signatures
+        working-directory: .github/release
+      - name: Release from Conventional Commits
+        id: release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npx --prefix .github/release --no-install semantic-release
+
+  publish:
+    needs: release
+    if: vars.PUBLISH_TO_CENTRAL == 'true' && needs.release.outputs.version != ''
     runs-on: macos-15
     timeout-minutes: 30
     environment: maven-central
     permissions:
-      contents: read # private repo checkout
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: refs/tags/v${{ needs.release.outputs.version }}
           persist-credentials: false
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
@@ -33,26 +65,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
           cache-disabled: true
-      - name: Read the version from the tag
-        id: version
-        env:
-          TAG: ${{ github.ref_name }}
-        run: |
-          version="${TAG#v}"
-          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
-            echo "::error::Tag $TAG is not v followed by a semantic version"
-            exit 1
-          fi
-          grep -q "^## $version" CHANGELOG.md || { echo "::error::CHANGELOG.md has no ## $version section"; exit 1; }
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-      - name: Verify the library
-        env:
-          VERSION: ${{ steps.version.outputs.version }}
-        run: ./gradlew -PreleaseVersion="$VERSION" check checkKotlinAbi dokkaGeneratePublicationHtml assemble
       - name: Upload to the Maven Central Portal
-        if: vars.PUBLISH_TO_CENTRAL == 'true'
         env:
-          VERSION: ${{ steps.version.outputs.version }}
+          VERSION: ${{ needs.release.outputs.version }}
           ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
           ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
           ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}

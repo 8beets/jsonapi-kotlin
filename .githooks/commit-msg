@@ -1,0 +1,5 @@
+#!/bin/sh
+[ -f "$(git rev-parse --git-path MERGE_HEAD)" ] && exit 0
+head -n 1 "$1" | grep -Eq '^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\([[:alnum:]_./-]+\))?!?: [^[:space:]]' && exit 0
+echo 'Use a Conventional Commit, e.g. fix(client): preserve pagination links' >&2
+exit 1

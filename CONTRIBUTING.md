@@ -45,9 +45,21 @@ changes in `config/detekt.yml`; keep it at zero findings. CI sends raw reports a
 
 ## Releasing
 
-Releases are cut from tags. Update the changelog, then push a tag such as `v0.1.0`. The
-[release workflow](.github/workflows/release.yml) verifies the build and, once publishing is switched on, uploads signed
+Use Conventional Commits for commits and squash titles. After checks pass on main,
+semantic-release creates a patch for `fix:` or `perf:`, a minor for `feat:`, and a major
+for a breaking change such as `feat!:`. Documentation and CI changes alone skip release.
+
+To enable the local commit check in a checkout without custom hooks, run
+`git config --local core.hooksPath .githooks`.
+
+GitHub Releases contains the generated notes. The workflow tags the verified commit
+without writing to main. Gradle receives the tag version through `-PreleaseVersion`.
+Once enabled, the publishing job uploads signed
 artifacts to the Maven Central Portal, where a maintainer presses Publish. Publishing stays off until the repository
 variable `PUBLISH_TO_CENTRAL` is `true` and these secrets exist in the `maven-central` environment:
 `MAVEN_CENTRAL_USERNAME`, `MAVEN_CENTRAL_PASSWORD` (a Central Portal user token), `SIGNING_KEY` (an ASCII-armored GPG
 private key) and `SIGNING_KEY_PASSWORD`.
+
+For a failed upload, check the registry for the version first. If absent, use
+**Re-run failed jobs** on the original release run to retry the same tag.
+This cannot recover a skipped publication.
