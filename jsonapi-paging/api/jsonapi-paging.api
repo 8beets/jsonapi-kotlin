@@ -1,0 +1,7 @@
+public final class com/eightbeets/jsonapi/paging/CursorPagingSourceKt {
+	public static final fun pagingSource (Lcom/eightbeets/jsonapi/JsonApiClient;Ljava/lang/String;Lcom/eightbeets/jsonapi/ResourceType;Lkotlin/jvm/functions/Function1;)Landroidx/paging/PagingSource;
+	public static final fun pagingSource (Lcom/eightbeets/jsonapi/JsonApiClient;Ljava/lang/String;Ljava/util/Map;Lkotlin/jvm/functions/Function1;)Landroidx/paging/PagingSource;
+	public static synthetic fun pagingSource$default (Lcom/eightbeets/jsonapi/JsonApiClient;Ljava/lang/String;Lcom/eightbeets/jsonapi/ResourceType;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Landroidx/paging/PagingSource;
+	public static synthetic fun pagingSource$default (Lcom/eightbeets/jsonapi/JsonApiClient;Ljava/lang/String;Ljava/util/Map;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Landroidx/paging/PagingSource;
+}
+

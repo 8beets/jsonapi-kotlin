@@ -9,7 +9,7 @@ A Kotlin Multiplatform client for [JSON:API 1.1](https://jsonapi.org/format/1.1/
 kotlinx.serialization. It supports the JVM and Android, iOS, macOS, Linux, Windows, JavaScript and WebAssembly.
 
 - Typed resources, relationships, sparse fieldsets and partial updates
-- Cursor pagination as Kotlin flows
+- Cursor pagination as Kotlin flows, with an optional AndroidX Paging add-on
 - Optional document validation, ETag caching and token refresh
 - Credentials are only ever sent to the server you configure
 
@@ -21,7 +21,7 @@ Add the library and a [Ktor engine](https://ktor.io/docs/client-engines.html) fo
 
 ```kotlin
 dependencies {
-    implementation("com.8beets:jsonapi:0.1.0")
+    implementation("com.8beets:jsonapi:0.4.0")
     implementation("io.ktor:ktor-client-okhttp:3.6.2") // ktor-client-darwin on Apple, ktor-client-curl on Linux
 }
 ```
@@ -229,6 +229,37 @@ filters and sort order. Combine both bounds only on servers supporting ranges.
 Page totals and estimates are optional. Inspect `page.metadata` when supplied
 and `error.cursorProblem` for profile errors. The server may report the
 allowed size in `error.meta?.cursorMetadata?.maxSize`.
+
+### AndroidX Paging
+
+The optional `jsonapi-paging` artifact loads the same pages into an
+[AndroidX Paging](https://developer.android.com/topic/libraries/architecture/paging/v3-overview) `Pager`, which adds
+loading states, retry and prefetching for lists on screen. It supports the same platforms as the client. AndroidX
+libraries come from Google's Maven repository, so add `google()` to your repositories.
+
+```kotlin
+implementation("com.8beets:jsonapi-paging:0.4.0")
+```
+
+```kotlin
+import com.eightbeets.jsonapi.paging.pagingSource
+
+val rows = Pager(PagingConfig(pageSize = 20)) {
+    client.pagingSource("articles", articles) { size(20); sort("views", Direction.Descending) }
+}.flow
+```
+
+Paging follows the server's `next` and `prev` links, so set the page size in the query. The sizes in `PagingConfig`
+only control when the next page loads. A refresh starts again from the first request. Failures become Paging load
+errors that keep the original exception, and a retry continues from the page that failed.
+
+To build your own items from each page, including related resources, pass a function instead of a type:
+
+```kotlin
+client.pagingSource("articles", query { include("author") }) { page ->
+    page.resources.map { row -> ArticleRow(row.decode(articles), page.related(row, "author", people)) }
+}
+```
 
 ## Typed endpoints and partial updates
 
