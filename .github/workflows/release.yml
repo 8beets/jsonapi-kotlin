@@ -32,14 +32,17 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '>=26.13.0 <27'
+          node-version: 'lts/*'
           package-manager-cache: false
-      - run: npm ci --prefix .github/release --ignore-scripts
+      - run: npm ci --ignore-scripts
+        working-directory: .github/release
+      - run: npm audit signatures
+        working-directory: .github/release
       - name: Release from Conventional Commits
         id: release
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: node .github/release/run.mjs
+        run: npx --prefix .github/release --no-install semantic-release
 
   publish:
     needs: release
