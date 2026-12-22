@@ -1,78 +1,49 @@
 name: Release
-run-name: Release ${{ inputs.bump }} from ${{ github.ref_name }}
 
 on:
-  workflow_dispatch:
-    inputs:
-      bump:
-        description: Version increment
-        required: true
-        type: choice
-        default: patch
-        options: [patch, minor, major]
+  push:
+    branches: [main]
 
 permissions: {}
 
 concurrency:
-  group: manual-release
+  group: release-main
   cancel-in-progress: false
 
 jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+      pull-requests: write # Only the PR artifact job requests this permission.
+
   release:
-    if: github.ref == 'refs/heads/main'
-    runs-on: macos-15
-    timeout-minutes: 30
+    needs: checks
+    outputs:
+      version: ${{ steps.release.outputs.new_release_version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
-    outputs:
-      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - name: Release from Conventional Commits
+        id: release
+        uses: cycjimmy/semantic-release-action@ad51787758d9654d5a75150a89a6fa9b3ccef95e # v8.1.4
         with:
-          node-version: '26'
-          package-manager-cache: false
-      - name: Calculate the next stable version with release-it
-        id: version
+          # This action runs on Node 24. semantic-release 26 requires Node 26.
+          semantic_version: 25.0.9
+          extra_plugins: |
+            conventional-changelog-conventionalcommits@9.3.1
         env:
-          BUMP: ${{ inputs.bump }}
-        run: |
-          npm ci --prefix .github/release --ignore-scripts --no-audit
-          version=$(bash .github/release/next.sh "$BUMP")
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "Preparing v$version"
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: temurin
-          java-version: '21'
-      # No Gradle cache in a release, so an earlier run cannot poison what gets published.
-      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
-        with:
-          cache-disabled: true
-      - name: Verify the library
-        env:
-          VERSION: ${{ steps.version.outputs.version }}
-        run: ./gradlew -PreleaseVersion="$VERSION" check checkKotlinAbi dokkaGeneratePublicationHtml assemble
-      - name: Tag the tested revision and generate the release changelog
-        env:
-          GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ steps.version.outputs.version }}
-        run: |
-          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
-          if git tag --points-at HEAD | grep -Eq "^v[0-9]+[.][0-9]+[.][0-9]+$"; then
-            echo "::error::This revision already has a stable release tag"
-            exit 1
-          fi
-          git tag "v$VERSION"
-          git -c credential.helper='!gh auth git-credential' push origin "refs/tags/v$VERSION"
-          gh release create "v$VERSION" --verify-tag --generate-notes
+          GITHUB_TOKEN: ${{ github.token }}
 
   publish:
     needs: release
-    if: vars.PUBLISH_TO_CENTRAL == 'true'
+    if: vars.PUBLISH_TO_CENTRAL == 'true' && needs.release.outputs.version != ''
     runs-on: macos-15
     timeout-minutes: 30
     environment: maven-central
