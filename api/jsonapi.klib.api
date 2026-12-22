@@ -281,6 +281,8 @@ final class com.eightbeets.jsonapi/ApiException : kotlin/Exception { // com.eigh
     final val status // com.eightbeets.jsonapi/ApiException.status|{}status[0]
         final fun <get-status>(): kotlin/Int // com.eightbeets.jsonapi/ApiException.status.<get-status>|<get-status>(){}[0]
 
+    final fun errorsAt(kotlin/String): kotlin.collections/List<com.eightbeets.jsonapi/ApiError> // com.eightbeets.jsonapi/ApiException.errorsAt|errorsAt(kotlin.String){}[0]
+    final fun errorsForParameter(kotlin/String): kotlin.collections/List<com.eightbeets.jsonapi/ApiError> // com.eightbeets.jsonapi/ApiException.errorsForParameter|errorsForParameter(kotlin.String){}[0]
     final fun hasCode(kotlin/String): kotlin/Boolean // com.eightbeets.jsonapi/ApiException.hasCode|hasCode(kotlin.String){}[0]
 }
 

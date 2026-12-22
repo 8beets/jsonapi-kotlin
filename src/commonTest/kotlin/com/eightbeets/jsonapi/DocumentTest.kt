@@ -20,6 +20,18 @@ class DocumentTest {
     }
 
     @Test
+    fun findsErrorsByPointerAndParameter() {
+        val title = ApiError(title = "Too short", source = ErrorSource(pointer = "/data/attributes/title"))
+        val titleAgain = ApiError(title = "Not capitalised", source = ErrorSource(pointer = "/data/attributes/title"))
+        val size = ApiError(source = ErrorSource(parameter = "page[size]"))
+        val failure = ApiException(422, listOf(title, ApiError(code = "OTHER"), size, titleAgain), null)
+        assertEquals(listOf(title, titleAgain), failure.errorsAt("/data/attributes/title"))
+        assertEquals(emptyList(), failure.errorsAt("/data/attributes"))
+        assertEquals(listOf(size), failure.errorsForParameter("page[size]"))
+        assertEquals(emptyList(), failure.errorsForParameter("page[Size]"))
+    }
+
+    @Test
     fun missingLinksOnlyAndNullRelationshipsHaveNoReferences() {
         val item = Resource(
             "items",

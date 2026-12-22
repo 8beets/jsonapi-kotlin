@@ -95,6 +95,8 @@ With get and write, well-formed HTTP failures throw ApiException with the HTTP s
 errors when available and numeric Retry-After. A proxy returning HTML cannot hide the status.
 Use `failure.hasCode("INVALID_CURSOR")` to check every error for an exact, case-sensitive code.
 The `failure.code` property still returns only the first error’s code.
+For validation errors, `failure.errorsAt("/data/attributes/title")` returns every error for that exact JSON Pointer,
+and `failure.errorsForParameter("page[size]")` every error for that query parameter.
 
 ## Coverage
 
