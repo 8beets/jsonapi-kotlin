@@ -31,6 +31,11 @@ cyclomatic complexity 15 and [Detekt](https://detekt.dev) findings. Detekt uses 
 changes in `config/detekt.yml`; keep it at zero findings. CI sends raw reports and thresholds to
 [quality-report-action](https://github.com/8beets/quality-report-action) for evaluation.
 
+## Modules
+
+The root project is the client, published as `com.8beets:jsonapi`. `jsonapi-paging` is an optional add-on with its own
+dependencies. Both share one version, and every release publishes both.
+
 ## Changing the public API
 
 - Document every public declaration. The API reference build fails on undocumented ones.
@@ -38,7 +43,7 @@ changes in `config/detekt.yml`; keep it at zero findings. CI sends raw reports a
   build.
 - Avoid `data class` in the public API, because adding a property breaks binary compatibility. Use a plain class with
   `@Poko` for `equals`, `hashCode` and `toString`.
-- The files in `api` record the public API for every target. After an intentional change, run
+- The files in `api` and `jsonapi-paging/api` record the public API for every target. After an intentional change, run
   `./gradlew updateKotlinAbi`, review the diff and commit it. If your machine cannot build every native target, the
   failed CI job prints the updated dump.
 - Add an entry to the [changelog](CHANGELOG.md) and cover behavior changes with tests.

@@ -1,7 +1,10 @@
 import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.KotlinMultiplatform
+import com.vanniktech.maven.publish.MavenPublishBaseExtension
 import com.vanniktech.maven.publish.SourcesJar
 import kotlinx.kover.gradle.plugin.dsl.CoverageUnit
+import kotlinx.kover.gradle.plugin.dsl.KoverProjectExtension
+import org.jetbrains.dokka.gradle.DokkaExtension
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
@@ -19,8 +22,11 @@ plugins {
 // The release workflow passes -PreleaseVersion from the tag. Everything else builds a snapshot.
 val releaseVersion = providers.gradleProperty("releaseVersion").orElse("0.2.0-SNAPSHOT")
 
-group = "com.8beets"
-version = releaseVersion.get()
+// Both artifacts share one version and are released together.
+allprojects {
+    group = "com.8beets"
+    version = releaseVersion.get()
+}
 
 kotlin {
     @OptIn(ExperimentalAbiValidation::class)
@@ -54,90 +60,107 @@ kotlin {
     }
 }
 
-tasks.withType<JavaCompile>().configureEach { options.release = 11 }
+allprojects {
+    tasks.withType<JavaCompile>().configureEach { options.release = 11 }
 
-kover {
-    reports.verify.rule {
-        minBound(providers.gradleProperty("coverage.minimumLines").get().toInt())
-        minBound(providers.gradleProperty("coverage.minimumBranches").get().toInt(), CoverageUnit.BRANCH)
+    pluginManager.withPlugin("org.jetbrains.kotlinx.kover") {
+        configure<KoverProjectExtension> {
+            reports.verify.rule {
+                minBound(providers.gradleProperty("coverage.minimumLines").get().toInt())
+                minBound(providers.gradleProperty("coverage.minimumBranches").get().toInt(), CoverageUnit.BRANCH)
+            }
+        }
     }
 }
 
 spotless {
     kotlin {
-        target("src/commonMain/**/*.kt")
+        target("src/commonMain/**/*.kt", "jsonapi-paging/src/commonMain/**/*.kt")
         ktlint(libs.versions.ktlint.get())
     }
     format("kotlinTests", com.diffplug.gradle.spotless.KotlinExtension::class.java) {
-        target("src/*Test/**/*.kt")
+        target("src/*Test/**/*.kt", "jsonapi-paging/src/*Test/**/*.kt")
         // Tests may use wildcard imports for assertions and Ktor's mock engine.
         ktlint(libs.versions.ktlint.get())
             .editorConfigOverride(mapOf("ktlint_standard_no-wildcard-imports" to "disabled"))
     }
     kotlinGradle {
-        target("*.gradle.kts")
+        target("*.gradle.kts", "jsonapi-paging/*.gradle.kts")
         ktlint(libs.versions.ktlint.get())
     }
 }
 
-dokka {
-    moduleName = "jsonapi"
-    dokkaSourceSets.configureEach {
-        reportUndocumented = true
-        sourceLink {
-            localDirectory = layout.projectDirectory.dir("src")
-            remoteUrl("https://github.com/8beets/jsonapi-kotlin/tree/main/src")
-        }
-    }
-    dokkaPublications.configureEach { failOnWarning = true }
-}
-
 mavenPublishing {
-    configure(
-        KotlinMultiplatform(
-            javadocJar = JavadocJar.Dokka("dokkaGeneratePublicationHtml"),
-            sourcesJar = SourcesJar.Sources(),
-        ),
-    )
-    coordinates("com.8beets", "jsonapi", releaseVersion.get())
-    // Uploads stay in the Central Portal until someone presses Publish there.
-    publishToMavenCentral(automaticRelease = false)
-    // Local builds and publishToMavenLocal need no key. The release workflow supplies one.
-    if (providers.gradleProperty("signingInMemoryKey").isPresent) signAllPublications()
-
+    coordinates(artifactId = "jsonapi")
     pom {
         name = "Kotlin JSON:API client"
         description = "A multiplatform JSON:API 1.1 client built on Ktor and kotlinx.serialization."
-        inceptionYear = "2026"
-        url = "https://github.com/8beets/jsonapi-kotlin"
-        licenses {
-            license {
-                name = "Apache-2.0"
-                url = "https://www.apache.org/licenses/LICENSE-2.0.txt"
-                distribution = "repo"
+    }
+}
+
+// Documentation and publishing settings that both artifacts share.
+allprojects {
+    pluginManager.withPlugin("org.jetbrains.dokka") {
+        configure<DokkaExtension> {
+            val sourcePath = if (project == rootProject) "src" else "${project.name}/src"
+            moduleName = if (project == rootProject) "jsonapi" else project.name
+            dokkaSourceSets.configureEach {
+                reportUndocumented = true
+                sourceLink {
+                    localDirectory = project.layout.projectDirectory.dir("src")
+                    remoteUrl("https://github.com/8beets/jsonapi-kotlin/tree/main/$sourcePath")
+                }
             }
+            dokkaPublications.configureEach { failOnWarning = true }
         }
-        organization {
-            name = "8beets"
-            url = "https://8beets.com"
-        }
-        developers {
-            developer {
-                id = "akira28"
-                name = "Andrea De Pirro"
-                url = "https://github.com/akira28"
-                organization = "8beets"
-                organizationUrl = "https://8beets.com"
+    }
+
+    pluginManager.withPlugin("com.vanniktech.maven.publish") {
+        configure<MavenPublishBaseExtension> {
+            configure(
+                KotlinMultiplatform(
+                    javadocJar = JavadocJar.Dokka("dokkaGeneratePublicationHtml"),
+                    sourcesJar = SourcesJar.Sources(),
+                ),
+            )
+            // Uploads stay in the Central Portal until someone presses Publish there.
+            publishToMavenCentral(automaticRelease = false)
+            // Local builds and publishToMavenLocal need no key. The release workflow supplies one.
+            if (providers.gradleProperty("signingInMemoryKey").isPresent) signAllPublications()
+
+            pom {
+                inceptionYear = "2026"
+                url = "https://github.com/8beets/jsonapi-kotlin"
+                licenses {
+                    license {
+                        name = "Apache-2.0"
+                        url = "https://www.apache.org/licenses/LICENSE-2.0.txt"
+                        distribution = "repo"
+                    }
+                }
+                organization {
+                    name = "8beets"
+                    url = "https://8beets.com"
+                }
+                developers {
+                    developer {
+                        id = "akira28"
+                        name = "Andrea De Pirro"
+                        url = "https://github.com/akira28"
+                        organization = "8beets"
+                        organizationUrl = "https://8beets.com"
+                    }
+                }
+                scm {
+                    url = "https://github.com/8beets/jsonapi-kotlin"
+                    connection = "scm:git:https://github.com/8beets/jsonapi-kotlin.git"
+                    developerConnection = "scm:git:ssh://git@github.com/8beets/jsonapi-kotlin.git"
+                }
+                issueManagement {
+                    system = "GitHub"
+                    url = "https://github.com/8beets/jsonapi-kotlin/issues"
+                }
             }
-        }
-        scm {
-            url = "https://github.com/8beets/jsonapi-kotlin"
-            connection = "scm:git:https://github.com/8beets/jsonapi-kotlin.git"
-            developerConnection = "scm:git:ssh://git@github.com/8beets/jsonapi-kotlin.git"
-        }
-        issueManagement {
-            system = "GitHub"
-            url = "https://github.com/8beets/jsonapi-kotlin/issues"
         }
     }
 }
