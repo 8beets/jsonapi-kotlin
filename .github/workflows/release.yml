@@ -20,7 +20,7 @@ jobs:
   release:
     needs: checks
     outputs:
-      version: ${{ steps.release.outputs.new_release_version }}
+      version: ${{ steps.release.outputs.version }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -30,16 +30,28 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '>=26.13.0 <27'
+          package-manager-cache: false
+      - name: Install release tools
+        run: >-
+          npm install --prefix "$RUNNER_TEMP/release" --ignore-scripts --no-audit --no-fund
+          semantic-release@26.0.3 conventional-changelog-conventionalcommits@9.3.1
       - name: Release from Conventional Commits
         id: release
-        uses: cycjimmy/semantic-release-action@ad51787758d9654d5a75150a89a6fa9b3ccef95e # v8.1.4
-        with:
-          # This action runs on Node 24. semantic-release 26 requires Node 26.
-          semantic_version: 25.0.9
-          extra_plugins: |
-            conventional-changelog-conventionalcommits@9.3.1
+        working-directory: ${{ runner.temp }}/release
         env:
           GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'JS'
+          import { appendFileSync } from "node:fs";
+          import semanticRelease from "semantic-release";
+
+          process.chdir(process.env.GITHUB_WORKSPACE);
+          const result = await semanticRelease();
+          if (result?.nextRelease) appendFileSync(process.env.GITHUB_OUTPUT, `version=${result.nextRelease.version}\n`);
+          JS
 
   publish:
     needs: release
