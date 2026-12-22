@@ -46,7 +46,7 @@ changes in `config/detekt.yml`; keep it at zero findings. CI sends raw reports a
 ## Releasing
 
 Use Conventional Commits for commits and squash titles. After checks pass on main,
-semantic-release creates a patch for `fix:` or `perf:`, a minor for `feat:`, and a major
+[release-action](https://github.com/8beets/release-action) runs semantic-release, which creates a patch for `fix:` or `perf:`, a minor for `feat:`, and a major
 for a breaking change such as `feat!:`. Documentation and CI changes alone skip release.
 
 To enable the local commit check in a checkout without custom hooks, run

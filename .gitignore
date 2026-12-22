@@ -6,4 +6,3 @@ local.properties
 *.iml
 .DS_Store
 __pycache__/
-.github/release/node_modules/
