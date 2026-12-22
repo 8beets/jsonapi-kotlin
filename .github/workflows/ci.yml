@@ -83,7 +83,7 @@ jobs:
         timeout-minutes: 3
         run: |
           jar="$RUNNER_TEMP/detekt.jar"
-          curl -fsSL --max-time 40 https://repo.maven.apache.org/maven2/io/gitlab/arturbosch/detekt/detekt-cli/1.23.8/detekt-cli-1.23.8-all.jar -o "$jar"
+          curl -fsSL --max-time 40 https://maven-central.storage-download.googleapis.com/maven2/io/gitlab/arturbosch/detekt/detekt-cli/1.23.8/detekt-cli-1.23.8-all.jar -o "$jar"
           echo "3afe89a11120303c73c9bdda3d8fe558dd9070a6937d27819ddc04b275381245  $jar" | sha256sum -c -
           # Exit 2 means findings. Other errors leave the result unavailable.
           scan() {
