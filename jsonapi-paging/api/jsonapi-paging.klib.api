@@ -1,0 +1,10 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, linuxArm64, linuxX64, macosArm64, mingwX64, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.8beets:jsonapi-paging>
+final fun <#A: kotlin/Any> (com.eightbeets.jsonapi/JsonApiClient).com.eightbeets.jsonapi.paging/pagingSource(kotlin/String, kotlin.collections/Map<kotlin/String, kotlin/String> = ..., kotlin/Function1<com.eightbeets.jsonapi/Document, kotlin.collections/List<#A>>): androidx.paging/PagingSource<kotlin/String, #A> // com.eightbeets.jsonapi.paging/pagingSource|pagingSource@com.eightbeets.jsonapi.JsonApiClient(kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>;kotlin.Function1<com.eightbeets.jsonapi.Document,kotlin.collections.List<0:0>>){0§<kotlin.Any>}[0]
+final fun <#A: kotlin/Any?> (com.eightbeets.jsonapi/JsonApiClient).com.eightbeets.jsonapi.paging/pagingSource(kotlin/String, com.eightbeets.jsonapi/ResourceType<#A>, kotlin/Function1<com.eightbeets.jsonapi/Query, kotlin/Unit> = ...): androidx.paging/PagingSource<kotlin/String, com.eightbeets.jsonapi/DecodedResource<#A>> // com.eightbeets.jsonapi.paging/pagingSource|pagingSource@com.eightbeets.jsonapi.JsonApiClient(kotlin.String;com.eightbeets.jsonapi.ResourceType<0:0>;kotlin.Function1<com.eightbeets.jsonapi.Query,kotlin.Unit>){0§<kotlin.Any?>}[0]
