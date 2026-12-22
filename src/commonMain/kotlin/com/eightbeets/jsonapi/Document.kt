@@ -184,4 +184,7 @@ public class ApiException(
 ) : Exception("HTTP $status") {
     /** The application code of the first error. */
     public val code: String? get() = errors.firstOrNull()?.code
+
+    /** Whether any error has the exact, case-sensitive application [code]. */
+    public fun hasCode(code: String): Boolean = errors.any { it.code == code }
 }

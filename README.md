@@ -93,6 +93,8 @@ unexpected status or media type, and a write response for a different resource. 
 `IllegalArgumentException`, so catch it first to tell a faulty server from a mistake in your own call.
 With get and write, well-formed HTTP failures throw ApiException with the HTTP status, parsed
 errors when available and numeric Retry-After. A proxy returning HTML cannot hide the status.
+Use `failure.hasCode("INVALID_CURSOR")` to check every error for an exact, case-sensitive code.
+The `failure.code` property still returns only the first error’s code.
 
 ## Coverage
 
