@@ -30,19 +30,9 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 'lts/*'
-          package-manager-cache: false
-      - run: npm ci --ignore-scripts
-        working-directory: .github/release
-      - run: npm audit signatures
-        working-directory: .github/release
       - name: Release from Conventional Commits
         id: release
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: npx --prefix .github/release --no-install semantic-release
+        uses: 8beets/release-action@2350c315cdc0eef7cebf226d3548eaf1cbff8ed4 # v1.0.0
 
   publish:
     needs: release

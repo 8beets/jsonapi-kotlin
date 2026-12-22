@@ -1,8 +1,0 @@
-{
-  "name": "release-tools",
-  "private": true,
-  "dependencies": {
-    "conventional-changelog-conventionalcommits": "9.3.1",
-    "semantic-release": "26.0.3"
-  }
-}
