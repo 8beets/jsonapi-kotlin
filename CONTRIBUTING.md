@@ -16,7 +16,8 @@ You need JDK 17 or newer. The library targets Java 11. The Android SDK is not re
 
 `check` runs the JVM, JavaScript, WebAssembly and host native tests. Apple tests need macOS with Xcode
 (`./gradlew iosSimulatorArm64Test macosArm64Test`) and Windows tests need Windows (`./gradlew mingwX64Test`). CI runs
-all of them. Coverage comes from the JVM tests and must stay at 99% of lines and 88% of branches (set in
+all of them on pull requests. Releases do not repeat the Apple tests, so that they never wait for a macOS runner.
+Coverage comes from the JVM tests and must stay at 99% of lines and 88% of branches (set in
 `gradle.properties`).
 
 The generated document tests use seeds 0 through 127. Reproduce a failure with the seed in its assertion message.

@@ -3,6 +3,11 @@ name: CI
 on:
   pull_request:
   workflow_call:
+    inputs:
+      apple-tests:
+        description: Run the Apple tests, which wait for a macOS runner.
+        type: boolean
+        default: true
   workflow_dispatch:
 
 permissions:
@@ -22,10 +27,7 @@ jobs:
         include:
           - name: Lint, API, coverage, docs and JVM, JS, Wasm and Linux tests
             os: ubuntu-latest
-            tasks: spotlessCheck check checkKotlinAbi koverVerify dokkaGeneratePublicationHtml assemble
-          - name: Apple tests
-            os: macos-15
-            tasks: iosSimulatorArm64Test macosArm64Test
+            tasks: spotlessCheck check checkKotlinAbi koverVerify dokkaGeneratePublicationHtml assemble publishToMavenLocal
           - name: Windows tests
             os: windows-latest
             tasks: mingwX64Test
@@ -52,6 +54,24 @@ jobs:
           ./gradlew updateKotlinAbi --quiet
           git add --intent-to-add api jsonapi-paging/api
           git diff --exit-code api/ jsonapi-paging/api/ || echo "::error::Commit the api/ changes above if they are intended"
+
+  apple:
+    name: Apple tests
+    # Only a caller that sets the input to false skips this job.
+    if: github.event_name != 'push' || inputs.apple-tests
+    timeout-minutes: 30
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - name: Test
+        run: ./gradlew iosSimulatorArm64Test macosArm64Test
 
   quality:
     name: Code quality
