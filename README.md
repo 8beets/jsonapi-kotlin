@@ -1,6 +1,6 @@
 # Kotlin JSON:API client
 
-[![CI](https://github.com/8beets/jsonapi-kotlin/actions/workflows/ci.yml/badge.svg)](https://github.com/8beets/jsonapi-kotlin/actions/workflows/ci.yml)
+[![Release](https://github.com/8beets/jsonapi-kotlin/actions/workflows/release.yml/badge.svg)](https://github.com/8beets/jsonapi-kotlin/actions/workflows/release.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/com.8beets/jsonapi)](https://central.sonatype.com/artifact/com.8beets/jsonapi)
 [![API reference](https://img.shields.io/badge/docs-Dokka-blue)](https://8beets.github.io/jsonapi-kotlin/)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
