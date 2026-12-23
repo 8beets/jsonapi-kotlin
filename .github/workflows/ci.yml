@@ -115,15 +115,6 @@ jobs:
             scan "$module" "$RUNNER_TEMP/detekt/$module/head.sarif"
             scan "$RUNNER_TEMP/base/$module" "$RUNNER_TEMP/detekt/$module/base.sarif"
           done
-      - name: Install Kimün (advisory)
-        if: ${{ !cancelled() }}
-        continue-on-error: true
-        timeout-minutes: 2
-        run: |
-          curl -fsSL --max-time 40 https://github.com/lnds/kimun/releases/download/v0.53.0/km-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/km.tgz"
-          echo "012fdc512fcdbda484771b9ffcdbe8bc4b7597871f7f41ee9e1f51207cc1c155  $RUNNER_TEMP/km.tgz" | sha256sum -c -
-          mkdir "$RUNNER_TEMP/kimun"
-          tar -xzf "$RUNNER_TEMP/km.tgz" -C "$RUNNER_TEMP/kimun" km
       - name: Collect report inputs
         id: inputs
         if: ${{ !cancelled() && hashFiles('build/reports/kover/report.xml') != '' }}
@@ -164,15 +155,14 @@ jobs:
       - name: Collect health and complexity
         id: scans
         if: ${{ !cancelled() && steps.inputs.outcome == 'success' }}
-        uses: 8beets/quality-report-action/kimun@17b8a6c7b25951bd4e47498a92756a9cba3d30eb # v1.2.0
+        uses: 8beets/quality-report-action/kimun@bbbf2353bae0d659f79d1ec9ccf5d1992011fd04 # v1.3.0
         with:
           components: ${{ steps.inputs.outputs.components }}
-          binary: ${{ runner.temp }}/kimun/km
           base: ${{ github.event_name == 'pull_request' && format('{0}/base', runner.temp) || '' }}
       - name: Evaluate quality
         id: report
         if: ${{ !cancelled() && steps.scans.outcome == 'success' }}
-        uses: 8beets/quality-report-action@17b8a6c7b25951bd4e47498a92756a9cba3d30eb # v1.2.0
+        uses: 8beets/quality-report-action@bbbf2353bae0d659f79d1ec9ccf5d1992011fd04 # v1.3.0
         with:
           components: ${{ steps.scans.outputs.components }}
           regression-metrics: lines
@@ -195,7 +185,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Create or update report
-        uses: 8beets/quality-report-action@17b8a6c7b25951bd4e47498a92756a9cba3d30eb # v1.2.0
+        uses: 8beets/quality-report-action@bbbf2353bae0d659f79d1ec9ccf5d1992011fd04 # v1.3.0
         with:
           artifact: "true"
           markdown: ${{ needs.quality.outputs.report }}
