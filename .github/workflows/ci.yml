@@ -97,31 +97,13 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/base" HEAD^1
           cd "$RUNNER_TEMP/base"
           ./gradlew koverXmlReport || echo "::warning::Base coverage unavailable"
-      - name: Detekt (advisory)
-        if: ${{ !cancelled() }}
-        continue-on-error: true
-        timeout-minutes: 3
-        run: |
-          jar="$RUNNER_TEMP/detekt.jar"
-          curl -fsSL --max-time 40 https://maven-central.storage-download.googleapis.com/maven2/io/gitlab/arturbosch/detekt/detekt-cli/1.23.8/detekt-cli-1.23.8-all.jar -o "$jar"
-          echo "3afe89a11120303c73c9bdda3d8fe558dd9070a6937d27819ddc04b275381245  $jar" | sha256sum -c -
-          # Exit 2 means findings. Other errors leave the result unavailable.
-          scan() {
-            [[ -d "$1/src/commonMain/kotlin" ]] || return 0
-            java -jar "$jar" -i "$1/src/commonMain/kotlin" -c config/detekt.yml --build-upon-default-config -r "sarif:$2" || test "$?" -eq 2
-          }
-          for module in . jsonapi-paging; do
-            mkdir -p "$RUNNER_TEMP/detekt/$module"
-            scan "$module" "$RUNNER_TEMP/detekt/$module/head.sarif"
-            scan "$RUNNER_TEMP/base/$module" "$RUNNER_TEMP/detekt/$module/base.sarif"
-          done
       - name: Collect report inputs
         id: inputs
         if: ${{ !cancelled() && hashFiles('build/reports/kover/report.xml') != '' }}
         run: |
           components='[]'
           add_module() {
-            local name="$1" module="$2" prefix="$3" out=".quality/$1"
+            local name="$1" prefix="$2" out=".quality/$1"
             local source="${prefix}src/commonMain/kotlin" report="${prefix}build/reports/kover/report.xml"
             mkdir -p "$out"
             local component
@@ -139,32 +121,32 @@ jobs:
                 component=$(jq -c --arg base "$out/base.xml" '. + {"base-coverage":$base}' <<< "$component")
               fi
             fi
-            if [[ -s "$RUNNER_TEMP/detekt/$module/head.sarif" ]]; then
-              cp "$RUNNER_TEMP/detekt/$module/head.sarif" "$out/detekt.sarif"
-              component=$(jq -c --arg sarif "$out/detekt.sarif" '. + {detekt:$sarif,"base-detekt":""}' <<< "$component")
-              if [[ -s "$RUNNER_TEMP/detekt/$module/base.sarif" ]]; then
-                cp "$RUNNER_TEMP/detekt/$module/base.sarif" "$out/detekt-base.sarif"
-                component=$(jq -c --arg sarif "$out/detekt-base.sarif" '."base-detekt" = $sarif' <<< "$component")
-              fi
-            fi
             components=$(jq -c --argjson component "$component" '. + [$component]' <<< "$components")
           }
-          add_module Kotlin . ""
-          add_module Paging jsonapi-paging jsonapi-paging/
+          add_module Kotlin ""
+          add_module Paging jsonapi-paging/
           echo "components=$components" >> "$GITHUB_OUTPUT"
       - name: Collect health and complexity
         id: scans
         if: ${{ !cancelled() && steps.inputs.outcome == 'success' }}
-        uses: 8beets/quality-report-action/kimun@bbbf2353bae0d659f79d1ec9ccf5d1992011fd04 # v1.3.0
+        uses: 8beets/quality-report-action/kimun@fbfaeb2f1a9d14cb83fb8113e84ae244465430a0 # v1.4.0
         with:
           components: ${{ steps.inputs.outputs.components }}
           base: ${{ github.event_name == 'pull_request' && format('{0}/base', runner.temp) || '' }}
-      - name: Evaluate quality
-        id: report
+      - name: Collect Detekt findings
+        id: detekt
         if: ${{ !cancelled() && steps.scans.outcome == 'success' }}
-        uses: 8beets/quality-report-action@bbbf2353bae0d659f79d1ec9ccf5d1992011fd04 # v1.3.0
+        uses: 8beets/quality-report-action/detekt@fbfaeb2f1a9d14cb83fb8113e84ae244465430a0 # v1.4.0
         with:
           components: ${{ steps.scans.outputs.components }}
+          config: config/detekt.yml
+          base: ${{ github.event_name == 'pull_request' && format('{0}/base', runner.temp) || '' }}
+      - name: Evaluate quality
+        id: report
+        if: ${{ !cancelled() && steps.detekt.outcome == 'success' }}
+        uses: 8beets/quality-report-action@fbfaeb2f1a9d14cb83fb8113e84ae244465430a0 # v1.4.0
+        with:
+          components: ${{ steps.detekt.outputs.components }}
           regression-metrics: lines
           fail-on-regression: 'true'
           advisory-findings: 'true'
@@ -185,7 +167,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Create or update report
-        uses: 8beets/quality-report-action@bbbf2353bae0d659f79d1ec9ccf5d1992011fd04 # v1.3.0
+        uses: 8beets/quality-report-action@fbfaeb2f1a9d14cb83fb8113e84ae244465430a0 # v1.4.0
         with:
           artifact: "true"
           markdown: ${{ needs.quality.outputs.report }}
