@@ -129,14 +129,14 @@ jobs:
       - name: Collect health and complexity
         id: scans
         if: ${{ !cancelled() && steps.inputs.outcome == 'success' }}
-        uses: 8beets/quality-report-action/kimun@fbfaeb2f1a9d14cb83fb8113e84ae244465430a0 # v1.4.0
+        uses: 8beets/quality-report-action/kimun@759577264249009ae77aa0714634196046e2160e # v1.5.0
         with:
           components: ${{ steps.inputs.outputs.components }}
           base: ${{ github.event_name == 'pull_request' && format('{0}/base', runner.temp) || '' }}
       - name: Collect Detekt findings
         id: detekt
         if: ${{ !cancelled() && steps.scans.outcome == 'success' }}
-        uses: 8beets/quality-report-action/detekt@fbfaeb2f1a9d14cb83fb8113e84ae244465430a0 # v1.4.0
+        uses: 8beets/quality-report-action/detekt@759577264249009ae77aa0714634196046e2160e # v1.5.0
         with:
           components: ${{ steps.scans.outputs.components }}
           config: config/detekt.yml
@@ -144,7 +144,7 @@ jobs:
       - name: Evaluate quality
         id: report
         if: ${{ !cancelled() && steps.detekt.outcome == 'success' }}
-        uses: 8beets/quality-report-action@fbfaeb2f1a9d14cb83fb8113e84ae244465430a0 # v1.4.0
+        uses: 8beets/quality-report-action@759577264249009ae77aa0714634196046e2160e # v1.5.0
         with:
           components: ${{ steps.detekt.outputs.components }}
           regression-metrics: lines
@@ -167,7 +167,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Create or update report
-        uses: 8beets/quality-report-action@fbfaeb2f1a9d14cb83fb8113e84ae244465430a0 # v1.4.0
+        uses: 8beets/quality-report-action@759577264249009ae77aa0714634196046e2160e # v1.5.0
         with:
           artifact: "true"
           markdown: ${{ needs.quality.outputs.report }}
